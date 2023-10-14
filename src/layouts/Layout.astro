@@ -1,0 +1,27 @@
+---
+import { NavbarComponent } from "../components/Navbar";
+import { FooterComponent } from "../components/Footer";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content="Astro description" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>João Saraiva</title>
+  </head>
+  <body>
+    <section class="h-screen flex flex-col">
+      <div class="absolute w-full h-full z-10 flex flex-col justify-between">
+        <NavbarComponent />
+        <FooterComponent />
+      </div>
+
+      <article>
+        <slot />
+      </article>
+    </section>
+  </body>
+</html>

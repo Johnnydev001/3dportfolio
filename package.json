@@ -10,12 +10,21 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/react": "^3.0.3",
+    "@astrojs/tailwind": "^5.0.2",
     "@react-three/drei": "^9.88.2",
     "@react-three/fiber": "^8.14.5",
+    "@types/react-dom": "^18.0.6",
     "@types/three": "^0.157.0",
     "astro": "^3.3.0",
     "react": "^18.2.0",
+    "react-dom": "^18.0.0",
     "tailwind": "^4.0.0",
+    "tailwindcss": "^3.0.24",
     "three": "^0.157.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.28",
+    "typescript": "^5.2.2"
   }
 }
