@@ -1,13 +1,21 @@
 export const SunIcon = () => {
   return (
-    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path
-        d="M12 3V4M12 20V21M4 12H3M6.31412 6.31412L5.5 5.5M17.6859 6.31412L18.5 5.5M6.31412 17.69L5.5 18.5001M17.6859 17.69L18.5 18.5001M21 12H20M16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12Z"
-        stroke="#000000"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      ></path>
+    <svg
+      className="h-12 w-12"
+      viewBox="0 0 64 64"
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      stroke="#000000"
+    >
+      <line x1="32" y1="8" x2="32" y2="16" />
+      <line x1="32" y1="56" x2="32" y2="48" />
+      <line x1="56" y1="32" x2="48" y2="32" />
+      <line x1="8" y1="32" x2="16" y2="32" />
+      <line x1="48.97" y1="15.03" x2="43.31" y2="20.69" />
+      <line x1="15.03" y1="48.97" x2="20.69" y2="43.31" />
+      <line x1="48.97" y1="48.97" x2="43.31" y2="43.31" />
+      <line x1="15.03" y1="15.03" x2="20.69" y2="20.69" />
+      <circle cx="32" cy="32" r="8" />
     </svg>
   );
 };

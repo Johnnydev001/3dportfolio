@@ -1,6 +1,7 @@
 ---
-import { NavbarComponent } from "../components/Navbar";
-import { FooterComponent } from "../components/Footer";
+import { NavbarComponent } from "../components/NavbarComponent";
+import { FooterComponent } from "../components/FooterComponent";
+import { CanvasComponent } from "../components/CanvasComponent";
 ---
 
 <html lang="en">
@@ -15,13 +16,15 @@ import { FooterComponent } from "../components/Footer";
   <body>
     <section class="h-screen flex flex-col">
       <div class="absolute w-full h-full z-10 flex flex-col justify-between">
-        <NavbarComponent />
-        <FooterComponent />
+        <NavbarComponent client:visible />
       </div>
 
-      <article>
-        <slot />
+      <article class="h-full">
+        <!-- <slot name="canvas" /> -->
+
+        <CanvasComponent client:load />
       </article>
+      <FooterComponent />
     </section>
   </body>
 </html>
