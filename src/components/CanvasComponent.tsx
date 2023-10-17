@@ -24,38 +24,29 @@ export const CanvasComponent = () => {
 
   return (
     <section className="relative h-full">
-      <h1 className="absolute top-0 text-left w-full h-full text-slate-800 text-[20vh] z-10">
+      <h1 className="absolute top-0 left-10 text-left w-full h-full text-slate-800 text-[20vh] z-[-1]">
         Creative Web Developer
       </h1>
 
-      <Canvas shadows camera={{ zoom: 3, fov: 65, position: [0, 0, 5] }}>
-        <color attach={"background"} args={["lightGray"]} />
-        <Physics timeStep="vary">
-          <KeyboardControls map={keyboardMap}>
-            <Ecctrl>
-              <Character />
-            </Ecctrl>
-          </KeyboardControls>
-          <RigidBody type="fixed" colliders="trimesh">
-            <group dispose={null}>
-              <group rotation={[-Math.PI / 2, 0, 0]} scale={0.11}>
-                <mesh castShadow receiveShadow>
-                  <planeGeometry args={[100, 100]} />
-                  <meshStandardMaterial color="red" />
-                </mesh>
-              </group>
-            </group>
-          </RigidBody>
-        </Physics>
-        <SoftShadows />
+      <Canvas
+        shadows
+        camera={{ zoom: 3, fov: 65, position: [0, 0, 5] }}
+        style={{
+          background: "transparent",
+          zIndex: 1,
+          //backgroundImage: "linear-gradient(to top, #ffffff 0%, #000000 100%)",
+        }}
+      >
+        <Environment preset="city" blur={0.1} />
+        <Character />
       </Canvas>
       <NavbarComponent />
-      <aside className="absolute bottom-12 right-0 w-full h-full ">
-        <button className="absolute right-12 bottom-2 cursor-pointer">
+      <aside className="absolute bottom-12 right-0 w-full h-full flex justify-end px-20">
+        {/* <FooterComponent /> */}
+        <button className="absolute  bottom-2 cursor-pointer  justify-self-end hover:bg-gray-500 hover:backdrop-blur-lg hover:rounded-3xl">
           <QuestionIcon />
         </button>
       </aside>
-      <FooterComponent />
     </section>
   );
 };

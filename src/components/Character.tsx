@@ -13,8 +13,8 @@ export function Character(props) {
       {...props}
       dispose={null}
       rotation={[0, Math.PI, 0]}
-      scale={0.5}
-      position={[0, -0.8, 0]}
+      scale={[3, 3, 1]}
+      position={[0, -8, 0]}
     >
       <group name="Sketchfab_Scene">
         <primitive object={nodes._rootJoint} />

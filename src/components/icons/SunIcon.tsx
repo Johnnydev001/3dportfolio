@@ -4,8 +4,8 @@ export const SunIcon = () => {
       className="h-10 w-10"
       viewBox="0 0 64 64"
       xmlns="http://www.w3.org/2000/svg"
-      fill="none"
-      stroke="#000000"
+      fill="#ffffff"
+      stroke="#ffffff"
     >
       <line x1="32" y1="8" x2="32" y2="16" />
       <line x1="32" y1="56" x2="32" y2="48" />
