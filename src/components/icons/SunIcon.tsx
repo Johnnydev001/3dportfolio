@@ -1,7 +1,7 @@
 export const SunIcon = () => {
   return (
     <svg
-      className="h-10 w-10"
+      className="h-8 w-8"
       viewBox="0 0 64 64"
       xmlns="http://www.w3.org/2000/svg"
       fill="#ffffff"

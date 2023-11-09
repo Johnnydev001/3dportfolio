@@ -24,26 +24,26 @@ export const CanvasComponent = () => {
 
   return (
     <section className="relative h-full">
-      <h1 className="absolute top-0 left-10 text-left w-full h-full text-slate-800 text-[20vh] z-[-1]">
+      {/* <h1 className="absolute top-0 left-10 text-left w-full h-full text-slate-800 text-[20vh] z-[-1]">
         Creative Web Developer
-      </h1>
+      </h1> */}
 
       <Canvas
         shadows
         camera={{ zoom: 3, fov: 65, position: [0, 0, 5] }}
         style={{
-          background: "transparent",
           zIndex: 1,
-          //backgroundImage: "linear-gradient(to top, #ffffff 0%, #000000 100%)",
+          background: "black",
         }}
       >
         <Environment preset="city" blur={0.1} />
-        <Character />
+        {/* <Character /> */}
       </Canvas>
       <NavbarComponent />
-      <aside className="absolute bottom-12 right-0 w-full h-full flex justify-end px-20">
-        {/* <FooterComponent /> */}
-        <button className="absolute  bottom-2 cursor-pointer  justify-self-end hover:bg-gray-500 hover:backdrop-blur-lg hover:rounded-3xl">
+
+      <aside className="flex justify-center px-20 gap-4 items-center text-white font-normal z-10 fixed bottom-0 w-full h-16 xs:text-xs sm:text-sm md:text-md lg:text-lg ">
+        <FooterComponent />
+        <button className=" cursor-pointer    ">
           <QuestionIcon />
         </button>
       </aside>
