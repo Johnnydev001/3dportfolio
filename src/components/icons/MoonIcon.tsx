@@ -1,9 +1,9 @@
 export const MoonIcon = () => {
   return (
     <svg
-      className="h-8 w-8"
-      fill="#ffffff"
-      stroke="#ffffff"
+      className="h-10 w-10"
+      // fill="#ffffff"
+      // stroke="#ffffff"
       version="1.1"
       id="图层_1"
       xmlns="http://www.w3.org/2000/svg"

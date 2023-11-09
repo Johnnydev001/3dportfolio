@@ -2,6 +2,7 @@ import { useState } from "react";
 import { MoonIcon } from "./icons/MoonIcon.tsx";
 import { SunIcon } from "./icons/SunIcon.tsx";
 import { VolumeIcon } from "./icons/VolumeIcon.tsx";
+import { TranslationIcon } from "./icons/TranslationIcon.tsx";
 
 export const NavbarComponent = () => {
   const [isNightDayModeSet, setIsNightDayModeSet] = useState(false);
@@ -23,12 +24,15 @@ export const NavbarComponent = () => {
   };
 
   return (
-    <nav className="xs:text-xs sm:text-sm md:text-md lg:text-lg top-0 w-full h-16 flex justify-between px-20 gap-4 items-center text-white z-10 fixed">
-      <a className=" font-normal text-center col-start-1 col-end-2" href="/">
+    <nav className="xs:text-xs sm:text-sm md:text-md lg:text-lg top-0 w-full h-16 flex justify-between px-20 gap-4 items-center  z-10 fixed">
+      <a
+        className=" font-normal text-center col-start-1 col-end-2 backdrop-filter backdrop-blur-lg rounded-lg p-1"
+        href="/"
+      >
         João Saraiva
       </a>
 
-      <div className=" flex gap-2 items-center align-middle col-start-6 col-span-3">
+      <div className=" flex gap-2 items-center align-middle col-start-6 col-span-3 backdrop-filter backdrop-blur-lg rounded-lg p-1">
         {isNightDayModeSet && (
           <button
             onClick={handleToggleNightDayMode}
@@ -51,14 +55,9 @@ export const NavbarComponent = () => {
           <VolumeIcon />
         </button>
 
-        <li className="text-center flex justify-center divide-x-2 ">
-          <span className="px-2  hover:border-b-2 hover:font-semibold cursor-pointer xs:text-xs sm:text-sm md:text-md lg:text-lg text-center justify-self-center">
-            EN
-          </span>
-          <span className="px-2 hover:border-b-2  hover:font-semibold cursor-pointer xs:text-xs sm:text-sm md:text-md lg:text-lg text-center justify-self-center">
-            PT
-          </span>
-        </li>
+        <button className="hover:border-b-2 p-1">
+          <TranslationIcon />
+        </button>
       </div>
     </nav>
   );

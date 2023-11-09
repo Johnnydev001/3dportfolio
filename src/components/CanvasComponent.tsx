@@ -1,11 +1,17 @@
 import { Canvas } from "@react-three/fiber";
-import { Character } from "./Character";
-import { Environment, KeyboardControls, SoftShadows } from "@react-three/drei";
+import {
+  Environment,
+  KeyboardControls,
+  SoftShadows,
+  OrbitControls,
+} from "@react-three/drei";
 import { QuestionIcon } from "./icons/QuestionIcon";
 import Ecctrl from "ecctrl";
 import { Physics, RigidBody } from "@react-three/rapier";
 import { NavbarComponent } from "./NavbarComponent";
 import { FooterComponent } from "./FooterComponent";
+import { CharacterComponent } from "./models/CharacterComponent";
+import { OfficeComponent } from "./models/OfficeComponent";
 
 export const CanvasComponent = () => {
   const keyboardMap = [
@@ -30,20 +36,25 @@ export const CanvasComponent = () => {
 
       <Canvas
         shadows
-        camera={{ zoom: 3, fov: 65, position: [0, 0, 5] }}
+        camera={{
+          position: [10, 10, 0],
+          rotation: [Math.PI, 0, Math.PI],
+        }}
         style={{
           zIndex: 1,
-          background: "black",
+          // background: "#C1F1FF",
         }}
       >
-        <Environment preset="city" blur={0.1} />
-        {/* <Character /> */}
+        <OrbitControls makeDefault />
+        <Environment preset="city" />
+        <CharacterComponent />
+        <OfficeComponent />
       </Canvas>
       <NavbarComponent />
 
-      <aside className="flex justify-center px-20 gap-4 items-center text-white font-normal z-10 fixed bottom-0 w-full h-16 xs:text-xs sm:text-sm md:text-md lg:text-lg ">
+      <aside className="flex justify-center px-20 gap-4 items-center  font-normal z-10 fixed bottom-0 w-full h-16 xs:text-xs sm:text-sm md:text-md lg:text-lg ">
         <FooterComponent />
-        <button className=" cursor-pointer    ">
+        <button className="cursor-pointer">
           <QuestionIcon />
         </button>
       </aside>
