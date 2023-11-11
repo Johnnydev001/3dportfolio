@@ -6,68 +6,87 @@ Files: .\ragdoll.glb [39.71MB] > ragdoll-transformed.glb [111.98KB] (100%)
 
 import * as THREE from "three";
 import React, { useRef } from "react";
-import { useGLTF } from "@react-three/drei";
+import { useAnimations, useGLTF } from "@react-three/drei";
 
 type GLTFResult = {
   nodes: {
-    Teeth001: THREE.Mesh;
-    Ragdoll002: THREE.Mesh;
-    Cylinder018: THREE.Mesh;
-    Cylinder018_1: THREE.Mesh;
+    Cylinder013: THREE.SkinnedMesh;
+    Cylinder013_1: THREE.SkinnedMesh;
+    Ragdoll003: THREE.SkinnedMesh;
+    Teeth002: THREE.SkinnedMesh;
+    mixamorigHips: THREE.Bone;
   };
   materials: {
-    RagdollVisitorSkin: THREE.MeshStandardMaterial;
-    ["Eyeball.002"]: THREE.MeshStandardMaterial;
-    ["Iris.002"]: THREE.MeshStandardMaterial;
+    ["Eyeball.003"]: THREE.MeshStandardMaterial;
+    ["Iris.003"]: THREE.MeshStandardMaterial;
+    ["RagdollVisitorSkin.001"]: THREE.MeshStandardMaterial;
   };
 };
 
-type ContextType = Record<
-  string,
-  React.ForwardRefExoticComponent<JSX.IntrinsicElements["mesh"]>
->;
+type ActionName =
+  | "Armature.001|mixamo.com|Layer0"
+  | "Armature|mixamo.com|Layer0"
+  | "Armature|mixamo.com|Layer0.001"
+  | "Armature|mixamo.com|Layer0.002";
+type GLTFActions = Record<ActionName, THREE.AnimationAction>;
 
 export function CharacterComponent(props: JSX.IntrinsicElements["group"]) {
-  const { nodes, materials } = useGLTF(
-    "../../public/models/character.glb"
+  const group = useRef<THREE.Group>();
+  const { nodes, materials, animations } = useGLTF(
+    "../../public/models/character2.glb"
   ) as any;
+
+  const { actions } = useAnimations<any>(animations, group);
+
+  console.log("actions", actions, animations);
+
   return (
     <group
       {...props}
-      scale={1.2}
+      scale={1}
       position={[0, 0, 0]}
       rotation={[0, 0, 0]}
       dispose={null}
+      ref={group}
     >
-      <mesh
-        geometry={nodes.Teeth001.geometry}
-        material={nodes.Teeth001.material}
-        position={[0.03, 1.474, 0.206]}
-        scale={[0.127, 0.09, 0.068]}
-      />
-      <mesh
-        geometry={nodes.Ragdoll002.geometry}
-        material={materials.RagdollVisitorSkin}
-        position={[0.03, 1.474, 0.206]}
-        rotation={[0.047, 0.03, -0.004]}
-        scale={[0.317, 0.35, 0.349]}
-      />
-      <group
-        position={[0.03, 1.474, 0.206]}
-        rotation={[-1.597, 0, 0]}
-        scale={[0.057, 0.004, 0.057]}
-      >
-        <mesh
-          geometry={nodes.Cylinder018.geometry}
-          material={materials["Eyeball.002"]}
-        />
-        <mesh
-          geometry={nodes.Cylinder018_1.geometry}
-          material={materials["Iris.002"]}
-        />
+      <group name="Scene">
+        <group
+          name="Armature001"
+          position={[0.048, 1.469, 0.557]}
+          rotation={[Math.PI / 2, 0, 0]}
+          scale={0.01}
+        >
+          <primitive object={nodes.mixamorigHips} />
+          <group name="Eyeball003">
+            <skinnedMesh
+              name="Cylinder059"
+              geometry={nodes.Cylinder059.geometry}
+              material={materials["Eyeball.016"]}
+              skeleton={nodes.Cylinder059.skeleton}
+            />
+            <skinnedMesh
+              name="Cylinder059_1"
+              geometry={nodes.Cylinder059_1.geometry}
+              material={materials["Iris.016"]}
+              skeleton={nodes.Cylinder059_1.skeleton}
+            />
+          </group>
+          <skinnedMesh
+            name="Ragdoll003"
+            geometry={nodes.Ragdoll003.geometry}
+            material={materials["RagdollVisitorSkin.014"]}
+            skeleton={nodes.Ragdoll003.skeleton}
+          />
+          <skinnedMesh
+            name="Teeth003"
+            geometry={nodes.Teeth003.geometry}
+            material={nodes.Teeth003.material}
+            skeleton={nodes.Teeth003.skeleton}
+          />
+        </group>
       </group>
     </group>
   );
 }
 
-useGLTF.preload("../../public/models/character.glb");
+useGLTF.preload("../../public/models/character2.glb");

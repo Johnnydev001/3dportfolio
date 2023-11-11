@@ -6,7 +6,7 @@ import {
   OrbitControls,
 } from "@react-three/drei";
 import { QuestionIcon } from "./icons/QuestionIcon";
-import Ecctrl from "ecctrl";
+import Ecctrl, { EcctrlAnimation } from "ecctrl";
 import { Physics, RigidBody } from "@react-three/rapier";
 import { NavbarComponent } from "./NavbarComponent";
 import { FooterComponent } from "./FooterComponent";
@@ -48,15 +48,33 @@ export const CanvasComponent = () => {
         <OrbitControls makeDefault />
         <Environment preset="city" />
 
-        <Physics debug timeStep="vary">
+        <Physics timeStep="vary">
           <KeyboardControls map={keyboardMap}>
             <Ecctrl
-              debug
-              capsuleRadius={0.8}
+              animated
+              capsuleRadius={0.6}
               capsuleHalfHeight={2}
               floatHeight={1}
+              autoBalance={false}
             >
-              <CharacterComponent />
+              <EcctrlAnimation
+                characterURL={"../../public/models/character2.glb"}
+                animationSet={{
+                  idle: "Idle",
+                  walk: "Walking",
+                  run: "Walking",
+                  jump: "Jumping",
+                  jumpIdle: "Idle",
+                  jumpLand: "Idle",
+                  fall: "Idle",
+                  action1: "",
+                  action2: "",
+                  action3: "",
+                  action4: "",
+                }}
+              >
+                <CharacterComponent />
+              </EcctrlAnimation>
             </Ecctrl>
           </KeyboardControls>
           <OfficeComponent />

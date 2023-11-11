@@ -30,8 +30,8 @@ dependencies:
     specifier: ^3.3.0
     version: 3.3.0(typescript@5.2.2)
   ecctrl:
-    specifier: ^1.0.33
-    version: 1.0.33(@react-three/fiber@8.14.5)(@types/react-dom@18.2.13)(@types/react@18.2.28)(@types/three@0.157.0)(react-dom@18.2.0)(react@18.2.0)(three@0.157.0)
+    specifier: 1.0.40
+    version: 1.0.40(@react-three/fiber@8.14.5)(@types/react-dom@18.2.13)(@types/react@18.2.28)(@types/three@0.157.0)(react-dom@18.2.0)(react@18.2.0)(three@0.157.0)
   react:
     specifier: ^18.2.0
     version: 18.2.0
@@ -2486,8 +2486,8 @@ packages:
     resolution: {integrity: sha512-I88TYZWc9XiYHRQ4/3c5rjjfgkjhLyW2luGIheGERbNQ6OY7yTybanSpDXZa8y7VUP9YmDcYa+eyq4ca7iLqWA==}
     dev: false
 
-  /ecctrl@1.0.33(@react-three/fiber@8.14.5)(@types/react-dom@18.2.13)(@types/react@18.2.28)(@types/three@0.157.0)(react-dom@18.2.0)(react@18.2.0)(three@0.157.0):
-    resolution: {integrity: sha512-0X7ts8woRNXdA5VeKGHRIgYHvT7go5EFTeek1BOHIxq2hkEgndl9QKYeDKAxc6AWYa5r+ucRdmjNGeCI3il80A==}
+  /ecctrl@1.0.40(@react-three/fiber@8.14.5)(@types/react-dom@18.2.13)(@types/react@18.2.28)(@types/three@0.157.0)(react-dom@18.2.0)(react@18.2.0)(three@0.157.0):
+    resolution: {integrity: sha512-0KsqBgsKCq4Zgh4qlqT9IUbr4HBoSSQ2SZOwPk6dYMYmrQ73pHRUAWkUwWfX5cfKbnygR0L1GjCjsQkUvlRZnw==}
     peerDependencies:
       '@react-three/fiber': ^8.13.3
       react: '>=18'

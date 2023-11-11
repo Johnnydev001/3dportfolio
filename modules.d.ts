@@ -1,1 +1,1 @@
-//declare module "three-stdlib";
+declare module "three-stdlib";
