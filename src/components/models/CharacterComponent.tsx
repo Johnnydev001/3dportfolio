@@ -43,28 +43,36 @@ export function CharacterComponent(props: JSX.IntrinsicElements["group"]) {
   return (
     <group
       {...props}
-      scale={1}
+      scale={1.1}
       position={[0, 0, 0]}
       rotation={[0, 0, 0]}
       dispose={null}
       ref={group}
+      castShadow
+      receiveShadow
     >
       <group name="Scene">
         <group
           name="Armature001"
+          castShadow
+          receiveShadow
           position={[0.048, 1.469, 0.557]}
           rotation={[Math.PI / 2, 0, 0]}
           scale={0.01}
         >
-          <primitive object={nodes.mixamorigHips} />
+          <primitive object={nodes.mixamorigHips} castShadow receiveShadow />
           <group name="Eyeball003">
             <skinnedMesh
               name="Cylinder059"
+              castShadow
+              receiveShadow
               geometry={nodes.Cylinder059.geometry}
               material={materials["Eyeball.016"]}
               skeleton={nodes.Cylinder059.skeleton}
             />
             <skinnedMesh
+              castShadow
+              receiveShadow
               name="Cylinder059_1"
               geometry={nodes.Cylinder059_1.geometry}
               material={materials["Iris.016"]}
@@ -72,12 +80,16 @@ export function CharacterComponent(props: JSX.IntrinsicElements["group"]) {
             />
           </group>
           <skinnedMesh
+            castShadow
+            receiveShadow
             name="Ragdoll003"
             geometry={nodes.Ragdoll003.geometry}
             material={materials["RagdollVisitorSkin.014"]}
             skeleton={nodes.Ragdoll003.skeleton}
           />
           <skinnedMesh
+            castShadow
+            receiveShadow
             name="Teeth003"
             geometry={nodes.Teeth003.geometry}
             material={nodes.Teeth003.material}

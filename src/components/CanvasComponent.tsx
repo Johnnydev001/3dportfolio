@@ -12,6 +12,7 @@ import { NavbarComponent } from "./NavbarComponent";
 import { FooterComponent } from "./FooterComponent";
 import { CharacterComponent } from "./models/CharacterComponent";
 import { OfficeComponent } from "./models/OfficeComponent";
+import { LightsComponent } from "./LightsComponent";
 
 export const CanvasComponent = () => {
   const keyboardMap = [
@@ -45,8 +46,11 @@ export const CanvasComponent = () => {
           // background: "#C1F1FF",
         }}
       >
+        <color attach={"background"} args={["#070F19"]} />
+        <fog attach={"fog"} args={["#070F19", 0, 70]} />
         <OrbitControls makeDefault />
-        <Environment preset="city" />
+
+        <LightsComponent />
 
         <Physics timeStep="vary">
           <KeyboardControls map={keyboardMap}>
@@ -56,6 +60,8 @@ export const CanvasComponent = () => {
               capsuleHalfHeight={2}
               floatHeight={1}
               autoBalance={false}
+              camInitDis={-3.4}
+              turnSpeed={12}
             >
               <EcctrlAnimation
                 characterURL={"../../public/models/character2.glb"}

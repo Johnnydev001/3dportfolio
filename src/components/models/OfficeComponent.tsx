@@ -5,8 +5,8 @@ Files: .\office.glb [29.65MB] > office-transformed.glb [1.07MB] (96%)
 */
 
 import * as THREE from "three";
-import React, { useRef } from "react";
-import { useGLTF } from "@react-three/drei";
+import React, { useEffect, useRef } from "react";
+import { useAnimations, useGLTF } from "@react-three/drei";
 import { RigidBody } from "@react-three/rapier";
 
 type GLTFResult = {
@@ -45,118 +45,234 @@ type GLTFResult = {
   };
 };
 
-type ContextType = Record<
-  string,
-  React.ForwardRefExoticComponent<JSX.IntrinsicElements["mesh"]>
->;
-
 export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
-  const { nodes, materials } = useGLTF("../../public/models/office.glb") as any;
+  const group = useRef<THREE.Group>();
+  const { nodes, materials, animations } = useGLTF(
+    "../../public/models/office.glb"
+  ) as any;
+  const { actions } = useAnimations(animations, group);
+  console.log("actions", animations);
+  useEffect(() => {
+    if (actions) {
+      actions.Typing.play();
+    }
+  }, [actions]);
+
   return (
     <RigidBody type="fixed" colliders="trimesh">
       <group
         {...props}
+        ref={group}
         scale={2}
         position={[0, -4, 10]}
         rotation={[0, Math.PI, 0]}
         dispose={null}
       >
-        <group
-          position={[0.586, 5.926, 0.26]}
-          rotation={[0, -0.466, 0]}
-          scale={[0.238, 0.14, 0.238]}
-        >
+        <group name="Scene">
+          <group
+            name="Typing"
+            position={[0.048, 2.3, -0.3]}
+            rotation={[Math.PI / 2, 0, -3.054]}
+            scale={[0.0065, 0.006, 0.0065]}
+          >
+            <primitive object={nodes.mixamorigHips} />
+            <group name="Eyeball005">
+              <skinnedMesh
+                name="Cylinder060"
+                geometry={nodes.Cylinder060.geometry}
+                material={materials.PaletteMaterial001}
+                skeleton={nodes.Cylinder060.skeleton}
+              />
+              <skinnedMesh
+                name="Cylinder060_1"
+                geometry={nodes.Cylinder060_1.geometry}
+                material={materials["Iris.017"]}
+                skeleton={nodes.Cylinder060_1.skeleton}
+              />
+            </group>
+            <skinnedMesh
+              name="Eyeglasses001"
+              geometry={nodes.Eyeglasses001.geometry}
+              material={materials.PaletteMaterial001}
+              skeleton={nodes.Eyeglasses001.skeleton}
+            />
+            <group name="Headphones001">
+              <skinnedMesh
+                name="Mesh002"
+                geometry={nodes.Mesh002.geometry}
+                material={materials.PaletteMaterial001}
+                skeleton={nodes.Mesh002.skeleton}
+              />
+              <skinnedMesh
+                name="Mesh002_1"
+                geometry={nodes.Mesh002_1.geometry}
+                material={materials.PaletteMaterial001}
+                skeleton={nodes.Mesh002_1.skeleton}
+              />
+            </group>
+            <skinnedMesh
+              name="Ragdoll005"
+              geometry={nodes.Ragdoll005.geometry}
+              material={materials.PaletteMaterial007}
+              skeleton={nodes.Ragdoll005.skeleton}
+            />
+            <skinnedMesh
+              name="Teeth005"
+              geometry={nodes.Teeth005.geometry}
+              material={nodes.Teeth005.material}
+              skeleton={nodes.Teeth005.skeleton}
+            />
+          </group>
+          <group
+            name="Laptop"
+            position={[-1.602, 1.779, -1.395]}
+            rotation={[Math.PI, -0.334, Math.PI]}
+            scale={[-0.421, -0.011, -0.421]}
+          >
+            <mesh
+              name="Mesh_2"
+              castShadow
+              receiveShadow
+              geometry={nodes.Mesh_2.geometry}
+              material={materials.Laptopscreen}
+            />
+            <mesh
+              name="Mesh_3"
+              castShadow
+              receiveShadow
+              geometry={nodes.Mesh_3.geometry}
+              material={materials.PaletteMaterial001}
+            />
+          </group>
           <mesh
-            geometry={nodes.Cylinder012.geometry}
+            name="Fan"
+            castShadow
+            receiveShadow
+            geometry={nodes.Fan.geometry}
             material={materials.PaletteMaterial002}
+            position={[-0.156, 5.926, 0.26]}
+            rotation={[0, -0.466, 0]}
+            scale={[0.238, 0.14, 0.238]}
           />
           <mesh
-            geometry={nodes.Cylinder012_1.geometry}
-            material={materials.PaletteMaterial001}
+            name="Cone"
+            castShadow
+            receiveShadow
+            geometry={nodes.Cone.geometry}
+            material={nodes.Cone.material}
+            position={[-2.806, 1.403, -0.676]}
+            rotation={[0, 1.571, 0]}
+            scale={[-0.001, -0.01, -0.001]}
+          />
+          <mesh
+            name="Lamp"
+            castShadow
+            receiveShadow
+            geometry={nodes.Lamp.geometry}
+            material={materials.PaletteMaterial003}
+            position={[-3.809, 2.742, -1.394]}
+            rotation={[0, 0.54, 0]}
+            scale={[0.705, 0.427, 0.705]}
+          />
+          <mesh
+            name="Monitor"
+            castShadow
+            receiveShadow
+            geometry={nodes.Monitor.geometry}
+            material={materials.PaletteMaterial004}
+            position={[-0.06, 2.648, -2.013]}
+            rotation={[0, 0, -Math.PI]}
+            scale={[-1.192, -0.683, -0.014]}
+          />
+          <mesh
+            name="Lightbar"
+            castShadow
+            receiveShadow
+            geometry={nodes.Lightbar.geometry}
+            material={materials.PaletteMaterial005}
+            position={[-0.057, 2.865, -1.968]}
+            rotation={[-0.144, 0, -Math.PI / 2]}
+            scale={[0.017, 0.408, 0.02]}
+          />
+          <mesh
+            name="Plantleave006"
+            castShadow
+            receiveShadow
+            geometry={nodes.Plantleave006.geometry}
+            material={materials.PaletteMaterial006}
+            position={[-2.46, 1.062, -2.231]}
+            rotation={[0.07, -0.659, -1.22]}
+            scale={[-0.251, -0.572, -0.903]}
+          />
+          <mesh
+            name="Sofa001"
+            castShadow
+            receiveShadow
+            geometry={nodes.Sofa001.geometry}
+            material={materials["Sofa feet.001"]}
+            position={[4.097, 0.428, 2.072]}
+            rotation={[0, Math.PI / 2, 0]}
+            scale={[-2.25, -0.111, -0.738]}
+          />
+          <mesh
+            name="Cylinder009"
+            castShadow
+            receiveShadow
+            geometry={nodes.Cylinder009.geometry}
+            material={materials.PaletteMaterial008}
+            position={[3.949, 2.034, -1.513]}
+            rotation={[0, 0.894, Math.PI / 2]}
+            scale={[0.007, 0.006, 0.007]}
+          />
+          <mesh
+            name="Cylinder011"
+            castShadow
+            receiveShadow
+            geometry={nodes.Cylinder011.geometry}
+            material={materials.LightPlastic}
+            position={[3.769, 2.006, -1.449]}
+            rotation={[-Math.PI, 1.571, 0]}
+            scale={[-0.007, -0.02, -0.006]}
+          />
+          <mesh
+            name="Cylinder019"
+            castShadow
+            receiveShadow
+            geometry={nodes.Cylinder019.geometry}
+            material={materials.PaletteMaterial009}
+            position={[1.342, 3.524, -2.361]}
+            rotation={[0, 0.681, -Math.PI]}
+            scale={[0.056, 0.027, 0.056]}
+          />
+          <mesh
+            name="Object_7"
+            castShadow
+            receiveShadow
+            geometry={nodes.Object_7.geometry}
+            material={materials.material_2}
+            position={[1.242, 1.849, -1.539]}
+            rotation={[0.006, -0.342, 0.017]}
+            scale={2.521}
+          />
+          <mesh
+            name="Object_4"
+            castShadow
+            receiveShadow
+            geometry={nodes.Object_4.geometry}
+            material={materials.material}
+            position={[1.227, 1.853, -1.539]}
+            scale={0.732}
+          />
+          <mesh
+            name="Object_5"
+            castShadow
+            receiveShadow
+            geometry={nodes.Object_5.geometry}
+            material={materials.material_1}
+            position={[1.227, 1.853, -1.539]}
+            scale={0.732}
           />
         </group>
-        <mesh
-          geometry={nodes.Cone.geometry}
-          material={nodes.Cone.material}
-          position={[-2.064, 1.403, -0.676]}
-          rotation={[0, 1.571, 0]}
-          scale={[-0.001, -0.01, -0.001]}
-        />
-        <mesh
-          geometry={nodes.Lamp.geometry}
-          material={materials.PaletteMaterial003}
-          position={[-3.067, 2.742, -1.394]}
-          rotation={[0, 0.54, 0]}
-          scale={[0.705, 0.427, 0.705]}
-        />
-        <mesh
-          geometry={nodes.Monitor.geometry}
-          material={materials.PaletteMaterial004}
-          position={[0.682, 2.648, -2.013]}
-          rotation={[0, 0, -Math.PI]}
-          scale={[-1.192, -0.683, -0.014]}
-        />
-        <mesh
-          geometry={nodes.Lightbar.geometry}
-          material={materials.PaletteMaterial005}
-          position={[0.685, 2.865, -1.968]}
-          rotation={[-0.144, 0, -Math.PI / 2]}
-          scale={[0.017, 0.408, 0.02]}
-        />
-        <mesh
-          geometry={nodes.Plantleave006.geometry}
-          material={materials.PaletteMaterial006}
-          position={[-1.718, 1.062, -2.231]}
-          rotation={[0.07, -0.659, -1.22]}
-          scale={[-0.251, -0.572, -0.903]}
-        />
-        <mesh
-          geometry={nodes.Sofa001.geometry}
-          material={materials["Sofa feet.001"]}
-          position={[4.839, 0.428, 2.072]}
-          rotation={[0, Math.PI / 2, 0]}
-          scale={[-2.25, -0.111, -0.738]}
-        />
-        <mesh
-          geometry={nodes.Cylinder009.geometry}
-          material={materials.PaletteMaterial007}
-          position={[4.691, 2.034, -1.513]}
-          rotation={[0, 0.894, Math.PI / 2]}
-          scale={[0.007, 0.006, 0.007]}
-        />
-        <mesh
-          geometry={nodes.Cylinder011.geometry}
-          material={materials.LightPlastic}
-          position={[4.511, 2.006, -1.449]}
-          rotation={[-Math.PI, 1.571, 0]}
-          scale={[-0.007, -0.02, -0.006]}
-        />
-        <mesh
-          geometry={nodes.Cylinder019.geometry}
-          material={materials.PaletteMaterial008}
-          position={[2.084, 3.524, -2.361]}
-          rotation={[0, 0.681, -Math.PI]}
-          scale={[0.056, 0.027, 0.056]}
-        />
-        <mesh
-          geometry={nodes.Object_7.geometry}
-          material={materials.material_2}
-          position={[1.984, 1.849, -1.539]}
-          rotation={[0.006, -0.342, 0.017]}
-          scale={2.521}
-        />
-        <mesh
-          geometry={nodes.Object_4.geometry}
-          material={materials.material}
-          position={[1.969, 1.853, -1.539]}
-          scale={0.732}
-        />
-        <mesh
-          geometry={nodes.Object_5.geometry}
-          material={materials.material_1}
-          position={[1.969, 1.853, -1.539]}
-          scale={0.732}
-        />
       </group>
     </RigidBody>
   );
