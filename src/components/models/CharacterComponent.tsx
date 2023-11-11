@@ -34,26 +34,26 @@ export function CharacterComponent(props: JSX.IntrinsicElements["group"]) {
   return (
     <group
       {...props}
-      scale={2.5}
-      position={[0, 2, 0]}
-      rotation={[0, Math.PI / 2, 0]}
+      scale={1.2}
+      position={[0, 0, 0]}
+      rotation={[0, 0, 0]}
       dispose={null}
     >
       <mesh
         geometry={nodes.Teeth001.geometry}
         material={nodes.Teeth001.material}
-        position={[-0.024, 4.112, 0.269]}
+        position={[0.03, 1.474, 0.206]}
         scale={[0.127, 0.09, 0.068]}
       />
       <mesh
         geometry={nodes.Ragdoll002.geometry}
         material={materials.RagdollVisitorSkin}
-        position={[-0.029, 4.226, 0]}
+        position={[0.03, 1.474, 0.206]}
         rotation={[0.047, 0.03, -0.004]}
         scale={[0.317, 0.35, 0.349]}
       />
       <group
-        position={[0.091, 4.278, 0.333]}
+        position={[0.03, 1.474, 0.206]}
         rotation={[-1.597, 0, 0]}
         scale={[0.057, 0.004, 0.057]}
       >

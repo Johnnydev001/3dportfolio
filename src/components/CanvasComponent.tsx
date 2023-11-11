@@ -37,8 +37,8 @@ export const CanvasComponent = () => {
       <Canvas
         shadows
         camera={{
-          position: [10, 10, 0],
-          rotation: [Math.PI, 0, Math.PI],
+          position: [0, 10, 0],
+          rotation: [0, 0, Math.PI],
         }}
         style={{
           zIndex: 1,
@@ -47,8 +47,20 @@ export const CanvasComponent = () => {
       >
         <OrbitControls makeDefault />
         <Environment preset="city" />
-        <CharacterComponent />
-        <OfficeComponent />
+
+        <Physics debug timeStep="vary">
+          <KeyboardControls map={keyboardMap}>
+            <Ecctrl
+              debug
+              capsuleRadius={0.8}
+              capsuleHalfHeight={2}
+              floatHeight={1}
+            >
+              <CharacterComponent />
+            </Ecctrl>
+          </KeyboardControls>
+          <OfficeComponent />
+        </Physics>
       </Canvas>
       <NavbarComponent />
 
