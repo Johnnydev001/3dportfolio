@@ -6,7 +6,7 @@ Files: .\ragdoll.glb [39.71MB] > ragdoll-transformed.glb [111.98KB] (100%)
 
 import * as THREE from "three";
 import React, { useRef } from "react";
-import { useAnimations, useGLTF } from "@react-three/drei";
+import { ContactShadows, useAnimations, useGLTF } from "@react-three/drei";
 
 type GLTFResult = {
   nodes: {
@@ -38,8 +38,6 @@ export function CharacterComponent(props: JSX.IntrinsicElements["group"]) {
 
   const { actions } = useAnimations<any>(animations, group);
 
-  console.log("actions", actions, animations);
-
   return (
     <group
       {...props}
@@ -52,6 +50,8 @@ export function CharacterComponent(props: JSX.IntrinsicElements["group"]) {
       receiveShadow
     >
       <group name="Scene">
+        <ContactShadows scale={10} blur={3} opacity={0.25} far={10} />
+
         <group
           name="Armature001"
           castShadow
