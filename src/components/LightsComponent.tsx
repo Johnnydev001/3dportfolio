@@ -3,16 +3,11 @@ export const LightsComponent = () => {
   return (
     <>
       {/* <Environment preset="city" /> */}
-      <SoftShadows samples={75} focus={1} size={75} />
-      <directionalLight
-        shadow-mapSize={512}
-        castShadow
-        position={[0, 15, 5]}
-        intensity={1.65}
-      >
+      <SoftShadows samples={75} focus={1.5} size={75} />
+      <directionalLight castShadow position={[0, 10, 5]} intensity={1.2}>
         <orthographicCamera
           attach="shadow-camera"
-          args={[-10, 10, -20, 20, 0.5, 300]}
+          args={[-10, 10, -20, 20, 0.25, 300]}
         />
       </directionalLight>
 

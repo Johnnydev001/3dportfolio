@@ -64,7 +64,7 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
         {...props}
         ref={group}
         scale={2}
-        position={[0, -10, 5]}
+        position={[0, -15, 5]}
         rotation={[0, Math.PI, 0]}
         dispose={null}
       >

@@ -50,8 +50,6 @@ export function CharacterComponent(props: JSX.IntrinsicElements["group"]) {
       receiveShadow
     >
       <group name="Scene">
-        <ContactShadows scale={10} blur={3} opacity={0.25} far={10} />
-
         <group
           name="Armature001"
           castShadow
