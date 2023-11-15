@@ -16,7 +16,7 @@ export const EffectsComponent = () => {
           luminanceSmoothing={0.1}
           mipmapBlur
           intensity={0.2}
-          levels={1.5}
+          levels={1.3}
           radius={1}
         />
 
@@ -24,7 +24,7 @@ export const EffectsComponent = () => {
           height={480}
           focusDistance={0}
           focalLength={0.025}
-          bokehScale={1.25}
+          bokehScale={1}
         />
         <Vignette eskil={false} opacity={0.1} />
       </EffectComposer>

@@ -32,30 +32,24 @@ export const NavbarComponent = () => {
         João Saraiva
       </a>
 
-      <div className=" flex gap-2 items-center align-middle col-start-6 col-span-3  rounded-lg p-1">
+      <div className=" flex gap-4 items-center align-middle col-start-6 col-span-3  rounded-lg p-1">
         {isNightDayModeSet && (
-          <button
-            onClick={handleToggleNightDayMode}
-            className="hover:border-b-2"
-          >
+          <button onClick={handleToggleNightDayMode}>
             <SunIcon />
           </button>
         )}
 
         {!isNightDayModeSet && (
-          <button
-            onClick={handleToggleNightDayMode}
-            className="hover:border-b-2"
-          >
+          <button onClick={handleToggleNightDayMode}>
             <MoonIcon />
           </button>
         )}
 
-        <button className="hover:border-b-2 p-1">
+        <button>
           <VolumeIcon />
         </button>
 
-        <button className="hover:border-b-2 p-1">
+        <button>
           <TranslationIcon />
         </button>
       </div>
