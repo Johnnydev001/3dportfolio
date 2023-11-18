@@ -5,43 +5,19 @@ Files: .\ragdoll.glb [39.71MB] > ragdoll-transformed.glb [111.98KB] (100%)
 */
 
 import * as THREE from "three";
-import React, { useRef } from "react";
-import { ContactShadows, useAnimations, useGLTF } from "@react-three/drei";
-
-type GLTFResult = {
-  nodes: {
-    Cylinder013: THREE.SkinnedMesh;
-    Cylinder013_1: THREE.SkinnedMesh;
-    Ragdoll003: THREE.SkinnedMesh;
-    Teeth002: THREE.SkinnedMesh;
-    mixamorigHips: THREE.Bone;
-  };
-  materials: {
-    ["Eyeball.003"]: THREE.MeshStandardMaterial;
-    ["Iris.003"]: THREE.MeshStandardMaterial;
-    ["RagdollVisitorSkin.001"]: THREE.MeshStandardMaterial;
-  };
-};
-
-type ActionName =
-  | "Armature.001|mixamo.com|Layer0"
-  | "Armature|mixamo.com|Layer0"
-  | "Armature|mixamo.com|Layer0.001"
-  | "Armature|mixamo.com|Layer0.002";
-type GLTFActions = Record<ActionName, THREE.AnimationAction>;
+import { useEffect, useRef } from "react";
+import { useGLTF } from "@react-three/drei";
 
 export function CharacterComponent(props: JSX.IntrinsicElements["group"]) {
   const group = useRef<THREE.Group>();
-  const { nodes, materials, animations } = useGLTF(
+  const { nodes, materials } = useGLTF(
     "../../public/models/character2.glb"
   ) as any;
-
-  const { actions } = useAnimations<any>(animations, group);
 
   return (
     <group
       {...props}
-      scale={1.1}
+      scale={[1.3, 1.1, 1.3]}
       position={[0, 0, 0]}
       rotation={[0, 0, 0]}
       dispose={null}

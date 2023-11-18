@@ -5,26 +5,26 @@ import {
   Bloom,
 } from "@react-three/postprocessing";
 
-export const EffectsComponent = () => {
+export const EffectsComponent = (props: {
+  isNightToggleIconClick: boolean;
+}) => {
+  const { isNightToggleIconClick = false } = props;
   return (
     <>
-      <color attach={"background"} args={["#0d6b71"]} />
-      <fog attach={"fog"} args={["#0d6b71", 25, 25]} />
       <EffectComposer>
         <Bloom
           luminanceThreshold={0.1}
           luminanceSmoothing={0.1}
           mipmapBlur
-          intensity={0.2}
+          intensity={isNightToggleIconClick ? 0.2 : 0}
           levels={1.3}
           radius={1}
         />
-
         <DepthOfField
           height={480}
           focusDistance={0}
           focalLength={0.025}
-          bokehScale={1}
+          bokehScale={0.5}
         />
         <Vignette eskil={false} opacity={0.1} />
       </EffectComposer>

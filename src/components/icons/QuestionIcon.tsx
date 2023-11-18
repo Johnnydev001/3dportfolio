@@ -1,16 +1,27 @@
-export const QuestionIcon = (props: { dispatch: any }) => {
-  const { dispatch } = props;
+import { useState } from "react";
+
+export const QuestionIcon = () => {
+  const [isQuestionIconClick, setIsQuestionIconClick] = useState(false);
 
   const handleClick = (event) => {
     event.preventDefault();
     event.stopPropagation();
-    dispatch({ type: "isQuestionIconClick" });
+
+    setIsQuestionIconClick(!isQuestionIconClick);
+
+    document.dispatchEvent(
+      new CustomEvent("toggleQuestionClick", {
+        detail: {
+          isQuestionIconClick,
+        },
+      })
+    );
   };
 
   return (
     <svg
       onClick={handleClick}
-      className={` h-8 w-8 text-red backdrop-filter backdrop-blur-lg rounded-full stroke-gray-300 hover:stroke-white hover:stroke-[1.25] hover:animate-spin hover:scale-125 hover:shadow-md`}
+      className={` h-8 w-8 text-red backdrop-filter backdrop-blur-lg rounded-full stroke-gray-300  hover:stroke-[1.25] hover:animate-spin hover:scale-110`}
       viewBox="-0.5 0 25 25"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

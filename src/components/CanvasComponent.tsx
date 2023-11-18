@@ -8,20 +8,27 @@ import { LightsComponent } from "./LightsComponent";
 import { WorldComponent } from "./WorldComponent";
 import { Perf } from "r3f-perf";
 import { EffectsComponent } from "./EffectsComponent";
-import { Suspense, useReducer } from "react";
+import { Suspense, useCallback, useEffect, useReducer } from "react";
 import { Loader } from "@react-three/drei";
 
 export const CanvasComponent = () => {
   const initialState = {
     isQuestionIconClick: false,
+    isNightToggleIconClick: false,
   };
 
   const reducer = (state, action) => {
     switch (action.type) {
-      case "isQuestionIconClick":
+      case "toggleQuestionClick":
         return {
           ...state,
           isQuestionIconClick: !state.isQuestionIconClick,
+        };
+
+      case "toggleNightDayMode":
+        return {
+          ...state,
+          isNightToggleIconClick: !state.isNightToggleIconClick,
         };
 
       default:
@@ -29,13 +36,34 @@ export const CanvasComponent = () => {
     }
   };
 
+  const handleNightModeToggle = useCallback(() => {
+    dispatch({ type: "toggleNightDayMode" });
+  }, []);
+
+  const handleQuestionIconToggle = useCallback(() => {
+    dispatch({ type: "toggleQuestionClick" });
+  }, []);
+
   const [state, dispatch] = useReducer(reducer, initialState);
+
+  useEffect(() => {
+    document.addEventListener("toggleNightDayMode", handleNightModeToggle);
+    document.addEventListener("toggleQuestionClick", handleQuestionIconToggle);
+
+    return () => {
+      document.removeEventListener("toggleNightDayMode", handleNightModeToggle);
+      document.removeEventListener(
+        "toggleQuestionClick",
+        handleQuestionIconToggle
+      );
+    };
+  });
 
   return (
     <section className="relative h-full">
       <Loader />
 
-      <NavbarComponent />
+      <NavbarComponent isNightToggleIconClick={state.isNightToggleIconClick} />
       <Canvas
         onPointerDown={(e: any) => {
           e.target.requestPointerLock();
@@ -50,8 +78,22 @@ export const CanvasComponent = () => {
         }}
       >
         <Suspense>
+          <color
+            attach={"background"}
+            args={[`${state.isNightToggleIconClick ? "#007381" : "#00ADC2"}`]}
+          />
+          <fog
+            attach={"fog"}
+            args={[
+              `${state.isNightToggleIconClick ? "#007381" : "#00ADC2"}`,
+              25,
+              25,
+            ]}
+          />
           <LightsComponent />
-          <EffectsComponent />
+          <EffectsComponent
+            isNightToggleIconClick={state.isNightToggleIconClick}
+          />
           <WorldComponent />
           <Perf position={"bottom-left"} />
         </Suspense>
@@ -60,10 +102,7 @@ export const CanvasComponent = () => {
       <aside className="flex justify-center px-20 gap-4 items-center  font-normal z-10 fixed bottom-0 w-full h-16 xs:text-xs sm:text-sm md:text-md lg:text-lg ">
         <FooterComponent />
         <button className="cursor-pointer">
-          <QuestionIcon
-            isQuestionIconHovering={state.isQuestionIconHovering}
-            dispatch={dispatch}
-          />
+          <QuestionIcon />
         </button>
       </aside>
     </section>
