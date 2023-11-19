@@ -27,14 +27,13 @@ export const NavbarComponent = (props: { isNightToggleIconClick: boolean }) => {
 
   return (
     <nav
-      className={`${
-        isNightDayModeSet ? "text-white" : "text-black"
-      } xs:text-xs sm:text-sm md:text-md lg:text-lg top-0 w-full h-16 flex justify-around  gap-4 items-center  bg-[${
-        isNightDayModeSet ? "#007381" : "#00ADC2"
-      }]  z-20 fixed backdrop-filter backdrop-blur-lg`}
+      className={`
+         "text-white xs:text-xs sm:text-sm md:text-md lg:text-lg top-0 w-full h-16 flex justify-around  gap-4 items-center  bg-[${
+           isNightDayModeSet ? "#007381" : "#00ADC2"
+         }]  z-20 fixed backdrop-filter backdrop-blur-lg`}
     >
       <a
-        className="text-2xl font-normal text-center col-start-1 col-end-2  rounded-lg p-1"
+        className="text-white text-2xl font-normal text-center col-start-1 col-end-2  rounded-lg p-1"
         href="/"
       >
         João Saraiva
@@ -42,21 +41,21 @@ export const NavbarComponent = (props: { isNightToggleIconClick: boolean }) => {
 
       <div className=" flex gap-6 items-center align-middle col-start-6 col-span-3  rounded-lg p-1">
         <button>
-          <VolumeIcon color={isNightDayModeSet ? "#fffff" : "#d1d5db"} />
+          <VolumeIcon />
         </button>
 
         <button>
-          <TranslationIcon color={isNightDayModeSet ? "#d1d5db" : "#ffffff"} />
+          <TranslationIcon />
         </button>
         {isNightDayModeSet && (
           <button onClick={handleToggleNightDayMode}>
-            <SunIcon color={isNightDayModeSet ? "#d1d5db" : "#ffffff"} />
+            <SunIcon />
           </button>
         )}
 
         {!isNightDayModeSet && (
           <button onClick={handleToggleNightDayMode}>
-            <MoonIcon color={isNightDayModeSet ? "#ffffff" : "#d1d5db"} />
+            <MoonIcon />
           </button>
         )}
       </div>

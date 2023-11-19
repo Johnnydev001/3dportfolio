@@ -21,7 +21,7 @@ export const QuestionIcon = () => {
   return (
     <svg
       onClick={handleClick}
-      className={` h-8 w-8 text-red backdrop-filter backdrop-blur-lg rounded-full stroke-gray-300  hover:stroke-[1.25] hover:animate-spin hover:scale-110`}
+      className={` h-8 w-8 text-red backdrop-filter backdrop-blur-lg rounded-full stroke-gray-300 hover:stroke-white hover:stroke-[1.25] hover:animate-spin hover:scale-110`}
       viewBox="-0.5 0 25 25"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

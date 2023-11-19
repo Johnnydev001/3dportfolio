@@ -1,7 +1,7 @@
 export const MoonIcon = () => {
   return (
     <svg
-      className="h-8 w-8 stroke-gray-300 hover:stroke-[1.25] hover:animate-spin hover:scale-110 "
+      className="h-6 w-6 stroke-white hover:stroke-[1.25] hover:animate-spin hover:scale-110 "
       viewBox="0 0 24 24"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
