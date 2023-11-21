@@ -28,16 +28,16 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
         {...props}
         ref={group}
         scale={2}
-        position={[0, -15, 5]}
+        position={[0, -1, 5]}
         rotation={[0, Math.PI, 0]}
         dispose={null}
       >
         <group name="Scene">
           <group
             name="Typing"
-            position={[-0.036, 2.24, -0.2]}
+            position={[0.048, 1.469, 0.557]}
             rotation={[Math.PI / 2, 0, Math.PI]}
-            scale={[0.006, 0.007, 0.006]}
+            scale={0.01}
           >
             <primitive object={nodes.mixamorigHips} />
             <group name="Eyeball005">
@@ -89,19 +89,19 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
           </group>
           <group
             name="Laptop"
-            position={[-1.742, 1.784, -1.65]}
-            rotation={[Math.PI, -0.334, Math.PI]}
-            scale={[-0.421, -0.011, -0.421]}
+            position={[-1.698, 1.782, -0.853]}
+            rotation={[Math.PI, -0.401, Math.PI]}
+            scale={[-0.367, -0.01, -0.367]}
           >
             <mesh
-              name="Mesh_15"
+              name="Cube001"
               castShadow
               receiveShadow
               geometry={nodes.Laptop.children[0].geometry}
               material={materials.Laptopbody}
             />
             <mesh
-              name="Mesh_16"
+              name="Cube001_1"
               castShadow
               receiveShadow
               geometry={nodes.Laptop.children[1].geometry}
@@ -114,7 +114,7 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.Cone.geometry}
             material={nodes.Cone.material}
-            position={[-2.321, 1.403, -0.676]}
+            position={[-2.321, 1.403, 0.119]}
             rotation={[0, 1.571, 0]}
             scale={[-0.001, -0.01, -0.001]}
           />
@@ -124,33 +124,33 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.Cylinder026.geometry}
             material={materials["Gameboyroundkeys.001"]}
-            position={[0.394, 1.789, -2.264]}
+            position={[0.394, 1.789, -1.468]}
             scale={[0.013, 0.004, 0.013]}
           />
           <group
             name="Lamp"
-            position={[-3.611, 2.748, -0.349]}
-            scale={[0.705, 0.427, 0.705]}
+            position={[-3.611, 2.443, -0.522]}
+            scale={[0.621, 0.376, 0.621]}
           >
-            <mesh
-              name="Cylinder003"
-              castShadow
-              receiveShadow
-              geometry={nodes.Cylinder003.geometry}
-              material={materials.Lampbody}
-            />
             <mesh
               name="Cylinder003_1"
               castShadow
               receiveShadow
               geometry={nodes.Cylinder003_1.geometry}
-              material={materials.Lightbulb}
+              material={materials.Lampbody}
             />
             <mesh
               name="Cylinder003_2"
               castShadow
               receiveShadow
               geometry={nodes.Cylinder003_2.geometry}
+              material={materials.Lightbulb}
+            />
+            <mesh
+              name="Cylinder003_3"
+              castShadow
+              receiveShadow
+              geometry={nodes.Cylinder003_3.geometry}
               material={materials.Lightbulbconnections}
             />
           </group>
@@ -160,12 +160,12 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.Deskwheels.geometry}
             material={materials.Deskwheels}
-            position={[1.602, 0.901, -1.534]}
-            scale={[0.059, 0.747, 0.869]}
+            position={[1.602, 0.901, -0.794]}
+            scale={[0.059, 0.747, 0.82]}
           />
           <group
             name="Pen"
-            position={[1.723, 1.786, -1.474]}
+            position={[1.681, 1.786, -0.276]}
             rotation={[-Math.PI / 2, 0, -0.009]}
             scale={[0.022, 0.07, 0.022]}
           >
@@ -184,7 +184,7 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
               material={materials["Pen smallbody"]}
             />
           </group>
-          <group name="Garbage" position={[-1.4, 0.492, -2.014]} scale={0.329}>
+          <group name="Garbage" position={[-1.4, 0.492, -1.218]} scale={0.329}>
             <mesh
               name="Cube018_1"
               castShadow
@@ -197,7 +197,7 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
               castShadow
               receiveShadow
               geometry={nodes.Cube018_2.geometry}
-              material={materials.Chairlift}
+              material={materials["Material.006"]}
             />
           </group>
           <mesh
@@ -206,21 +206,30 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.Cube022.geometry}
             material={materials.Deskbody}
-            position={[-0.159, 1.709, -1.611]}
-            scale={[2.191, 0.063, 1]}
+            position={[-0.159, 1.709, -0.793]}
+            scale={[2.191, 0.063, 0.89]}
           />
           <mesh
             name="Cylinder019"
             castShadow
             receiveShadow
             geometry={nodes.Cylinder019.geometry}
-            material={materials["Leaves.002"]}
-            position={[0.442, 2.126, -2.185]}
+            material={materials["Leaves.003"]}
+            position={[0.442, 2.126, -1.448]}
             scale={[0.03, 0.057, 0.03]}
+          />
+          <mesh
+            name="DCText007"
+            castShadow
+            receiveShadow
+            geometry={nodes.DCText007.geometry}
+            material={materials["Material.042"]}
+            position={[1.565, 1.78, -0.457]}
+            scale={[0.015, 0.037, 0.03]}
           />
           <group
             name="Notebook"
-            position={[1.498, 1.773, -1.554]}
+            position={[1.456, 1.773, -0.357]}
             scale={[0.085, 0.001, 0.148]}
           >
             <mesh
@@ -244,7 +253,7 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.Torus.geometry}
             material={materials["Notebook torus"]}
-            position={[1.586, 1.778, -1.506]}
+            position={[1.544, 1.778, -0.282]}
             rotation={[Math.PI / 2, 0, 0]}
             scale={[-0.006, -0.005, -0.006]}
           />
@@ -254,7 +263,7 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.Mousebody.geometry}
             material={materials.Mousebody}
-            position={[0.828, 1.759, -1.366]}
+            position={[0.828, 1.759, -0.571]}
             rotation={[0, 0.058, 0]}
             scale={[-0.089, -0.021, -0.107]}
           />
@@ -264,13 +273,13 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.Wheel.geometry}
             material={materials.Mousewheel}
-            position={[0.822, 1.823, -1.427]}
+            position={[0.822, 1.823, -0.631]}
             rotation={[-1.574, 0.004, 1.626]}
             scale={[0.015, 0.005, 0.015]}
           />
           <group
             name="Speakerbody"
-            position={[1.052, 2.09, -2.188]}
+            position={[1.052, 2.09, -1.448]}
             rotation={[0, -0.206, 0]}
             scale={[0.196, 0.318, 0.196]}
           >
@@ -295,13 +304,13 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.Speakertopsphere.geometry}
             material={materials["Speaker Spherematerial"]}
-            position={[1.016, 2.264, -2.01]}
+            position={[1.016, 2.264, -1.27]}
             rotation={[0, -0.206, 0]}
             scale={[0.05, 0.05, 0.041]}
           />
           <group
             name="Phone"
-            position={[-0.769, 1.82, -1.39]}
+            position={[-0.769, 1.82, -0.594]}
             rotation={[-Math.PI / 2, 0, -2.715]}
             scale={[0.084, 0.137, 0.032]}
           >
@@ -326,7 +335,7 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.Mug.geometry}
             material={materials.Mug}
-            position={[1.25, 1.85, -1.809]}
+            position={[1.25, 1.85, -1.014]}
             rotation={[0, -0.369, 0]}
             scale={0.079}
           />
@@ -336,7 +345,7 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.Mugbase.geometry}
             material={materials["Material.005"]}
-            position={[1.19, 1.782, -1.526]}
+            position={[1.19, 1.782, -0.731]}
             scale={[0.152, 0.009, 0.151]}
           />
           <mesh
@@ -345,13 +354,13 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.Monitor.geometry}
             material={materials["Monitor screen"]}
-            position={[-0.06, 2.851, -2.013]}
+            position={[-0.06, 2.851, -1.217]}
             rotation={[0, 0, -Math.PI]}
             scale={[-1.192, -0.683, -0.014]}
           />
           <group
             name="Lightbar"
-            position={[-0.057, 3.064, -1.968]}
+            position={[-0.057, 3.064, -1.173]}
             rotation={[-0.144, 0, -Math.PI / 2]}
             scale={[0.017, 0.408, 0.02]}
           >
@@ -370,20 +379,30 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
               material={materials.Lightbarlight}
             />
           </group>
+          <mesh
+            name="Cube025"
+            castShadow
+            receiveShadow
+            geometry={nodes.Cube025.geometry}
+            material={materials["Keyboard.005"]}
+            position={[-1.724, 1.795, -1.041]}
+            rotation={[0, 0.405, 0]}
+            scale={[0.021, 0.002, 0.017]}
+          />
           <group
             name="Plantpot"
-            position={[0.393, 2.077, -2.193]}
+            position={[0.393, 2.077, -1.456]}
             scale={[0.092, 0.068, 0.092]}
           >
             <mesh
-              name="Mesh"
+              name="Mesh_1"
               castShadow
               receiveShadow
               geometry={nodes.Plantpot.children[0].geometry}
               material={materials.Plantpotbody}
             />
             <mesh
-              name="Mesh_1"
+              name="Mesh_2"
               castShadow
               receiveShadow
               geometry={nodes.Plantpot.children[1].geometry}
@@ -396,33 +415,34 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.Plantpot001.geometry}
             material={materials["Plantpotbody.002"]}
-            position={[-2.547, 0.64, -1.343]}
+            position={[-2.623, 0.64, -0.713]}
             scale={[0.361, 0.494, 0.353]}
           />
           <mesh
-            name="Cube"
+            name="Plantleave006"
             castShadow
             receiveShadow
-            geometry={nodes.Cube.geometry}
-            material={materials.Keyboard}
-            position={[-0.396, 1.806, -1.436]}
-            scale={[0.024, 0.01, 0.022]}
+            geometry={nodes.Plantleave006.geometry}
+            material={materials["Leaves.002"]}
+            position={[-2.787, 1.062, -0.852]}
+            rotation={[0.07, -0.659, -1.22]}
+            scale={[-0.251, -0.572, -0.903]}
           />
           <group
             name="Sofa001"
-            position={[3.362, 0.448, 0.988]}
+            position={[3.362, 0.448, 1.637]}
             rotation={[-0.002, 1.365, 0.002]}
             scale={[-1.833, -0.111, -0.738]}
           >
             <mesh
-              name="Mesh_17"
+              name="Mesh_4"
               castShadow
               receiveShadow
               geometry={nodes.Sofa001.children[0].geometry}
               material={materials["Sofa body.001"]}
             />
             <mesh
-              name="Mesh_18"
+              name="Mesh_5"
               castShadow
               receiveShadow
               geometry={nodes.Sofa001.children[1].geometry}
@@ -431,7 +451,7 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
           </group>
           <group
             name="Cylinder002"
-            position={[-0.103, 0.348, -0.344]}
+            position={[-0.103, 0.348, 0.401]}
             rotation={[0, 0.592, 0]}
             scale={0.138}
           >
@@ -440,43 +460,71 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
               castShadow
               receiveShadow
               geometry={nodes.Cylinder016.geometry}
-              material={materials.Chairwheelsbody}
+              material={materials.Chairlift}
             />
             <mesh
               name="Cylinder016_1"
               castShadow
               receiveShadow
               geometry={nodes.Cylinder016_1.geometry}
-              material={materials.Chairwheelsblack}
+              material={materials.chairwheelsgray}
+            />
+            <mesh
+              name="Cylinder016_2"
+              castShadow
+              receiveShadow
+              geometry={nodes.Cylinder016_2.geometry}
+              material={materials.chairwheelsblack}
             />
           </group>
-          <mesh
-            name="Wheel1002"
-            castShadow
-            receiveShadow
-            geometry={nodes.Wheel1002.geometry}
-            material={materials.Wheel}
-            position={[-0.893, 0.18, -1.033]}
-            rotation={[Math.PI / 2, 0, 2.317]}
-            scale={[0.033, 0.024, 0.033]}
-          />
           <mesh
             name="Chairback"
             castShadow
             receiveShadow
             geometry={nodes.Chairback.geometry}
             material={materials["Material.012"]}
-            position={[-0.103, 1.928, 0.117]}
+            position={[-0.103, 1.928, 0.861]}
             rotation={[Math.PI / 2, 0, 3.133]}
             scale={[0.605, 0.069, 0.702]}
           />
+          <mesh
+            name="Chairseat"
+            castShadow
+            receiveShadow
+            geometry={nodes.Chairseat.geometry}
+            material={materials.Chairwheelsblack}
+            position={[-0.112, 1.307, 0.335]}
+            rotation={[Math.PI, -0.008, Math.PI]}
+            scale={[0.582, 0.067, 0.507]}
+          />
+          <group
+            name="Cylinder003"
+            position={[-0.694, 1.317, 0.444]}
+            rotation={[0, -0.05, -Math.PI / 2]}
+            scale={[0.066, 0.02, 0.087]}
+          >
+            <mesh
+              name="Cylinder022"
+              castShadow
+              receiveShadow
+              geometry={nodes.Cylinder022.geometry}
+              material={materials.chairhandlesblack}
+            />
+            <mesh
+              name="Cylinder022_1"
+              castShadow
+              receiveShadow
+              geometry={nodes.Cylinder022_1.geometry}
+              material={materials.chairhandlesgray}
+            />
+          </group>
           <mesh
             name="Cube006"
             castShadow
             receiveShadow
             geometry={nodes.Cube006.geometry}
             material={materials["Material.007"]}
-            position={[-0.157, 0.149, 0.371]}
+            position={[-0.157, 0.149, 0.601]}
             rotation={[3.141, 0, -3.141]}
             scale={[2.152, 0.003, 1.612]}
           />
@@ -486,8 +534,9 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.Ground004.geometry}
             material={materials.Floor}
-            position={[-0.01, 0.083, -0.559]}
-            scale={[5.056, 0.063, 5.056]}
+            position={[-0.11, 0.083, 0.493]}
+            rotation={[Math.PI, 0, Math.PI]}
+            scale={[5.075, 0.063, 4.493]}
           />
           <mesh
             name="Cylinder"
@@ -495,7 +544,7 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.Cylinder.geometry}
             material={materials["Material.017"]}
-            position={[2.897, 1.588, -1.538]}
+            position={[2.897, 1.588, -0.743]}
             rotation={[0, 0.834, 0]}
             scale={[0.329, 0.016, 0.329]}
           />
@@ -505,7 +554,7 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.Cylinder004.geometry}
             material={materials["Material.023"]}
-            position={[2.897, 1.588, -1.538]}
+            position={[2.897, 1.588, -0.743]}
             rotation={[Math.PI, -0.834, Math.PI]}
             scale={[-0.275, -0.004, -0.275]}
           />
@@ -515,7 +564,7 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.Cylinder009.geometry}
             material={materials["Material.016"]}
-            position={[2.897, 1.588, -1.538]}
+            position={[2.897, 1.588, -0.743]}
             rotation={[0, 0.157, Math.PI / 2]}
             scale={[0.006, 0.005, 0.006]}
           />
@@ -525,7 +574,7 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.Cylinder011.geometry}
             material={materials.LightPlastic}
-            position={[2.897, 1.588, -1.538]}
+            position={[2.897, 1.588, -0.743]}
             rotation={[0, 0.834, -Math.PI]}
             scale={[-0.006, -0.017, -0.005]}
           />
@@ -535,7 +584,7 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.Cube016.geometry}
             material={materials["Material.018"]}
-            position={[2.897, 1.588, -1.538]}
+            position={[2.897, 1.588, -0.743]}
             rotation={[Math.PI, -0.834, 0]}
             scale={[-0.003, -0.004, -0.012]}
           />
@@ -545,9 +594,19 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.Playbutton.geometry}
             material={materials["Material.021"]}
-            position={[2.897, 1.588, -1.538]}
+            position={[2.897, 1.588, -0.743]}
             rotation={[0, 0.834, 0]}
             scale={[-0.021, -0.002, -0.02]}
+          />
+          <mesh
+            name="Cube024"
+            castShadow
+            receiveShadow
+            geometry={nodes.Cube024.geometry}
+            material={materials["Material.008"]}
+            position={[-1.688, 1.788, -0.806]}
+            rotation={[0, 0.401, 0]}
+            scale={[0.128, 0.004, 0.073]}
           />
           <mesh
             name="Cylinder001"
@@ -555,7 +614,7 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.Cylinder001.geometry}
             material={materials["Globe light"]}
-            position={[-0.528, 2.022, -2.254]}
+            position={[-0.528, 2.022, -1.459]}
             scale={[0.083, 0.013, 0.083]}
           />
           <mesh
@@ -564,7 +623,7 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.DCText001.geometry}
             material={materials["Material.040"]}
-            position={[1.771, 1.85, -1.98]}
+            position={[1.771, 1.85, -1.185]}
             rotation={[Math.PI / 2, 0, 0.409]}
             scale={[0.036, 0.04, 0.03]}
           />
@@ -574,7 +633,7 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.DCBook001.geometry}
             material={materials.DarkBlueColor}
-            position={[1.84, 1.845, -2.059]}
+            position={[1.84, 1.845, -1.264]}
             rotation={[Math.PI, -1.173, Math.PI]}
             scale={[-0.095, -0.005, -0.14]}
           />
@@ -584,7 +643,7 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.NLPBook.geometry}
             material={materials.NLPColor}
-            position={[1.434, 1.778, -2.082]}
+            position={[1.434, 1.778, -1.287]}
             rotation={[0, -Math.PI / 2, 0]}
             scale={[-0.12, -0.005, -0.176]}
           />
@@ -594,7 +653,7 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.ReactBook.geometry}
             material={materials.ReactColor}
-            position={[1.452, 1.951, -2.082]}
+            position={[1.452, 1.951, -1.287]}
             rotation={[0, -Math.PI / 2, 0]}
             scale={[-0.12, -0.005, -0.176]}
           />
@@ -604,7 +663,7 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.AngularBook.geometry}
             material={materials.AngularColor}
-            position={[1.463, 1.895, -2.082]}
+            position={[1.463, 1.895, -1.286]}
             rotation={[Math.PI, -1.373, Math.PI]}
             scale={[-0.12, -0.007, -0.176]}
           />
@@ -614,7 +673,7 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.ThreeJsBook.geometry}
             material={materials.ThreeJsColor}
-            position={[1.447, 1.852, -2.082]}
+            position={[1.447, 1.852, -1.287]}
             rotation={[Math.PI, -1.557, Math.PI]}
             scale={[-0.12, -0.005, -0.176]}
           />
@@ -624,7 +683,7 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.AEMBook.geometry}
             material={materials.AEMColor}
-            position={[1.433, 1.821, -2.082]}
+            position={[1.433, 1.821, -1.287]}
             rotation={[0, -1.536, 0]}
             scale={[-0.12, -0.003, -0.175]}
           />
@@ -634,7 +693,7 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.MarvelBook001.geometry}
             material={materials.BlueColor}
-            position={[1.838, 1.775, -2.062]}
+            position={[1.838, 1.775, -1.267]}
             rotation={[Math.PI, -1.015, Math.PI]}
             scale={[-0.095, -0.003, -0.14]}
           />
@@ -644,7 +703,7 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.DCBook002.geometry}
             material={materials.RedColor}
-            position={[1.84, 1.821, -2.059]}
+            position={[1.84, 1.821, -1.264]}
             rotation={[Math.PI, -0.842, Math.PI]}
             scale={[-0.095, -0.003, -0.14]}
           />
@@ -654,7 +713,7 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.Dumbell.geometry}
             material={materials.Dumbell}
-            position={[-0.004, 1.872, -2.32]}
+            position={[-0.004, 1.872, -1.524]}
             rotation={[Math.PI, -0.68, Math.PI]}
             scale={[0.053, 0.025, 0.053]}
           />
@@ -664,7 +723,7 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.Bikestand.geometry}
             material={materials.Bikeseat}
-            position={[-0.548, 1.773, -2.314]}
+            position={[-0.548, 1.773, -1.519]}
             rotation={[0, 0, -Math.PI]}
             scale={[0.16, 0.002, 0.069]}
           />
@@ -674,13 +733,13 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.Cylinder021.geometry}
             material={materials["Bike body"]}
-            position={[-0.585, 1.818, -2.319]}
+            position={[-0.585, 1.818, -1.524]}
             rotation={[Math.PI / 2, 0, 0]}
             scale={[0.007, 0.001, 0.005]}
           />
           <group
             name="Cube018"
-            position={[0.33, 1.782, -2.312]}
+            position={[0.33, 1.782, -1.516]}
             scale={[0.1, 0.01, 0.167]}
           >
             <mesh
@@ -711,7 +770,7 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.Cube019.geometry}
             material={materials.Gameboycrosskeys}
-            position={[0.282, 1.79, -2.248]}
+            position={[0.282, 1.79, -1.453]}
             scale={[0.024, 0.001, 0.009]}
           />
           <mesh
@@ -720,7 +779,7 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.Cube020.geometry}
             material={materials.Gameboysquares}
-            position={[0.313, 1.791, -2.21]}
+            position={[0.313, 1.791, -1.415]}
             rotation={[0, -0.834, 0]}
             scale={[0.004, 0.001, 0.016]}
           />
@@ -730,7 +789,7 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.Object_7.geometry}
             material={materials.material_2}
-            position={[1.242, 1.849, -1.539]}
+            position={[1.242, 1.849, -0.743]}
             rotation={[0.006, -0.342, 0.017]}
             scale={2.521}
           />
@@ -740,7 +799,7 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.Object_4.geometry}
             material={materials.material}
-            position={[1.227, 1.853, -1.539]}
+            position={[1.227, 1.853, -0.743]}
             scale={0.732}
           />
           <mesh
@@ -749,12 +808,12 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes.Object_5.geometry}
             material={materials.material_1}
-            position={[1.227, 1.853, -1.539]}
+            position={[1.227, 1.853, -0.743]}
             scale={0.732}
           />
           <group
             name="URF-Height_Lampd_0"
-            position={[-0.528, 2.148, -2.257]}
+            position={[-0.528, 2.148, -1.461]}
             rotation={[-1.396, 0, 3.011]}
             scale={0.077}
           >
@@ -779,7 +838,7 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes["URF-Height_Lampd_Ice_0"].geometry}
             material={materials["Lampd_Ice.001"]}
-            position={[-0.528, 2.149, -2.257]}
+            position={[-0.528, 2.149, -1.461]}
             rotation={[-1.396, 0, 3.011]}
             scale={0.077}
           />
@@ -789,7 +848,7 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
             receiveShadow
             geometry={nodes["URF-Height_watr_0"].geometry}
             material={materials["watr.001"]}
-            position={[-0.528, 2.148, -2.257]}
+            position={[-0.528, 2.148, -1.461]}
             rotation={[-Math.PI / 2, 0, 3.011]}
             scale={0.077}
           />

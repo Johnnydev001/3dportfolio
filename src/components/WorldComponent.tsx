@@ -40,7 +40,7 @@ export const WorldComponent = () => {
   }, [gl, scene]);
 
   return (
-    <Physics timeStep="vary">
+    <Physics timeStep="vary" paused={false} gravity={[0, -4, 0]}>
       <KeyboardControls map={keyboardMap}>
         <Ecctrl
           animated
@@ -73,6 +73,7 @@ export const WorldComponent = () => {
           </EcctrlAnimation>
         </Ecctrl>
       </KeyboardControls>
+      {/* <DoorComponent /> */}
       <OfficeComponent />
     </Physics>
   );

@@ -4,12 +4,12 @@ import { QuestionIcon } from "./icons/QuestionIcon";
 import { NavbarComponent } from "./NavbarComponent";
 import { FooterComponent } from "./FooterComponent";
 
-import { LightsComponent } from "./LightsComponent";
 import { WorldComponent } from "./WorldComponent";
 import { Perf } from "r3f-perf";
 import { EffectsComponent } from "./EffectsComponent";
 import { Suspense, useCallback, useEffect, useReducer } from "react";
-import { Loader } from "@react-three/drei";
+import { Loader, OrbitControls, Sky } from "@react-three/drei";
+import { LightsComponent } from "./LightsComponent";
 
 export const CanvasComponent = () => {
   const initialState = {
@@ -90,16 +90,19 @@ export const CanvasComponent = () => {
               25,
             ]}
           />
+          {/* <Sky /> */}
           <LightsComponent />
           <EffectsComponent
             isNightToggleIconClick={state.isNightToggleIconClick}
           />
+
           <WorldComponent />
+          <OrbitControls />
           <Perf position={"bottom-left"} />
         </Suspense>
       </Canvas>
 
-      <aside className="flex justify-center px-20 gap-4 items-center  font-normal z-10 fixed bottom-0 w-full h-16 xs:text-xs sm:text-sm md:text-md lg:text-lg ">
+      <aside className="flex justify-center px-28 gap-4 items-center  font-normal z-10 fixed bottom-0 w-full h-16 xs:text-xs sm:text-sm md:text-md lg:text-lg ">
         <FooterComponent />
         <button className="cursor-pointer">
           <QuestionIcon />

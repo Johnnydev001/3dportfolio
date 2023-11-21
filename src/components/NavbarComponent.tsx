@@ -30,7 +30,7 @@ export const NavbarComponent = (props: { isNightToggleIconClick: boolean }) => {
       className={`
          "text-white xs:text-xs sm:text-sm md:text-md lg:text-lg top-0 w-full h-16 flex justify-around  gap-4 items-center  bg-[${
            isNightDayModeSet ? "#007381" : "#00ADC2"
-         }]  z-20 fixed backdrop-filter backdrop-blur-lg`}
+         }]  z-20 fixed backdrop-filter `}
     >
       <a
         className="text-white text-2xl font-normal text-center col-start-1 col-end-2  rounded-lg p-1"
