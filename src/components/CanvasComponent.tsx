@@ -10,11 +10,15 @@ import { EffectsComponent } from "./EffectsComponent";
 import { Suspense, useCallback, useEffect, useReducer } from "react";
 import { Loader, OrbitControls, Sky } from "@react-three/drei";
 import { LightsComponent } from "./LightsComponent";
+import { HelpOverlayComponent } from "./HelperOverlayComponent";
+import { CameraIcon } from "./icons/CameraIcon";
+import { PersonIcon } from "./icons/PersonIcon";
 
 export const CanvasComponent = () => {
   const initialState = {
     isQuestionIconClick: false,
     isNightToggleIconClick: false,
+    isThirdPersonModeClick: false,
   };
 
   const reducer = (state, action) => {
@@ -31,6 +35,11 @@ export const CanvasComponent = () => {
           isNightToggleIconClick: !state.isNightToggleIconClick,
         };
 
+      case "toggleGameMode":
+        return {
+          ...state,
+          isThirdPersonModeClick: !state.isThirdPersonModeClick,
+        };
       default:
         break;
     }
@@ -64,6 +73,7 @@ export const CanvasComponent = () => {
       <Loader />
 
       <NavbarComponent isNightToggleIconClick={state.isNightToggleIconClick} />
+
       <Canvas
         onPointerDown={(e: any) => {
           e.target.requestPointerLock();
@@ -104,9 +114,19 @@ export const CanvasComponent = () => {
 
       <aside className="flex justify-center px-28 gap-4 items-center  font-normal z-10 fixed bottom-0 w-full h-16 xs:text-xs sm:text-sm md:text-md lg:text-lg ">
         <FooterComponent />
-        <button className="cursor-pointer">
-          <QuestionIcon />
-        </button>
+
+        <section className="relative">
+          {state.isQuestionIconClick && <HelpOverlayComponent />}
+
+          <div className="flex space-x-4">
+            <button className="cursor-pointer">
+              {state.isThirdPersonModeClick ? <CameraIcon /> : <PersonIcon />}
+            </button>
+            <button className="cursor-pointer">
+              <QuestionIcon />
+            </button>
+          </div>
+        </section>
       </aside>
     </section>
   );

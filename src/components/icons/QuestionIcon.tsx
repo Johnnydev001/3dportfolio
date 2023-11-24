@@ -3,7 +3,10 @@ import { useState } from "react";
 export const QuestionIcon = () => {
   const [isQuestionIconClick, setIsQuestionIconClick] = useState(false);
 
-  const handleClick = (event) => {
+  const handleClick = (event: {
+    preventDefault: () => void;
+    stopPropagation: () => void;
+  }) => {
     event.preventDefault();
     event.stopPropagation();
 
