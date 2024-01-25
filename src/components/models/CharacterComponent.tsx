@@ -18,7 +18,7 @@ export function CharacterComponent(props: JSX.IntrinsicElements["group"]) {
     <group
       {...props}
       scale={[1.3, 1.1, 1.3]}
-      position={[0, 0, 0]}
+      position={[0, 0.1, 0]}
       rotation={[0, 0, 0]}
       dispose={null}
       ref={group}

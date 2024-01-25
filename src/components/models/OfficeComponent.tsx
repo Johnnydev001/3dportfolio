@@ -5,857 +5,218 @@ Files: .\office.glb [29.65MB] > office-transformed.glb [1.07MB] (96%)
 */
 
 import * as THREE from "three";
-import { useEffect, useRef } from "react";
-import { useAnimations, useGLTF } from "@react-three/drei";
+import { useRef } from "react";
+import { MeshReflectorMaterial, useGLTF } from "@react-three/drei";
 import { RigidBody } from "@react-three/rapier";
 
 export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
   const group = useRef<THREE.Group>();
-  const { nodes, materials, animations } = useGLTF(
-    "../../public/models/office.glb"
+  const { nodes, materials } = useGLTF(
+    "../../public/models/3dportfolio-transformed.glb"
   ) as any;
-  const { actions } = useAnimations(animations, group);
-
-  useEffect(() => {
-    if (actions) {
-      actions.Typing.play();
-    }
-  }, [actions]);
 
   return (
-    <RigidBody type="fixed" colliders="trimesh">
+    <group
+      {...props}
+      ref={group}
+      scale={59}
+      position={[0, 0, 0]}
+      rotation={[0, 0, 0]}
+      dispose={null}
+    >
       <group
-        {...props}
-        ref={group}
-        scale={2}
-        position={[0, -1, 5]}
-        rotation={[0, Math.PI, 0]}
-        dispose={null}
+        position={[0.02, 1.738, -2.035]}
+        rotation={[Math.PI, -0.001, Math.PI]}
+        scale={[-0.367, -0.01, -0.31]}
       >
-        <group name="Scene">
-          <group
-            name="Typing"
-            position={[0.048, 1.469, 0.557]}
-            rotation={[Math.PI / 2, 0, Math.PI]}
-            scale={0.01}
-          >
-            <primitive object={nodes.mixamorigHips} />
-            <group name="Eyeball005">
-              <skinnedMesh
-                name="Cylinder060"
-                geometry={nodes.Cylinder060.geometry}
-                material={materials["Eyeball.017"]}
-                skeleton={nodes.Cylinder060.skeleton}
-              />
-              <skinnedMesh
-                name="Cylinder060_1"
-                geometry={nodes.Cylinder060_1.geometry}
-                material={materials["Iris.017"]}
-                skeleton={nodes.Cylinder060_1.skeleton}
-              />
-            </group>
-            <skinnedMesh
-              name="Eyeglasses001"
-              geometry={nodes.Eyeglasses001.geometry}
-              material={materials["Material.037"]}
-              skeleton={nodes.Eyeglasses001.skeleton}
-            />
-            <group name="Headphones001">
-              <skinnedMesh
-                name="Mesh002"
-                geometry={nodes.Mesh002.geometry}
-                material={materials["Material.038"]}
-                skeleton={nodes.Mesh002.skeleton}
-              />
-              <skinnedMesh
-                name="Mesh002_1"
-                geometry={nodes.Mesh002_1.geometry}
-                material={materials["Material.039"]}
-                skeleton={nodes.Mesh002_1.skeleton}
-              />
-            </group>
-            <skinnedMesh
-              name="Ragdoll005"
-              geometry={nodes.Ragdoll005.geometry}
-              material={materials["Ragdollskin.001"]}
-              skeleton={nodes.Ragdoll005.skeleton}
-            />
-            <skinnedMesh
-              name="Teeth005"
-              geometry={nodes.Teeth005.geometry}
-              material={nodes.Teeth005.material}
-              skeleton={nodes.Teeth005.skeleton}
-            />
-          </group>
-          <group
-            name="Laptop"
-            position={[-1.698, 1.782, -0.853]}
-            rotation={[Math.PI, -0.401, Math.PI]}
-            scale={[-0.367, -0.01, -0.367]}
-          >
-            <mesh
-              name="Cube001"
-              castShadow
-              receiveShadow
-              geometry={nodes.Laptop.children[0].geometry}
-              material={materials.Laptopbody}
-            />
-            <mesh
-              name="Cube001_1"
-              castShadow
-              receiveShadow
-              geometry={nodes.Laptop.children[1].geometry}
-              material={materials.Laptopscreen}
-            />
-          </group>
-          <mesh
-            name="Cone"
-            castShadow
-            receiveShadow
-            geometry={nodes.Cone.geometry}
-            material={nodes.Cone.material}
-            position={[-2.321, 1.403, 0.119]}
-            rotation={[0, 1.571, 0]}
-            scale={[-0.001, -0.01, -0.001]}
-          />
-          <mesh
-            name="Cylinder026"
-            castShadow
-            receiveShadow
-            geometry={nodes.Cylinder026.geometry}
-            material={materials["Gameboyroundkeys.001"]}
-            position={[0.394, 1.789, -1.468]}
-            scale={[0.013, 0.004, 0.013]}
-          />
-          <group
-            name="Lamp"
-            position={[-3.611, 2.443, -0.522]}
-            scale={[0.621, 0.376, 0.621]}
-          >
-            <mesh
-              name="Cylinder003_1"
-              castShadow
-              receiveShadow
-              geometry={nodes.Cylinder003_1.geometry}
-              material={materials.Lampbody}
-            />
-            <mesh
-              name="Cylinder003_2"
-              castShadow
-              receiveShadow
-              geometry={nodes.Cylinder003_2.geometry}
-              material={materials.Lightbulb}
-            />
-            <mesh
-              name="Cylinder003_3"
-              castShadow
-              receiveShadow
-              geometry={nodes.Cylinder003_3.geometry}
-              material={materials.Lightbulbconnections}
-            />
-          </group>
-          <mesh
-            name="Deskwheels"
-            castShadow
-            receiveShadow
-            geometry={nodes.Deskwheels.geometry}
-            material={materials.Deskwheels}
-            position={[1.602, 0.901, -0.794]}
-            scale={[0.059, 0.747, 0.82]}
-          />
-          <group
-            name="Pen"
-            position={[1.681, 1.786, -0.276]}
-            rotation={[-Math.PI / 2, 0, -0.009]}
-            scale={[0.022, 0.07, 0.022]}
-          >
-            <mesh
-              name="Cylinder007"
-              castShadow
-              receiveShadow
-              geometry={nodes.Cylinder007.geometry}
-              material={materials["Pen body"]}
-            />
-            <mesh
-              name="Cylinder007_1"
-              castShadow
-              receiveShadow
-              geometry={nodes.Cylinder007_1.geometry}
-              material={materials["Pen smallbody"]}
-            />
-          </group>
-          <group name="Garbage" position={[-1.4, 0.492, -1.218]} scale={0.329}>
-            <mesh
-              name="Cube018_1"
-              castShadow
-              receiveShadow
-              geometry={nodes.Cube018_1.geometry}
-              material={materials["Material.009"]}
-            />
-            <mesh
-              name="Cube018_2"
-              castShadow
-              receiveShadow
-              geometry={nodes.Cube018_2.geometry}
-              material={materials["Material.006"]}
-            />
-          </group>
-          <mesh
-            name="Cube022"
-            castShadow
-            receiveShadow
-            geometry={nodes.Cube022.geometry}
-            material={materials.Deskbody}
-            position={[-0.159, 1.709, -0.793]}
-            scale={[2.191, 0.063, 0.89]}
-          />
-          <mesh
-            name="Cylinder019"
-            castShadow
-            receiveShadow
-            geometry={nodes.Cylinder019.geometry}
-            material={materials["Leaves.003"]}
-            position={[0.442, 2.126, -1.448]}
-            scale={[0.03, 0.057, 0.03]}
-          />
-          <mesh
-            name="DCText007"
-            castShadow
-            receiveShadow
-            geometry={nodes.DCText007.geometry}
-            material={materials["Material.042"]}
-            position={[1.565, 1.78, -0.457]}
-            scale={[0.015, 0.037, 0.03]}
-          />
-          <group
-            name="Notebook"
-            position={[1.456, 1.773, -0.357]}
-            scale={[0.085, 0.001, 0.148]}
-          >
-            <mesh
-              name="Cube007"
-              castShadow
-              receiveShadow
-              geometry={nodes.Cube007.geometry}
-              material={materials["Notebook body"]}
-            />
-            <mesh
-              name="Cube007_1"
-              castShadow
-              receiveShadow
-              geometry={nodes.Cube007_1.geometry}
-              material={materials["Notebook paper"]}
-            />
-          </group>
-          <mesh
-            name="Torus"
-            castShadow
-            receiveShadow
-            geometry={nodes.Torus.geometry}
-            material={materials["Notebook torus"]}
-            position={[1.544, 1.778, -0.282]}
-            rotation={[Math.PI / 2, 0, 0]}
-            scale={[-0.006, -0.005, -0.006]}
-          />
-          <mesh
-            name="Mousebody"
-            castShadow
-            receiveShadow
-            geometry={nodes.Mousebody.geometry}
-            material={materials.Mousebody}
-            position={[0.828, 1.759, -0.571]}
-            rotation={[0, 0.058, 0]}
-            scale={[-0.089, -0.021, -0.107]}
-          />
-          <mesh
-            name="Wheel"
-            castShadow
-            receiveShadow
-            geometry={nodes.Wheel.geometry}
-            material={materials.Mousewheel}
-            position={[0.822, 1.823, -0.631]}
-            rotation={[-1.574, 0.004, 1.626]}
-            scale={[0.015, 0.005, 0.015]}
-          />
-          <group
-            name="Speakerbody"
-            position={[1.052, 2.09, -1.448]}
-            rotation={[0, -0.206, 0]}
-            scale={[0.196, 0.318, 0.196]}
-          >
-            <mesh
-              name="Cube008"
-              castShadow
-              receiveShadow
-              geometry={nodes.Cube008.geometry}
-              material={materials.Speakerinterior}
-            />
-            <mesh
-              name="Cube008_1"
-              castShadow
-              receiveShadow
-              geometry={nodes.Cube008_1.geometry}
-              material={materials.Speakerbody}
-            />
-          </group>
-          <mesh
-            name="Speakertopsphere"
-            castShadow
-            receiveShadow
-            geometry={nodes.Speakertopsphere.geometry}
-            material={materials["Speaker Spherematerial"]}
-            position={[1.016, 2.264, -1.27]}
-            rotation={[0, -0.206, 0]}
-            scale={[0.05, 0.05, 0.041]}
-          />
-          <group
-            name="Phone"
-            position={[-0.769, 1.82, -0.594]}
-            rotation={[-Math.PI / 2, 0, -2.715]}
-            scale={[0.084, 0.137, 0.032]}
-          >
-            <mesh
-              name="Cube009"
-              castShadow
-              receiveShadow
-              geometry={nodes.Cube009.geometry}
-              material={materials["Phone screen"]}
-            />
-            <mesh
-              name="Cube009_1"
-              castShadow
-              receiveShadow
-              geometry={nodes.Cube009_1.geometry}
-              material={materials["Phone body"]}
-            />
-          </group>
-          <mesh
-            name="Mug"
-            castShadow
-            receiveShadow
-            geometry={nodes.Mug.geometry}
-            material={materials.Mug}
-            position={[1.25, 1.85, -1.014]}
-            rotation={[0, -0.369, 0]}
-            scale={0.079}
-          />
-          <mesh
-            name="Mugbase"
-            castShadow
-            receiveShadow
-            geometry={nodes.Mugbase.geometry}
-            material={materials["Material.005"]}
-            position={[1.19, 1.782, -0.731]}
-            scale={[0.152, 0.009, 0.151]}
-          />
-          <mesh
-            name="Monitor"
-            castShadow
-            receiveShadow
-            geometry={nodes.Monitor.geometry}
-            material={materials["Monitor screen"]}
-            position={[-0.06, 2.851, -1.217]}
-            rotation={[0, 0, -Math.PI]}
-            scale={[-1.192, -0.683, -0.014]}
-          />
-          <group
-            name="Lightbar"
-            position={[-0.057, 3.064, -1.173]}
-            rotation={[-0.144, 0, -Math.PI / 2]}
-            scale={[0.017, 0.408, 0.02]}
-          >
-            <mesh
-              name="Cylinder010"
-              castShadow
-              receiveShadow
-              geometry={nodes.Cylinder010.geometry}
-              material={materials.Lightbarbody}
-            />
-            <mesh
-              name="Cylinder010_1"
-              castShadow
-              receiveShadow
-              geometry={nodes.Cylinder010_1.geometry}
-              material={materials.Lightbarlight}
-            />
-          </group>
-          <mesh
-            name="Cube025"
-            castShadow
-            receiveShadow
-            geometry={nodes.Cube025.geometry}
-            material={materials["Keyboard.005"]}
-            position={[-1.724, 1.795, -1.041]}
-            rotation={[0, 0.405, 0]}
-            scale={[0.021, 0.002, 0.017]}
-          />
-          <group
-            name="Plantpot"
-            position={[0.393, 2.077, -1.456]}
-            scale={[0.092, 0.068, 0.092]}
-          >
-            <mesh
-              name="Mesh_1"
-              castShadow
-              receiveShadow
-              geometry={nodes.Plantpot.children[0].geometry}
-              material={materials.Plantpotbody}
-            />
-            <mesh
-              name="Mesh_2"
-              castShadow
-              receiveShadow
-              geometry={nodes.Plantpot.children[1].geometry}
-              material={materials.Plantdirt}
-            />
-          </group>
-          <mesh
-            name="Plantpot001"
-            castShadow
-            receiveShadow
-            geometry={nodes.Plantpot001.geometry}
-            material={materials["Plantpotbody.002"]}
-            position={[-2.623, 0.64, -0.713]}
-            scale={[0.361, 0.494, 0.353]}
-          />
-          <mesh
-            name="Plantleave006"
-            castShadow
-            receiveShadow
-            geometry={nodes.Plantleave006.geometry}
-            material={materials["Leaves.002"]}
-            position={[-2.787, 1.062, -0.852]}
-            rotation={[0.07, -0.659, -1.22]}
-            scale={[-0.251, -0.572, -0.903]}
-          />
-          <group
-            name="Sofa001"
-            position={[3.362, 0.448, 1.637]}
-            rotation={[-0.002, 1.365, 0.002]}
-            scale={[-1.833, -0.111, -0.738]}
-          >
-            <mesh
-              name="Mesh_4"
-              castShadow
-              receiveShadow
-              geometry={nodes.Sofa001.children[0].geometry}
-              material={materials["Sofa body.001"]}
-            />
-            <mesh
-              name="Mesh_5"
-              castShadow
-              receiveShadow
-              geometry={nodes.Sofa001.children[1].geometry}
-              material={materials["Sofa feet.001"]}
-            />
-          </group>
-          <group
-            name="Cylinder002"
-            position={[-0.103, 0.348, 0.401]}
-            rotation={[0, 0.592, 0]}
-            scale={0.138}
-          >
-            <mesh
-              name="Cylinder016"
-              castShadow
-              receiveShadow
-              geometry={nodes.Cylinder016.geometry}
-              material={materials.Chairlift}
-            />
-            <mesh
-              name="Cylinder016_1"
-              castShadow
-              receiveShadow
-              geometry={nodes.Cylinder016_1.geometry}
-              material={materials.chairwheelsgray}
-            />
-            <mesh
-              name="Cylinder016_2"
-              castShadow
-              receiveShadow
-              geometry={nodes.Cylinder016_2.geometry}
-              material={materials.chairwheelsblack}
-            />
-          </group>
-          <mesh
-            name="Chairback"
-            castShadow
-            receiveShadow
-            geometry={nodes.Chairback.geometry}
-            material={materials["Material.012"]}
-            position={[-0.103, 1.928, 0.861]}
-            rotation={[Math.PI / 2, 0, 3.133]}
-            scale={[0.605, 0.069, 0.702]}
-          />
-          <mesh
-            name="Chairseat"
-            castShadow
-            receiveShadow
-            geometry={nodes.Chairseat.geometry}
-            material={materials.Chairwheelsblack}
-            position={[-0.112, 1.307, 0.335]}
-            rotation={[Math.PI, -0.008, Math.PI]}
-            scale={[0.582, 0.067, 0.507]}
-          />
-          <group
-            name="Cylinder003"
-            position={[-0.694, 1.317, 0.444]}
-            rotation={[0, -0.05, -Math.PI / 2]}
-            scale={[0.066, 0.02, 0.087]}
-          >
-            <mesh
-              name="Cylinder022"
-              castShadow
-              receiveShadow
-              geometry={nodes.Cylinder022.geometry}
-              material={materials.chairhandlesblack}
-            />
-            <mesh
-              name="Cylinder022_1"
-              castShadow
-              receiveShadow
-              geometry={nodes.Cylinder022_1.geometry}
-              material={materials.chairhandlesgray}
-            />
-          </group>
-          <mesh
-            name="Cube006"
-            castShadow
-            receiveShadow
-            geometry={nodes.Cube006.geometry}
-            material={materials["Material.007"]}
-            position={[-0.157, 0.149, 0.601]}
-            rotation={[3.141, 0, -3.141]}
-            scale={[2.152, 0.003, 1.612]}
-          />
-          <mesh
-            name="Ground004"
-            castShadow
-            receiveShadow
-            geometry={nodes.Ground004.geometry}
-            material={materials.Floor}
-            position={[-0.11, 0.083, 0.493]}
-            rotation={[Math.PI, 0, Math.PI]}
-            scale={[5.075, 0.063, 4.493]}
-          />
-          <mesh
-            name="Cylinder"
-            castShadow
-            receiveShadow
-            geometry={nodes.Cylinder.geometry}
-            material={materials["Material.017"]}
-            position={[2.897, 1.588, -0.743]}
-            rotation={[0, 0.834, 0]}
-            scale={[0.329, 0.016, 0.329]}
-          />
-          <mesh
-            name="Cylinder004"
-            castShadow
-            receiveShadow
-            geometry={nodes.Cylinder004.geometry}
-            material={materials["Material.023"]}
-            position={[2.897, 1.588, -0.743]}
-            rotation={[Math.PI, -0.834, Math.PI]}
-            scale={[-0.275, -0.004, -0.275]}
-          />
-          <mesh
-            name="Cylinder009"
-            castShadow
-            receiveShadow
-            geometry={nodes.Cylinder009.geometry}
-            material={materials["Material.016"]}
-            position={[2.897, 1.588, -0.743]}
-            rotation={[0, 0.157, Math.PI / 2]}
-            scale={[0.006, 0.005, 0.006]}
-          />
-          <mesh
-            name="Cylinder011"
-            castShadow
-            receiveShadow
-            geometry={nodes.Cylinder011.geometry}
-            material={materials.LightPlastic}
-            position={[2.897, 1.588, -0.743]}
-            rotation={[0, 0.834, -Math.PI]}
-            scale={[-0.006, -0.017, -0.005]}
-          />
-          <mesh
-            name="Cube016"
-            castShadow
-            receiveShadow
-            geometry={nodes.Cube016.geometry}
-            material={materials["Material.018"]}
-            position={[2.897, 1.588, -0.743]}
-            rotation={[Math.PI, -0.834, 0]}
-            scale={[-0.003, -0.004, -0.012]}
-          />
-          <mesh
-            name="Playbutton"
-            castShadow
-            receiveShadow
-            geometry={nodes.Playbutton.geometry}
-            material={materials["Material.021"]}
-            position={[2.897, 1.588, -0.743]}
-            rotation={[0, 0.834, 0]}
-            scale={[-0.021, -0.002, -0.02]}
-          />
-          <mesh
-            name="Cube024"
-            castShadow
-            receiveShadow
-            geometry={nodes.Cube024.geometry}
-            material={materials["Material.008"]}
-            position={[-1.688, 1.788, -0.806]}
-            rotation={[0, 0.401, 0]}
-            scale={[0.128, 0.004, 0.073]}
-          />
-          <mesh
-            name="Cylinder001"
-            castShadow
-            receiveShadow
-            geometry={nodes.Cylinder001.geometry}
-            material={materials["Globe light"]}
-            position={[-0.528, 2.022, -1.459]}
-            scale={[0.083, 0.013, 0.083]}
-          />
-          <mesh
-            name="DCText001"
-            castShadow
-            receiveShadow
-            geometry={nodes.DCText001.geometry}
-            material={materials["Material.040"]}
-            position={[1.771, 1.85, -1.185]}
-            rotation={[Math.PI / 2, 0, 0.409]}
-            scale={[0.036, 0.04, 0.03]}
-          />
-          <mesh
-            name="DCBook001"
-            castShadow
-            receiveShadow
-            geometry={nodes.DCBook001.geometry}
-            material={materials.DarkBlueColor}
-            position={[1.84, 1.845, -1.264]}
-            rotation={[Math.PI, -1.173, Math.PI]}
-            scale={[-0.095, -0.005, -0.14]}
-          />
-          <mesh
-            name="NLPBook"
-            castShadow
-            receiveShadow
-            geometry={nodes.NLPBook.geometry}
-            material={materials.NLPColor}
-            position={[1.434, 1.778, -1.287]}
-            rotation={[0, -Math.PI / 2, 0]}
-            scale={[-0.12, -0.005, -0.176]}
-          />
-          <mesh
-            name="ReactBook"
-            castShadow
-            receiveShadow
-            geometry={nodes.ReactBook.geometry}
-            material={materials.ReactColor}
-            position={[1.452, 1.951, -1.287]}
-            rotation={[0, -Math.PI / 2, 0]}
-            scale={[-0.12, -0.005, -0.176]}
-          />
-          <mesh
-            name="AngularBook"
-            castShadow
-            receiveShadow
-            geometry={nodes.AngularBook.geometry}
-            material={materials.AngularColor}
-            position={[1.463, 1.895, -1.286]}
-            rotation={[Math.PI, -1.373, Math.PI]}
-            scale={[-0.12, -0.007, -0.176]}
-          />
-          <mesh
-            name="ThreeJsBook"
-            castShadow
-            receiveShadow
-            geometry={nodes.ThreeJsBook.geometry}
-            material={materials.ThreeJsColor}
-            position={[1.447, 1.852, -1.287]}
-            rotation={[Math.PI, -1.557, Math.PI]}
-            scale={[-0.12, -0.005, -0.176]}
-          />
-          <mesh
-            name="AEMBook"
-            castShadow
-            receiveShadow
-            geometry={nodes.AEMBook.geometry}
-            material={materials.AEMColor}
-            position={[1.433, 1.821, -1.287]}
-            rotation={[0, -1.536, 0]}
-            scale={[-0.12, -0.003, -0.175]}
-          />
-          <mesh
-            name="MarvelBook001"
-            castShadow
-            receiveShadow
-            geometry={nodes.MarvelBook001.geometry}
-            material={materials.BlueColor}
-            position={[1.838, 1.775, -1.267]}
-            rotation={[Math.PI, -1.015, Math.PI]}
-            scale={[-0.095, -0.003, -0.14]}
-          />
-          <mesh
-            name="DCBook002"
-            castShadow
-            receiveShadow
-            geometry={nodes.DCBook002.geometry}
-            material={materials.RedColor}
-            position={[1.84, 1.821, -1.264]}
-            rotation={[Math.PI, -0.842, Math.PI]}
-            scale={[-0.095, -0.003, -0.14]}
-          />
-          <mesh
-            name="Dumbell"
-            castShadow
-            receiveShadow
-            geometry={nodes.Dumbell.geometry}
-            material={materials.Dumbell}
-            position={[-0.004, 1.872, -1.524]}
-            rotation={[Math.PI, -0.68, Math.PI]}
-            scale={[0.053, 0.025, 0.053]}
-          />
-          <mesh
-            name="Bikestand"
-            castShadow
-            receiveShadow
-            geometry={nodes.Bikestand.geometry}
-            material={materials.Bikeseat}
-            position={[-0.548, 1.773, -1.519]}
-            rotation={[0, 0, -Math.PI]}
-            scale={[0.16, 0.002, 0.069]}
-          />
-          <mesh
-            name="Cylinder021"
-            castShadow
-            receiveShadow
-            geometry={nodes.Cylinder021.geometry}
-            material={materials["Bike body"]}
-            position={[-0.585, 1.818, -1.524]}
-            rotation={[Math.PI / 2, 0, 0]}
-            scale={[0.007, 0.001, 0.005]}
-          />
-          <group
-            name="Cube018"
-            position={[0.33, 1.782, -1.516]}
-            scale={[0.1, 0.01, 0.167]}
-          >
-            <mesh
-              name="Cube052"
-              castShadow
-              receiveShadow
-              geometry={nodes.Cube052.geometry}
-              material={materials.GameboyBody}
-            />
-            <mesh
-              name="Cube052_1"
-              castShadow
-              receiveShadow
-              geometry={nodes.Cube052_1.geometry}
-              material={materials.Gameboyoutsidescreen}
-            />
-            <mesh
-              name="Cube052_2"
-              castShadow
-              receiveShadow
-              geometry={nodes.Cube052_2.geometry}
-              material={materials.Gameboyscreen}
-            />
-          </group>
-          <mesh
-            name="Cube019"
-            castShadow
-            receiveShadow
-            geometry={nodes.Cube019.geometry}
-            material={materials.Gameboycrosskeys}
-            position={[0.282, 1.79, -1.453]}
-            scale={[0.024, 0.001, 0.009]}
-          />
-          <mesh
-            name="Cube020"
-            castShadow
-            receiveShadow
-            geometry={nodes.Cube020.geometry}
-            material={materials.Gameboysquares}
-            position={[0.313, 1.791, -1.415]}
-            rotation={[0, -0.834, 0]}
-            scale={[0.004, 0.001, 0.016]}
-          />
-          <mesh
-            name="Object_7"
-            castShadow
-            receiveShadow
-            geometry={nodes.Object_7.geometry}
-            material={materials.material_2}
-            position={[1.242, 1.849, -0.743]}
-            rotation={[0.006, -0.342, 0.017]}
-            scale={2.521}
-          />
-          <mesh
-            name="Object_4"
-            castShadow
-            receiveShadow
-            geometry={nodes.Object_4.geometry}
-            material={materials.material}
-            position={[1.227, 1.853, -0.743]}
-            scale={0.732}
-          />
-          <mesh
-            name="Object_5"
-            castShadow
-            receiveShadow
-            geometry={nodes.Object_5.geometry}
-            material={materials.material_1}
-            position={[1.227, 1.853, -0.743]}
-            scale={0.732}
-          />
-          <group
-            name="URF-Height_Lampd_0"
-            position={[-0.528, 2.148, -1.461]}
-            rotation={[-1.396, 0, 3.011]}
-            scale={0.077}
-          >
-            <mesh
-              name="URF-Height_Lampd_0001"
-              castShadow
-              receiveShadow
-              geometry={nodes["URF-Height_Lampd_0001"].geometry}
-              material={materials["Lampd.001"]}
-            />
-            <mesh
-              name="URF-Height_Lampd_0001_1"
-              castShadow
-              receiveShadow
-              geometry={nodes["URF-Height_Lampd_0001_1"].geometry}
-              material={materials["Material.004"]}
-            />
-          </group>
-          <mesh
-            name="URF-Height_Lampd_Ice_0"
-            castShadow
-            receiveShadow
-            geometry={nodes["URF-Height_Lampd_Ice_0"].geometry}
-            material={materials["Lampd_Ice.001"]}
-            position={[-0.528, 2.149, -1.461]}
-            rotation={[-1.396, 0, 3.011]}
-            scale={0.077}
-          />
-          <mesh
-            name="URF-Height_watr_0"
-            castShadow
-            receiveShadow
-            geometry={nodes["URF-Height_watr_0"].geometry}
-            material={materials["watr.001"]}
-            position={[-0.528, 2.148, -1.461]}
-            rotation={[-Math.PI / 2, 0, 3.011]}
-            scale={0.077}
-          />
-        </group>
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.Cube001.geometry}
+          material={materials.Laptopbody}
+        />
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.Cube001_1.geometry}
+          material={materials.Laptopscreen}
+        />
       </group>
-    </RigidBody>
+      <group
+        position={[0.605, 1.766, -2.011]}
+        rotation={[-Math.PI / 2, 0, -0.231]}
+        scale={[0.019, 0.075, 0.018]}
+      >
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.Cylinder007.geometry}
+          material={materials["Pen body"]}
+        />
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.Cylinder007_1.geometry}
+          material={materials["Pen smallbody"]}
+        />
+      </group>
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.Cylinder019.geometry}
+        material={materials["Leaves.003"]}
+        position={[0.882, 1.859, -2.083]}
+        scale={[0.032, 0.045, 0.032]}
+      />
+      <group
+        position={[0.665, 1.931, -2.492]}
+        rotation={[0, -0.331, 0]}
+        scale={[0.125, 0.203, 0.125]}
+      >
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.Cube008.geometry}
+          material={materials.Speakerbody}
+        />
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.Cube008_1.geometry}
+          material={materials.Speakerinterior}
+        />
+      </group>
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.Speakertopsphere.geometry}
+        material={materials["Speaker Spherematerial"]}
+        position={[0.628, 2.036, -2.38]}
+        rotation={[0, -0.331, 0]}
+        scale={[0.027, 0.027, 0.022]}
+      />
+      <group
+        position={[0.526, 1.788, -2.064]}
+        rotation={[-Math.PI / 2, 0, 2.914]}
+        scale={[0.035, 0.086, 0.017]}
+      >
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.Cube009.geometry}
+          material={materials["Phone screen"]}
+        />
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.Cube009_1.geometry}
+          material={materials["Phone body"]}
+        />
+      </group>
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.Mug.geometry}
+        material={materials.Mug}
+        position={[-0.522, 1.812, -2.233]}
+        rotation={[0, -0.369, 0]}
+        scale={[0.08, 0.086, 0.08]}
+      />
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.Cube025.geometry}
+        material={materials["Keyboard.005"]}
+        position={[0.066, 1.747, -2.202]}
+        rotation={[0, 0.005, 0]}
+        scale={[0.021, 0.002, 0.017]}
+      />
+      <group position={[0.833, 1.795, -2.091]} scale={[0.091, 0.053, 0.091]}>
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.Cylinder008.geometry}
+          material={materials.Plantpotbody}
+        />
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.Cylinder008_1.geometry}
+          material={materials.Plantdirt}
+        />
+      </group>
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.Cube024.geometry}
+        material={materials["Material.008"]}
+        position={[0.007, 1.745, -2.009]}
+        rotation={[0, 0.001, 0]}
+        scale={[0.161, 0.006, 0.082]}
+      />
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.Cylinder001.geometry}
+        material={materials["Material.024"]}
+        position={[-0.766, 1.865, -2.217]}
+        scale={[0.057, 0.137, 0.057]}
+      />
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.Cylinder016.geometry}
+        material={materials["Material.030"]}
+        position={[0.32, 1.803, -2.315]}
+        scale={[0.023, 0.023, 0.019]}
+      />
+      <group
+        position={[0.552, 1.732, -2.068]}
+        rotation={[-Math.PI, 0.235, -Math.PI]}
+        scale={[-0.096, -0.004, -0.141]}
+      >
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.Cube006.geometry}
+          material={materials["Material.001"]}
+        />
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.Cube006_1.geometry}
+          material={materials["NLPColor.001"]}
+        />
+      </group>
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.Cylinder018.geometry}
+        material={materials["Material.013"]}
+        position={[-0.727, 2.186, -2.477]}
+        rotation={[Math.PI / 2, 0, 0]}
+        scale={[-0.005, -0.022, -0.004]}
+      />
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.Cylinder021.geometry}
+        material={materials["bike body"]}
+        position={[-0.703, 2.186, -2.494]}
+        rotation={[0, -0.082, -Math.PI / 2]}
+        scale={[-0.004, -0.027, -0.004]}
+      />
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.Torus001.geometry}
+        material={materials["bike wheel inside.001"]}
+        position={[-0.725, 2.187, -2.477]}
+        rotation={[Math.PI / 2, 0, 0]}
+        scale={[0.038, 0.041, 0.041]}
+      />
+    </group>
   );
 }
 
-useGLTF.preload("../../public/models/office.glb");
+useGLTF.preload("../../public/models/3dportfolio-transformed.glb");

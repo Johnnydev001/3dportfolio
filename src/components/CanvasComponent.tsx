@@ -8,7 +8,16 @@ import { WorldComponent } from "./WorldComponent";
 import { Perf } from "r3f-perf";
 import { EffectsComponent } from "./EffectsComponent";
 import { Suspense, useCallback, useEffect, useReducer } from "react";
-import { Loader, OrbitControls, Sky } from "@react-three/drei";
+import {
+  Loader,
+  OrbitControls,
+  Sky,
+  CameraShake,
+  Fisheye,
+  CameraControls,
+  OrthographicCamera,
+  Stage,
+} from "@react-three/drei";
 import { LightsComponent } from "./LightsComponent";
 import { HelpOverlayComponent } from "./HelperOverlayComponent";
 import { CameraIcon } from "./icons/CameraIcon";
@@ -53,11 +62,16 @@ export const CanvasComponent = () => {
     dispatch({ type: "toggleQuestionClick" });
   }, []);
 
+  const handleCameraToggle = useCallback(() => {
+    dispatch({ type: "toggleGameMode" });
+  }, []);
+
   const [state, dispatch] = useReducer(reducer, initialState);
 
   useEffect(() => {
     document.addEventListener("toggleNightDayMode", handleNightModeToggle);
     document.addEventListener("toggleQuestionClick", handleQuestionIconToggle);
+    document.addEventListener("toggleGameMode", handleCameraToggle);
 
     return () => {
       document.removeEventListener("toggleNightDayMode", handleNightModeToggle);
@@ -65,6 +79,7 @@ export const CanvasComponent = () => {
         "toggleQuestionClick",
         handleQuestionIconToggle
       );
+      document.removeEventListener("toggleGameMode", handleCameraToggle);
     };
   });
 
@@ -75,39 +90,33 @@ export const CanvasComponent = () => {
       <NavbarComponent isNightToggleIconClick={state.isNightToggleIconClick} />
 
       <Canvas
-        onPointerDown={(e: any) => {
-          e.target.requestPointerLock();
-        }}
+        className="bg-slate-600"
+        // onPointerDown={(e: any) => {
+        //   e.target.requestPointerLock();
+        // }}
         shadows
         camera={{
-          position: [0, 10, 0],
-          rotation: [0, 0, Math.PI],
-        }}
-        style={{
-          zIndex: 1,
+          position: [-70, 10, 200],
         }}
       >
         <Suspense>
-          <color
-            attach={"background"}
-            args={[`${state.isNightToggleIconClick ? "#007381" : "#00ADC2"}`]}
-          />
-          <fog
+          <OrbitControls makeDefault maxPolarAngle={Math.PI / 2} />
+          {/* <fog
             attach={"fog"}
             args={[
-              `${state.isNightToggleIconClick ? "#007381" : "#00ADC2"}`,
-              25,
-              25,
+              `${state.isNightToggleIconClick ? "#353540" : "#ffffff"}`,
+              100,
+              150,
             ]}
-          />
-          {/* <Sky /> */}
-          <LightsComponent />
+          /> */}
+          {/* 
           <EffectsComponent
             isNightToggleIconClick={state.isNightToggleIconClick}
-          />
-
-          <WorldComponent />
-          <OrbitControls />
+          /> */}
+          <LightsComponent />
+          <Stage adjustCamera={true}>
+            <WorldComponent />
+          </Stage>
           <Perf position={"bottom-left"} />
         </Suspense>
       </Canvas>

@@ -36,7 +36,7 @@ export const NavbarComponent = (props: { isNightToggleIconClick: boolean }) => {
         className="text-white text-2xl font-normal text-center col-start-1 col-end-2  rounded-lg p-1"
         href="/"
       >
-        Test
+        João Saraiva
       </a>
 
       <div className=" flex gap-6 items-center align-middle col-start-6 col-span-3  rounded-lg p-1">

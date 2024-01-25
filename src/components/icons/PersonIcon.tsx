@@ -1,6 +1,29 @@
+import { useState } from "react";
+
 export const PersonIcon = () => {
+  const [isPersonIconClick, setIsPersonIconClick] = useState(false);
+
+  const handleClick = (event: {
+    preventDefault: () => void;
+    stopPropagation: () => void;
+  }) => {
+    event.preventDefault();
+    event.stopPropagation();
+
+    setIsPersonIconClick(!isPersonIconClick);
+
+    document.dispatchEvent(
+      new CustomEvent("toggleGameMode", {
+        detail: {
+          isPersonIconClick,
+        },
+      })
+    );
+  };
+
   return (
     <svg
+      onClick={handleClick}
       className={` h-8 w-8 text-red backdrop-filter backdrop-blur-lg rounded-full stroke-gray-300 hover:stroke-white hover:stroke-[1.25] hover:animate-spin hover:scale-110`}
       viewBox="0 0 489.3 489.3"
     >

@@ -11,7 +11,7 @@ export const EffectsComponent = (props: {
   const { isNightToggleIconClick = false } = props;
   return (
     <>
-      <EffectComposer>
+      <EffectComposer disableNormalPass>
         <Bloom
           luminanceThreshold={0.1}
           luminanceSmoothing={0.1}
@@ -26,7 +26,6 @@ export const EffectsComponent = (props: {
           focalLength={0.025}
           bokehScale={0.5}
         />
-        <Vignette eskil={false} opacity={0.1} />
       </EffectComposer>
     </>
   );
