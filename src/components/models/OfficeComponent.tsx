@@ -6,14 +6,16 @@ Files: .\office.glb [29.65MB] > office-transformed.glb [1.07MB] (96%)
 
 import * as THREE from "three";
 import { useRef } from "react";
-import { MeshReflectorMaterial, useGLTF } from "@react-three/drei";
+import { MeshReflectorMaterial, useGLTF, useTexture } from "@react-three/drei";
 import { RigidBody } from "@react-three/rapier";
 
 export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
   const group = useRef<THREE.Group>();
   const { nodes, materials } = useGLTF(
-    "../../public/models/3dportfolio-transformed.glb"
+    "../../public/models/test-transformed.glb"
   ) as any;
+
+  const bakedTexture = useTexture("../../public/models/bake.png");
 
   return (
     <group
@@ -25,60 +27,13 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
       dispose={null}
     >
       <group
-        position={[0.02, 1.738, -2.035]}
-        rotation={[Math.PI, -0.001, Math.PI]}
-        scale={[-0.367, -0.01, -0.31]}
+        position={[10.15, 1.872, -2.341]}
+        rotation={[0, -0.206, 0]}
+        scale={[0.196, 0.318, 0.196]}
       >
-        <mesh
-          castShadow
-          receiveShadow
-          geometry={nodes.Cube001.geometry}
-          material={materials.Laptopbody}
-        />
-        <mesh
-          castShadow
-          receiveShadow
-          geometry={nodes.Cube001_1.geometry}
-          material={materials.Laptopscreen}
-        />
-      </group>
-      <group
-        position={[0.605, 1.766, -2.011]}
-        rotation={[-Math.PI / 2, 0, -0.231]}
-        scale={[0.019, 0.075, 0.018]}
-      >
-        <mesh
-          castShadow
-          receiveShadow
-          geometry={nodes.Cylinder007.geometry}
-          material={materials["Pen body"]}
-        />
-        <mesh
-          castShadow
-          receiveShadow
-          geometry={nodes.Cylinder007_1.geometry}
-          material={materials["Pen smallbody"]}
-        />
-      </group>
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={nodes.Cylinder019.geometry}
-        material={materials["Leaves.003"]}
-        position={[0.882, 1.859, -2.083]}
-        scale={[0.032, 0.045, 0.032]}
-      />
-      <group
-        position={[0.665, 1.931, -2.492]}
-        rotation={[0, -0.331, 0]}
-        scale={[0.125, 0.203, 0.125]}
-      >
-        <mesh
-          castShadow
-          receiveShadow
-          geometry={nodes.Cube008.geometry}
-          material={materials.Speakerbody}
-        />
+        <mesh castShadow receiveShadow geometry={nodes.Cube008.geometry}>
+          <meshBasicMaterial map={bakedTexture} map-flipY={false} />
+        </mesh>
         <mesh
           castShadow
           receiveShadow
@@ -86,137 +41,8 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
           material={materials.Speakerinterior}
         />
       </group>
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={nodes.Speakertopsphere.geometry}
-        material={materials["Speaker Spherematerial"]}
-        position={[0.628, 2.036, -2.38]}
-        rotation={[0, -0.331, 0]}
-        scale={[0.027, 0.027, 0.022]}
-      />
-      <group
-        position={[0.526, 1.788, -2.064]}
-        rotation={[-Math.PI / 2, 0, 2.914]}
-        scale={[0.035, 0.086, 0.017]}
-      >
-        <mesh
-          castShadow
-          receiveShadow
-          geometry={nodes.Cube009.geometry}
-          material={materials["Phone screen"]}
-        />
-        <mesh
-          castShadow
-          receiveShadow
-          geometry={nodes.Cube009_1.geometry}
-          material={materials["Phone body"]}
-        />
-      </group>
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={nodes.Mug.geometry}
-        material={materials.Mug}
-        position={[-0.522, 1.812, -2.233]}
-        rotation={[0, -0.369, 0]}
-        scale={[0.08, 0.086, 0.08]}
-      />
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={nodes.Cube025.geometry}
-        material={materials["Keyboard.005"]}
-        position={[0.066, 1.747, -2.202]}
-        rotation={[0, 0.005, 0]}
-        scale={[0.021, 0.002, 0.017]}
-      />
-      <group position={[0.833, 1.795, -2.091]} scale={[0.091, 0.053, 0.091]}>
-        <mesh
-          castShadow
-          receiveShadow
-          geometry={nodes.Cylinder008.geometry}
-          material={materials.Plantpotbody}
-        />
-        <mesh
-          castShadow
-          receiveShadow
-          geometry={nodes.Cylinder008_1.geometry}
-          material={materials.Plantdirt}
-        />
-      </group>
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={nodes.Cube024.geometry}
-        material={materials["Material.008"]}
-        position={[0.007, 1.745, -2.009]}
-        rotation={[0, 0.001, 0]}
-        scale={[0.161, 0.006, 0.082]}
-      />
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={nodes.Cylinder001.geometry}
-        material={materials["Material.024"]}
-        position={[-0.766, 1.865, -2.217]}
-        scale={[0.057, 0.137, 0.057]}
-      />
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={nodes.Cylinder016.geometry}
-        material={materials["Material.030"]}
-        position={[0.32, 1.803, -2.315]}
-        scale={[0.023, 0.023, 0.019]}
-      />
-      <group
-        position={[0.552, 1.732, -2.068]}
-        rotation={[-Math.PI, 0.235, -Math.PI]}
-        scale={[-0.096, -0.004, -0.141]}
-      >
-        <mesh
-          castShadow
-          receiveShadow
-          geometry={nodes.Cube006.geometry}
-          material={materials["Material.001"]}
-        />
-        <mesh
-          castShadow
-          receiveShadow
-          geometry={nodes.Cube006_1.geometry}
-          material={materials["NLPColor.001"]}
-        />
-      </group>
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={nodes.Cylinder018.geometry}
-        material={materials["Material.013"]}
-        position={[-0.727, 2.186, -2.477]}
-        rotation={[Math.PI / 2, 0, 0]}
-        scale={[-0.005, -0.022, -0.004]}
-      />
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={nodes.Cylinder021.geometry}
-        material={materials["bike body"]}
-        position={[-0.703, 2.186, -2.494]}
-        rotation={[0, -0.082, -Math.PI / 2]}
-        scale={[-0.004, -0.027, -0.004]}
-      />
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={nodes.Torus001.geometry}
-        material={materials["bike wheel inside.001"]}
-        position={[-0.725, 2.187, -2.477]}
-        rotation={[Math.PI / 2, 0, 0]}
-        scale={[0.038, 0.041, 0.041]}
-      />
     </group>
   );
 }
 
-useGLTF.preload("../../public/models/3dportfolio-transformed.glb");
+useGLTF.preload("../../public/models/test-transformed.glb");

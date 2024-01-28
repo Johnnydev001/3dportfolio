@@ -3,6 +3,7 @@ import {
   Vignette,
   DepthOfField,
   Bloom,
+  Autofocus,
 } from "@react-three/postprocessing";
 
 export const EffectsComponent = (props: {
@@ -11,8 +12,8 @@ export const EffectsComponent = (props: {
   const { isNightToggleIconClick = false } = props;
   return (
     <>
-      <EffectComposer disableNormalPass>
-        <Bloom
+      <EffectComposer>
+        {/* <Bloom
           luminanceThreshold={0.1}
           luminanceSmoothing={0.1}
           mipmapBlur
@@ -25,7 +26,9 @@ export const EffectsComponent = (props: {
           focusDistance={0}
           focalLength={0.025}
           bokehScale={0.5}
-        />
+        /> */}
+
+        <Autofocus mouse={true} />
       </EffectComposer>
     </>
   );

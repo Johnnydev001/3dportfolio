@@ -1,7 +1,7 @@
 export const VolumeIcon = () => {
   return (
     <svg
-      className="w-7 h-7 stroke-white  hover:stroke-[1.25]  hover:animate-spin hover:scale-110"
+      className="w-6 h-6 stroke-white  hover:stroke-[1.25]  hover:animate-spin hover:scale-110"
       viewBox="0 0 24 24"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
