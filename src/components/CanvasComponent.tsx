@@ -68,26 +68,24 @@ export const CanvasComponent = () => {
         // onPointerDown={(e: any) => {
         //   e.target.requestPointerLock();
         // }}
-
+        frameloop={"demand"}
         shadows
-        //orthographic
+        // orthographic
         camera={{
           position: [-70, 10, 200],
         }}
         className="bg-gradient-radial from-[#1f3f2c] via-[#518666] to-[#56926f]"
       >
         <Suspense>
-          <OrbitControls makeDefault />
-          {/* <fog
-            attach={"fog"}
-            args={[
-              `${state.isNightToggleIconClick ? "#353540" : "#ffffff"}`,
-              100,
-              150,
-            ]}
-          /> */}
-
-          {/* <EffectsComponent
+          <Perf position={"bottom-left"} />
+          <OrbitControls
+            makeDefault
+            maxPolarAngle={Math.PI / 2}
+            maxAzimithAngle={Math.PI / 2}
+            enablePan={false}
+          />
+          {/* 
+          <EffectsComponent
             isNightToggleIconClick={state.isNightToggleIconClick}
           /> */}
           <LightsComponent />

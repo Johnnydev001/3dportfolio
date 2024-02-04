@@ -1,9 +1,8 @@
-import { BakeShadows, SoftShadows, Environment } from "@react-three/drei";
+import { SoftShadows, SpotLight } from "@react-three/drei";
 
 export const LightsComponent = () => {
   return (
     <>
-      <Environment preset="city" />
       <SoftShadows samples={80} focus={1} size={20} />
       <directionalLight castShadow position={[0, 2, 2]} intensity={1}>
         <orthographicCamera
@@ -12,6 +11,13 @@ export const LightsComponent = () => {
         />
       </directionalLight>
 
+      <SpotLight
+        position={[0, 2, 3]}
+        power={2}
+        intensity={10}
+        castShadow
+        color={"#56926f"}
+      />
       <ambientLight intensity={1} />
     </>
   );

@@ -4,6 +4,7 @@ import {
   DepthOfField,
   Bloom,
   Autofocus,
+  SSAO,
 } from "@react-three/postprocessing";
 
 export const EffectsComponent = (props: {
@@ -13,7 +14,7 @@ export const EffectsComponent = (props: {
   return (
     <>
       <EffectComposer>
-        <Bloom
+        {/* <Bloom
           luminanceThreshold={0.1}
           luminanceSmoothing={0.1}
           mipmapBlur
@@ -27,8 +28,18 @@ export const EffectsComponent = (props: {
           focalLength={0.025}
           bokehScale={0.5}
         />
+        <SSAO
+          intensity={20}
+          radius={0.1}
+          luminanceInfluence={0}
+          bias={0.035}
+          worldDistanceThreshold={0}
+          worldDistanceFalloff={0}
+          worldProximityThreshold={0}
+          worldProximityFalloff={0}
+        /> */}
 
-        <Autofocus mouse={true} />
+        <Autofocus />
       </EffectComposer>
     </>
   );

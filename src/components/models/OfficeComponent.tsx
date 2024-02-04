@@ -6,7 +6,12 @@ Files: .\office.glb [29.65MB] > office-transformed.glb [1.07MB] (96%)
 
 import * as THREE from "three";
 import { useEffect, useLayoutEffect, useRef } from "react";
-import { MeshReflectorMaterial, useGLTF, useTexture } from "@react-three/drei";
+import {
+  MeshReflectorMaterial,
+  MeshTransmissionMaterial,
+  useGLTF,
+  useTexture,
+} from "@react-three/drei";
 import { RigidBody } from "@react-three/rapier";
 
 export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
@@ -155,7 +160,17 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
           receiveShadow
           geometry={nodes.Cube009.geometry}
           material={materials["Phone screen"]}
-        />
+        >
+          <MeshTransmissionMaterial
+            color={"white"}
+            resolution={256}
+            thickness={200}
+            anisotropy={0}
+            chromaticAberration={0}
+            distortionScale={0}
+            temporalDistortion={0}
+          />
+        </mesh>
         <mesh
           name="Cube009_1"
           castShadow
@@ -188,7 +203,6 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
       <group
         name="Plantpot001"
         position={[0.848, 1.885, -2.404]}
-        rotation={[Math.PI, -1.144, Math.PI]}
         scale={[0.109, 0.089, 0.107]}
         userData={{ name: "Plantpot.001" }}
       >
@@ -460,7 +474,17 @@ export function OfficeComponent(props: JSX.IntrinsicElements["group"]) {
           receiveShadow
           geometry={nodes.Mesh_7.geometry}
           material={materials.Laptopscreen}
-        />
+        >
+          <MeshTransmissionMaterial
+            color={"white"}
+            resolution={256}
+            thickness={200}
+            anisotropy={0}
+            chromaticAberration={0}
+            distortionScale={0}
+            temporalDistortion={0}
+          />
+        </mesh>
         <mesh
           name="Mesh_8"
           castShadow
