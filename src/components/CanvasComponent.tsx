@@ -80,6 +80,7 @@ export const CanvasComponent = () => {
         // onPointerDown={(e: any) => {
         //   e.target.requestPointerLock();
         // }}
+        flat
         frameloop={"demand"}
         shadows
         camera={{
@@ -96,7 +97,7 @@ export const CanvasComponent = () => {
             polarRotateSpeed={0.5}
             azimuthRotateSpeed={0.5}
             enabled={true}
-            maxPolarAngle={Math.PI / 2.5}
+            // maxPolarAngle={Math.PI / 2.5}
             dollySpeed={0.1}
             truckSpeed={0}
             fitToSphere={worldRef.current}
@@ -107,9 +108,9 @@ export const CanvasComponent = () => {
           />
 
           <LightsComponent />
-          <Center>
+          <Stage>
             <WorldComponent />
-          </Center>
+          </Stage>
         </Suspense>
       </Canvas>
 

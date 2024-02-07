@@ -2,8 +2,7 @@ import { Environment } from "@react-three/drei";
 export const LightsComponent = () => {
   return (
     <>
-      <ambientLight intensity={10} />
-      <Environment files="../../public/hdri/room.hdr" />
+      {/* <Environment files="../../public/hdri/room.hdr" /> */}
 
       {/* 
         <orthographicCamera
