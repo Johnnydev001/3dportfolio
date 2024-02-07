@@ -84,13 +84,13 @@ export const CanvasComponent = () => {
         frameloop={"demand"}
         shadows
         camera={{
-          position: [0, 4, 7],
+          position: [0, 0, 8],
+          fov: 80,
         }}
         //className="bg-gradient-radial from-[#1f3f2c] via-[#518666] to-[#56926f]"
       >
         <Suspense>
           <color attach="background" args={["#191920"]} />
-          {/* <fog attach="fog" args={["#191920", 0, 15]} /> */}
 
           <Perf position={"bottom-left"} />
           <CameraControls
@@ -108,9 +108,9 @@ export const CanvasComponent = () => {
           />
 
           <LightsComponent />
-          <Stage>
+          <Center>
             <WorldComponent />
-          </Stage>
+          </Center>
         </Suspense>
       </Canvas>
 

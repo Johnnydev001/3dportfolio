@@ -2,7 +2,14 @@ import { Environment } from "@react-three/drei";
 export const LightsComponent = () => {
   return (
     <>
-      {/* <Environment files="../../public/hdri/room.hdr" /> */}
+      <Environment files="../../public/hdri/room.hdr" />
+
+      {/* <Environment background>
+        <mesh scale={10} position={[0, 0, -5]}>
+          <meshBasicMaterial color={"red"} />
+          <planeGeometry args={[100, 100]} />
+        </mesh>
+      </Environment> */}
 
       {/* 
         <orthographicCamera
