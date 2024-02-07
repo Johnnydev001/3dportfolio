@@ -1,10 +1,11 @@
-import { SoftShadows, SpotLight } from "@react-three/drei";
-
+import { Environment } from "@react-three/drei";
 export const LightsComponent = () => {
   return (
     <>
-      <SoftShadows samples={80} focus={1} size={20} />
-      <directionalLight castShadow position={[0, 2, 2]} intensity={1}>
+      <ambientLight intensity={10} />
+      <Environment files="../../public/hdri/room.hdr" />
+
+      {/* 
         <orthographicCamera
           attach="shadow-camera"
           args={[-10, 10, -20, 20, 0.25, 500]}
@@ -18,7 +19,7 @@ export const LightsComponent = () => {
         castShadow
         color={"#56926f"}
       />
-      <ambientLight intensity={1} />
+  */}
     </>
   );
 };

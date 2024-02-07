@@ -1,19 +1,31 @@
-import { Canvas } from "@react-three/fiber";
+import { Canvas, useThree } from "@react-three/fiber";
 
-import { NavbarComponent } from "./NavbarComponent";
 import { FooterComponent } from "./FooterComponent";
 
 import { WorldComponent } from "./WorldComponent";
 import { Perf } from "r3f-perf";
-import { EffectsComponent } from "./EffectsComponent";
-import { Suspense, useCallback, useEffect, useReducer } from "react";
-import { Loader, OrbitControls, BakeShadows, Stage } from "@react-three/drei";
+import {
+  Suspense,
+  useCallback,
+  useEffect,
+  useReducer,
+  useRef,
+  useState,
+} from "react";
+import {
+  Loader,
+  OrbitControls,
+  Center,
+  Stage,
+  CameraControls,
+} from "@react-three/drei";
 import { LightsComponent } from "./LightsComponent";
-import { PlayIcon } from "./icons/PlayIcon";
-import { VolumeIcon } from "./icons/VolumeIcon";
 import { HeaderComponent } from "./HeaderComponent";
-
+import { Box3, OrthographicCamera, Vector3 } from "three";
+import { EffectsComponent } from "./EffectsComponent";
 export const CanvasComponent = () => {
+  const worldRef = useRef();
+
   const initialState = {
     isNightToggleIconClick: false,
     isThirdPersonModeClick: false,
@@ -70,29 +82,34 @@ export const CanvasComponent = () => {
         // }}
         frameloop={"demand"}
         shadows
-        // orthographic
         camera={{
-          position: [-70, 10, 200],
+          position: [0, 4, 7],
         }}
-        className="bg-gradient-radial from-[#1f3f2c] via-[#518666] to-[#56926f]"
+        //className="bg-gradient-radial from-[#1f3f2c] via-[#518666] to-[#56926f]"
       >
         <Suspense>
+          <color attach="background" args={["#191920"]} />
+          {/* <fog attach="fog" args={["#191920", 0, 15]} /> */}
+
           <Perf position={"bottom-left"} />
-          <OrbitControls
-            makeDefault
-            maxPolarAngle={Math.PI / 2}
-            maxAzimithAngle={Math.PI / 2}
-            enablePan={false}
+          <CameraControls
+            polarRotateSpeed={0.5}
+            azimuthRotateSpeed={0.5}
+            enabled={true}
+            maxPolarAngle={Math.PI / 2.5}
+            dollySpeed={0.1}
+            truckSpeed={0}
+            fitToSphere={worldRef.current}
           />
-          {/* 
+
           <EffectsComponent
             isNightToggleIconClick={state.isNightToggleIconClick}
-          /> */}
+          />
+
           <LightsComponent />
-          <Stage adjustCamera intensity={0} environment="city">
+          <Center>
             <WorldComponent />
-          </Stage>
-          <BakeShadows />
+          </Center>
         </Suspense>
       </Canvas>
 

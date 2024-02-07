@@ -15,25 +15,8 @@ import { useEffect } from "react";
 import { ACESFilmicToneMapping } from "three";
 
 export const WorldComponent = () => {
-  // const { gl, scene } = useThree(({ gl, scene }) => ({ gl, scene }));
-
-  // useEffect(() => {
-  //   if (gl && scene) {
-  //     gl.toneMapping = ACESFilmicToneMapping;
-  //     gl.toneMappingExposure = 1.2;
-
-  //     scene.traverse((object) => {
-  //       if (object.material) {
-  //         object.material.needsUpdate = true;
-  //       }
-  //     });
-  //   }
-  // }, [gl, scene]);
-
   return (
-    <group>
-      <OfficeComponent />
-    </group>
+    <OfficeComponent />
 
     /* <Physics gravity={[0, -10, 0]}><KeyboardControls map={keyboardMap}>
         <Ecctrl
