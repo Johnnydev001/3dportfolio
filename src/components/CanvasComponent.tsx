@@ -3,9 +3,15 @@ import { Canvas, useThree } from "@react-three/fiber";
 import { FooterComponent } from "./FooterComponent";
 
 import { WorldComponent } from "./WorldComponent";
-import { Perf } from "r3f-perf";
+
 import { Suspense, useCallback, useEffect, useReducer, useRef } from "react";
-import { Loader, Center, Stage, CameraControls } from "@react-three/drei";
+import {
+  Loader,
+  Center,
+  Stage,
+  CameraControls,
+  SoftShadows,
+} from "@react-three/drei";
 import { HeaderComponent } from "./HeaderComponent";
 import { EffectsComponent } from "./EffectsComponent";
 
@@ -73,7 +79,6 @@ export const CanvasComponent = () => {
         }}
         className="bg-gradient-radial from-[#ffff]   to-[#3b4852]"
       >
-        <Perf position={"bottom-left"} />
         <CameraControls
           polarRotateSpeed={0.5}
           azimuthRotateSpeed={0.5}

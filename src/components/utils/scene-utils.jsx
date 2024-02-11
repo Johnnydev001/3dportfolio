@@ -1,12 +1,12 @@
 import { Outlines } from "@react-three/drei";
-export const displayOutline = (thickness = 0.05) => {
+export const displayOutline = (thickness = 0.03) => {
   return (
     <Outlines
-      angle={0}
+      angle={Math.PI / 1.5}
       thickness={thickness}
-      color="white"
+      color="#063970"
       screenspace={false}
-      opacity={0}
+      opacity={1}
       transparent={false}
     />
   );
