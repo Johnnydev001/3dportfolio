@@ -4,50 +4,36 @@ import { FooterComponent } from "./FooterComponent";
 
 import { WorldComponent } from "./WorldComponent";
 import { Perf } from "r3f-perf";
-import {
-  Suspense,
-  useCallback,
-  useEffect,
-  useReducer,
-  useRef,
-  useState,
-} from "react";
-import {
-  Loader,
-  OrbitControls,
-  Center,
-  Stage,
-  CameraControls,
-} from "@react-three/drei";
-import { LightsComponent } from "./LightsComponent";
+import { Suspense, useCallback, useEffect, useReducer, useRef } from "react";
+import { Loader, Center, Stage, CameraControls } from "@react-three/drei";
 import { HeaderComponent } from "./HeaderComponent";
-import { Box3, OrthographicCamera, Vector3 } from "three";
 import { EffectsComponent } from "./EffectsComponent";
+
+const initialState = {
+  isNightToggleIconClick: false,
+  isThirdPersonModeClick: false,
+};
+
+const reducer = (state, action) => {
+  switch (action.type) {
+    case "toggleNightDayMode":
+      return {
+        ...state,
+        isNightToggleIconClick: !state.isNightToggleIconClick,
+      };
+
+    case "toggleGameMode":
+      return {
+        ...state,
+        isThirdPersonModeClick: !state.isThirdPersonModeClick,
+      };
+    default:
+      break;
+  }
+};
+
 export const CanvasComponent = () => {
   const worldRef = useRef();
-
-  const initialState = {
-    isNightToggleIconClick: false,
-    isThirdPersonModeClick: false,
-  };
-
-  const reducer = (state, action) => {
-    switch (action.type) {
-      case "toggleNightDayMode":
-        return {
-          ...state,
-          isNightToggleIconClick: !state.isNightToggleIconClick,
-        };
-
-      case "toggleGameMode":
-        return {
-          ...state,
-          isThirdPersonModeClick: !state.isThirdPersonModeClick,
-        };
-      default:
-        break;
-    }
-  };
 
   const handleNightModeToggle = useCallback(() => {
     dispatch({ type: "toggleNightDayMode" });
@@ -65,7 +51,6 @@ export const CanvasComponent = () => {
 
     return () => {
       document.removeEventListener("toggleNightDayMode", handleNightModeToggle);
-
       document.removeEventListener("toggleGameMode", handleCameraToggle);
     };
   });
@@ -82,36 +67,30 @@ export const CanvasComponent = () => {
         // }}
         flat
         frameloop={"demand"}
-        shadows
+        shadows="soft"
         camera={{
-          position: [0, 0, 8],
-          fov: 80,
+          position: [0, 0, 12],
         }}
-        //className="bg-gradient-radial from-[#1f3f2c] via-[#518666] to-[#56926f]"
+        className="bg-gradient-radial from-[#ffff]   to-[#3b4852]"
       >
-        <Suspense>
-          <color attach="background" args={["#191920"]} />
+        <Perf position={"bottom-left"} />
+        <CameraControls
+          polarRotateSpeed={0.5}
+          azimuthRotateSpeed={0.5}
+          enabled={true}
+          maxPolarAngle={Math.PI / 1.9}
+          dollySpeed={0.1}
+          truckSpeed={0}
+          fitToSphere={worldRef.current}
+        />
 
-          <Perf position={"bottom-left"} />
-          <CameraControls
-            polarRotateSpeed={0.5}
-            azimuthRotateSpeed={0.5}
-            enabled={true}
-            // maxPolarAngle={Math.PI / 2.5}
-            dollySpeed={0.1}
-            truckSpeed={0}
-            fitToSphere={worldRef.current}
-          />
+        <EffectsComponent
+          isNightToggleIconClick={state.isNightToggleIconClick}
+        />
 
-          <EffectsComponent
-            isNightToggleIconClick={state.isNightToggleIconClick}
-          />
-
-          <LightsComponent />
-          <Center>
-            <WorldComponent />
-          </Center>
-        </Suspense>
+        <Center>
+          <WorldComponent />
+        </Center>
       </Canvas>
 
       <aside className="flex justify-center px-28 gap-4 items-center  font-normal z-10 fixed bottom-0 w-full h-10 xs:text-xs sm:text-sm md:text-md lg:text-md ">
