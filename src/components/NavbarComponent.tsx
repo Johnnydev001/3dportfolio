@@ -4,6 +4,7 @@ import { VolumeIcon } from "./icons/VolumeIcon.tsx";
 import { PlayIcon } from "./icons/PlayIcon.tsx";
 
 import { useState } from "react";
+import { HamburgerIcon } from "./icons/HamburgerIcon.tsx";
 
 export const NavbarComponent = (props: { isNightToggleIconClick: boolean }) => {
   const { isNightToggleIconClick = false } = props;
@@ -36,19 +37,15 @@ export const NavbarComponent = (props: { isNightToggleIconClick: boolean }) => {
       <a
         className="text-white lg:text-xl xl:text-xl md:text-md sm:text-sm font-normal text-center col-start-1 col-end-2  rounded-lg p-1"
         href="/"
+        title="Logo"
       >
         João Saraiva
       </a>
 
       <div className=" flex gap-6 items-center align-middle col-start-6 col-span-3  rounded-lg p-1">
-        <button>
-          <PlayIcon />
-        </button>
-        <button>
-          <VolumeIcon />
-        </button>
+        <HamburgerIcon />
 
-        {isNightDayModeSet ? (
+        {/* {isNightDayModeSet ? (
           <button onClick={handleToggleNightDayMode}>
             <SunIcon />
           </button>
@@ -56,7 +53,7 @@ export const NavbarComponent = (props: { isNightToggleIconClick: boolean }) => {
           <button onClick={handleToggleNightDayMode}>
             <MoonIcon />
           </button>
-        )}
+        )} */}
       </div>
     </nav>
   );

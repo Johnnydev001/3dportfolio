@@ -1,13 +1,11 @@
-import { Outlines } from "@react-three/drei";
-export const displayOutline = (thickness = 0.03) => {
-  return (
-    <Outlines
-      angle={Math.PI / 1.5}
-      thickness={thickness}
-      color="#063970"
-      screenspace={false}
-      opacity={1}
-      transparent={false}
-    />
-  );
+import { Vector3, Box3 } from "three";
+export const getModelDimensions = (model) => {
+  let box;
+  const size = new Vector3();
+
+  if (model) {
+    box = new Box3().setFromObject(model);
+    box.getSize(size);
+  }
+  return size;
 };

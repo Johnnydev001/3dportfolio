@@ -1,8 +1,10 @@
 import {
+  Center,
   Circle,
   KeyboardControls,
   MeshReflectorMaterial,
   Plane,
+  Stage,
 } from "@react-three/drei";
 
 import Ecctrl, { EcctrlAnimation } from "ecctrl";
@@ -16,7 +18,7 @@ import { OfficeComponent } from "./models/office/OfficeComponent";
 
 export const WorldComponent = () => {
   return (
-    <group>
+    <Center>
       <mesh
         rotation={[-Math.PI / 2, 0, 0]}
         position={[0, -4, -20]}
@@ -26,7 +28,7 @@ export const WorldComponent = () => {
         <shadowMaterial transparent opacity={0.45} />
       </mesh>
       <OfficeComponent />
-    </group>
+    </Center>
 
     /* <Physics gravity={[0, -10, 0]}><KeyboardControls map={keyboardMap}>
         <Ecctrl

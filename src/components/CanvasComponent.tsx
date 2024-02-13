@@ -73,9 +73,9 @@ export const CanvasComponent = () => {
         // }}
         flat
         frameloop={"demand"}
-        shadows="soft"
+        shadows
         camera={{
-          position: [0, 0, 12],
+          position: [0, 0, 8],
         }}
         className="bg-gradient-radial from-[#ffff]   to-[#3b4852]"
       >
@@ -93,9 +93,7 @@ export const CanvasComponent = () => {
           isNightToggleIconClick={state.isNightToggleIconClick}
         />
 
-        <Center>
-          <WorldComponent />
-        </Center>
+        <WorldComponent />
       </Canvas>
 
       <aside className="flex justify-center px-28 gap-4 items-center  font-normal z-10 fixed bottom-0 w-full h-10 xs:text-xs sm:text-sm md:text-md lg:text-md ">

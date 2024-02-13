@@ -6,7 +6,6 @@ import {
   SpotLightShadow,
 } from "@react-three/drei";
 import { useState, useEffect, useLayoutEffect } from "react";
-import { displayOutline } from "@components/utils/scene-utils.Jsx";
 import { renderCursor } from "@components/utils/styling-utils";
 import { Object3D, Vector3 } from "three";
 
@@ -15,11 +14,9 @@ export function OfficeComponent() {
   const [isClicked, setIsClicked] = useState(false);
   const [isLampLightOn, setIsLampLightOn] = useState(false);
 
-  const { nodes, materials, animations, scene } = useGLTF(
+  const { nodes, materials } = useGLTF(
     "../../public/models/office-transformed.glb"
   );
-
-  const { ref, actions, names } = useAnimations(animations, scene);
 
   useEffect(() => {
     if (isHovered) {
@@ -32,13 +29,6 @@ export function OfficeComponent() {
         )}'), auto`);
     }
   }, [isHovered]);
-
-  // useEffect(() => {
-  //   if (actions?.laptopopenaction) {
-  //     actions?.laptopopenaction?.reset().fadeIn(0.5).play();
-  //   }
-  //   //return () => actions["laptopopenaction"].reset().fadeOut(0.5);
-  // }, [actions]);
 
   const handleClick = (event) => {
     event.nativeEvent.preventDefault();
@@ -82,9 +72,7 @@ export function OfficeComponent() {
           receiveShadow
           geometry={nodes?.Cube009_1?.geometry}
           material={materials?.phonebody}
-        >
-          {displayOutline(0.03)}
-        </mesh>
+        ></mesh>
       </group>
     );
   };
@@ -92,7 +80,6 @@ export function OfficeComponent() {
   const renderLaptop = () => {
     return (
       <group
-        ref={ref}
         name="laptop"
         onPointerOver={() => setIsHovered(true)}
         onPointerOut={() => setIsHovered(false)}
@@ -115,9 +102,7 @@ export function OfficeComponent() {
           material={materials.laptopbody}
           position={[0.0504568815, 1.7397300005, -2.126139164]}
           scale={[0.3084389865, 0.0067190002, 0.237688005]}
-        >
-          {displayOutline(0.03)}
-        </mesh>
+        ></mesh>
         <mesh
           name="laptop"
           castShadow
@@ -307,19 +292,13 @@ export function OfficeComponent() {
             receiveShadow
             geometry={nodes.Mesh_6.geometry}
             material={materials.laptopbody2}
-          >
-            {displayOutline(0.03)}
-          </mesh>
+          ></mesh>
         </group>
       </group>
     );
   };
 
   const renderLamp = () => {
-    const depthBuffer = useDepthBuffer({ frames: 1 });
-
-    const target = new Object3D();
-    target.position.set(0, 100, 0);
     return (
       <group
         name="lamp"
@@ -335,9 +314,7 @@ export function OfficeComponent() {
           position={[0.5612925887, 1.738705039, -2.23107481]}
           rotation={[0, 0.0004837142, 0]}
           scale={[0.0723552927, 0.0041897409, 0.0629947409]}
-        >
-          {displayOutline(0.1)}
-        </mesh>
+        ></mesh>
         <mesh
           name="lamp"
           castShadow
@@ -360,9 +337,7 @@ export function OfficeComponent() {
             receiveShadow
             geometry={nodes.Cylinder050.geometry}
             material={materials.PaletteMaterial002}
-          >
-            {displayOutline(0.1)}
-          </mesh>
+          ></mesh>
           <mesh
             name="lamp"
             castShadow
@@ -437,7 +412,7 @@ export function OfficeComponent() {
   return (
     <group
       scale={15}
-      position={[0, -30, 10]}
+      position={[-1, -30, 10]}
       rotation={[0, 0, 0]}
       dispose={null}
     >
@@ -672,9 +647,7 @@ export function OfficeComponent() {
           scale={[0.0370029993, 0.002, 0.0370029882]}
           onPointerOver={() => setIsHovered(true)}
           onPointerOut={() => setIsHovered(false)}
-        >
-          {displayOutline(0.05)}
-        </mesh>
+        ></mesh>
         <mesh
           name="sportssticker"
           castShadow
@@ -686,9 +659,7 @@ export function OfficeComponent() {
           scale={[0.0370029993, 0.002, 0.0370029882]}
           onPointerOver={() => setIsHovered(true)}
           onPointerOut={() => setIsHovered(false)}
-        >
-          {displayOutline(0.03)}
-        </mesh>
+        ></mesh>
         <mesh
           name="travelsticker"
           castShadow
@@ -700,9 +671,7 @@ export function OfficeComponent() {
           scale={[0.0370029993, 0.002, 0.0370029882]}
           onPointerOver={() => setIsHovered(true)}
           onPointerOut={() => setIsHovered(false)}
-        >
-          {displayOutline(0.03)}
-        </mesh>
+        ></mesh>
         <mesh
           name="musicsticker"
           castShadow
@@ -714,9 +683,7 @@ export function OfficeComponent() {
           scale={[0.0370029993, 0.002, 0.0370029882]}
           onPointerOver={() => setIsHovered(true)}
           onPointerOut={() => setIsHovered(false)}
-        >
-          {displayOutline(0.03)}
-        </mesh>
+        ></mesh>
         <group
           name="waterbottle"
           position={[-0.474149555, 1.835392952, -2.2993679047]}

@@ -1,4 +1,4 @@
-import { Environment, SoftShadows } from "@react-three/drei";
+import { BakeShadows, Environment, SoftShadows } from "@react-three/drei";
 import { EffectComposer, Bloom } from "@react-three/postprocessing";
 
 export const EffectsComponent = (props: {
@@ -18,7 +18,7 @@ export const EffectsComponent = (props: {
           radius={1}
         />
       </EffectComposer> */}
-      <ambientLight intensity={2} />
+      <ambientLight intensity={4} />
       <Environment resolution={256} preset="city">
         <mesh scale={100} position={[0, 10, -2]}>
           <meshBasicMaterial color="white" />
@@ -27,13 +27,13 @@ export const EffectsComponent = (props: {
       </Environment>
       <directionalLight
         castShadow
-        position={[30, 15, 15]}
+        position={[7, 20, 10]}
         intensity={2}
         shadow-mapSize={1024}
       >
         <orthographicCamera
           attach="shadow-camera"
-          args={[-20, 20, -20, 20, 0.1, 50]}
+          args={[-20, 30, -20, 20, 0.1, 50]}
         />
       </directionalLight>
     </>
