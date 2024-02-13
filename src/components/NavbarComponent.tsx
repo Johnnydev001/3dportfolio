@@ -42,9 +42,8 @@ export const NavbarComponent = (props: { isNightToggleIconClick: boolean }) => {
         João Saraiva
       </a>
 
-      <div className=" flex gap-6 items-center align-middle col-start-6 col-span-3  rounded-lg p-1">
+      <div className="flex gap-6 items-center align-middle col-start-6 col-span-3 rounded-full p-1 hover:bg-gray-800">
         <HamburgerIcon />
-
         {/* {isNightDayModeSet ? (
           <button onClick={handleToggleNightDayMode}>
             <SunIcon />

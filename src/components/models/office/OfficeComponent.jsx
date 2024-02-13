@@ -411,8 +411,8 @@ export function OfficeComponent() {
 
   return (
     <group
-      scale={15}
-      position={[-1, -30, 10]}
+      scale={20}
+      position={[-1, -39, 20]}
       rotation={[0, 0, 0]}
       dispose={null}
     >
@@ -686,7 +686,7 @@ export function OfficeComponent() {
         ></mesh>
         <group
           name="waterbottle"
-          position={[-0.474149555, 1.835392952, -2.2993679047]}
+          position={[-0.474149555, 1.833392952, -2.2993679047]}
           rotation={[Math.PI, -8.74e-8, Math.PI]}
           scale={[0.0372310244, 0.1064994857, 0.0372310244]}
         >
@@ -696,14 +696,16 @@ export function OfficeComponent() {
             receiveShadow
             geometry={nodes.Mesh_7.geometry}
             material={materials.bottleblue}
+            rotation={[Math.PI, 0, Math.PI]}
           />
           <mesh
             name="Mesh_8"
             castShadow
             receiveShadow
             geometry={nodes.Mesh_8.geometry}
-            material={materials.bottlecapblue}
-          />
+          >
+            <meshStandardMaterial color="#14213d" />
+          </mesh>
         </group>
       </group>
     </group>

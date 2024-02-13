@@ -18,6 +18,7 @@ export const EffectsComponent = (props: {
           radius={1}
         />
       </EffectComposer> */}
+      <fog attach="fog" args={["#ffff", 20, 35]} />
       <ambientLight intensity={4} />
       <Environment resolution={256} preset="city">
         <mesh scale={100} position={[0, 10, -2]}>
@@ -25,9 +26,10 @@ export const EffectsComponent = (props: {
           <circleGeometry />
         </mesh>
       </Environment>
+      <directionalLight position={[15, 1, 10]} intensity={2} />
       <directionalLight
         castShadow
-        position={[7, 20, 10]}
+        position={[4, 20, 10]}
         intensity={2}
         shadow-mapSize={1024}
       >

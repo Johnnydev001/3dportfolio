@@ -71,11 +71,15 @@ export const CanvasComponent = () => {
         // onPointerDown={(e: any) => {
         //   e.target.requestPointerLock();
         // }}
+        dpr={[1, 2]}
         flat
         frameloop={"demand"}
         shadows
         camera={{
-          position: [0, 0, 8],
+          near: 1,
+          far: 25,
+          position: [0, 1.5, 11],
+          fov: 66,
         }}
         className="bg-gradient-radial from-[#ffff]   to-[#3b4852]"
       >
@@ -84,8 +88,8 @@ export const CanvasComponent = () => {
           azimuthRotateSpeed={0.5}
           enabled={true}
           maxPolarAngle={Math.PI / 1.9}
-          dollySpeed={0.1}
-          truckSpeed={0}
+          dollySpeed={0.5}
+          truckSpeed={0.4}
           fitToSphere={worldRef.current}
         />
 
@@ -96,7 +100,7 @@ export const CanvasComponent = () => {
         <WorldComponent />
       </Canvas>
 
-      <aside className="flex justify-center px-28 gap-4 items-center  font-normal z-10 fixed bottom-0 w-full h-10 xs:text-xs sm:text-sm md:text-md lg:text-md ">
+      <aside className="flex justify-center px-28 gap-4 items-center  font-normal z-10 fixed -bottom-1 w-full h-10 xs:text-xs sm:text-sm md:text-md lg:text-md ">
         <FooterComponent />
       </aside>
     </section>
