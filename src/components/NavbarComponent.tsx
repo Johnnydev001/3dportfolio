@@ -2,9 +2,11 @@ import { MoonIcon } from "./icons/MoonIcon.tsx";
 import { SunIcon } from "./icons/SunIcon.tsx";
 import { VolumeIcon } from "./icons/VolumeIcon.tsx";
 import { PlayIcon } from "./icons/PlayIcon.tsx";
+import logo from "../../public/imgs/logo.png";
 
 import { useState } from "react";
 import { HamburgerIcon } from "./icons/HamburgerIcon.tsx";
+import { Test } from "./icons/test.jsx";
 
 export const NavbarComponent = (props: { isNightToggleIconClick: boolean }) => {
   const { isNightToggleIconClick = false } = props;
@@ -39,7 +41,7 @@ export const NavbarComponent = (props: { isNightToggleIconClick: boolean }) => {
         href="/"
         title="Logo"
       >
-        João Saraiva
+        <Test />
       </a>
 
       <div className="flex gap-6 items-center align-middle col-start-6 col-span-3 rounded-full p-1 hover:bg-gray-800">
