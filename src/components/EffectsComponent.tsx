@@ -28,6 +28,7 @@ export const EffectsComponent = (props: {
       </Environment>
       <directionalLight position={[15, 1, 10]} intensity={2} />
       <directionalLight
+        shadow-normalBias={0.1}
         castShadow
         position={[4, 20, 10]}
         intensity={2}

@@ -481,11 +481,13 @@ export function OfficeComponent() {
             receiveShadow
             geometry={nodes.Mesh_1.geometry}
             material={materials.PaletteMaterial002}
+            position={[0, 0.1, 0]}
+            scale={1.1}
           />
         </group>
         <group
           name="plantpot2"
-          position={[0.665448308, 1.803957901, -2.4021646976]}
+          position={[0.665448308, 1.827957901, -2.4021646976]}
           rotation={[0, 1.3162924475, 0]}
           scale={[0.0629998147, 0.05154109, 0.0616648942]}
         >
@@ -495,65 +497,70 @@ export function OfficeComponent() {
             receiveShadow
             geometry={nodes["Mesh_2"]?.geometry}
             material={materials.plantpotbody2}
-          />
+            scale={[1.1, 1.2, 1.1]}
+          ></mesh>
           <mesh
+            scale={1.1}
+            position={[0, 0.05, 0]}
             name="Mesh_3"
             castShadow
             receiveShadow
             geometry={nodes.Mesh_3?.geometry}
             material={materials?.PaletteMaterial002}
+          ></mesh>
+        </group>
+        <group position={[0, -0.01, 0]}>
+          <mesh
+            name="Plantleave008"
+            castShadow
+            receiveShadow
+            geometry={nodes.Plantleave008.geometry}
+            material={materials.PaletteMaterial004}
+            position={[0.6561586261, 1.8579072952, -2.3948025703]}
+            rotation={[-9.1e-9, 0.2172021855, 2.0426305445]}
+            scale={[0.0413574018, 0.0940905362, 0.1502788663]}
+          />
+          <mesh
+            name="Plantleave001"
+            castShadow
+            receiveShadow
+            geometry={nodes.Plantleave001.geometry}
+            material={materials.PaletteMaterial004}
+            position={[0.693754673, 1.8545209169, -2.4110171795]}
+            rotation={[Math.PI, -0.1091314152, -1.0989623301]}
+            scale={[0.0271020886, 0.1018465608, 0.1288030297]}
+          />
+          <mesh
+            name="Plantleave002"
+            castShadow
+            receiveShadow
+            geometry={nodes.Plantleave002.geometry}
+            material={materials.PaletteMaterial004}
+            position={[0.6559082866, 1.8553752899, -2.4270961285]}
+            rotation={[-7.26e-8, -0.9285601077, -1.0989627525]}
+            scale={[-0.0359619334, -0.0956439078, -0.1690901965]}
+          />
+          <mesh
+            name="Plantleave003"
+            castShadow
+            receiveShadow
+            geometry={nodes.Plantleave003.geometry}
+            material={materials.PaletteMaterial004}
+            position={[0.6829721928, 1.874756217, -2.3941302299]}
+            rotation={[Math.PI, 1.115539624, -1.0989621719]}
+            scale={[0.0289470404, 0.072508648, 0.113797076]}
+          />
+          <mesh
+            name="Plantleave004"
+            castShadow
+            receiveShadow
+            geometry={nodes.Plantleave004.geometry}
+            material={materials.PaletteMaterial004}
+            position={[0.6832307577, 1.8612170219, -2.4141290188]}
+            rotation={[-Math.PI, -1.2328851625, -1.0989626223]}
+            scale={[0.0426796079, 0.07563667, 0.1061343402]}
           />
         </group>
-        <mesh
-          name="Plantleave008"
-          castShadow
-          receiveShadow
-          geometry={nodes.Plantleave008.geometry}
-          material={materials.PaletteMaterial004}
-          position={[0.6561586261, 1.8579072952, -2.3948025703]}
-          rotation={[-9.1e-9, 0.2172021855, 2.0426305445]}
-          scale={[0.0413574018, 0.0940905362, 0.1502788663]}
-        />
-        <mesh
-          name="Plantleave001"
-          castShadow
-          receiveShadow
-          geometry={nodes.Plantleave001.geometry}
-          material={materials.PaletteMaterial004}
-          position={[0.693754673, 1.8545209169, -2.4110171795]}
-          rotation={[Math.PI, -0.1091314152, -1.0989623301]}
-          scale={[0.0271020886, 0.1018465608, 0.1288030297]}
-        />
-        <mesh
-          name="Plantleave002"
-          castShadow
-          receiveShadow
-          geometry={nodes.Plantleave002.geometry}
-          material={materials.PaletteMaterial004}
-          position={[0.6559082866, 1.8553752899, -2.4270961285]}
-          rotation={[-7.26e-8, -0.9285601077, -1.0989627525]}
-          scale={[-0.0359619334, -0.0956439078, -0.1690901965]}
-        />
-        <mesh
-          name="Plantleave003"
-          castShadow
-          receiveShadow
-          geometry={nodes.Plantleave003.geometry}
-          material={materials.PaletteMaterial004}
-          position={[0.6829721928, 1.874756217, -2.3941302299]}
-          rotation={[Math.PI, 1.115539624, -1.0989621719]}
-          scale={[0.0289470404, 0.072508648, 0.113797076]}
-        />
-        <mesh
-          name="Plantleave004"
-          castShadow
-          receiveShadow
-          geometry={nodes.Plantleave004.geometry}
-          material={materials.PaletteMaterial004}
-          position={[0.6832307577, 1.8612170219, -2.4141290188]}
-          rotation={[-Math.PI, -1.2328851625, -1.0989626223]}
-          scale={[0.0426796079, 0.07563667, 0.1061343402]}
-        />
         <group
           name="cactus2"
           position={[-0.5817199349, 1.8474866152, -2.390329361]}
@@ -684,29 +691,6 @@ export function OfficeComponent() {
           onPointerOver={() => setIsHovered(true)}
           onPointerOut={() => setIsHovered(false)}
         ></mesh>
-        <group
-          name="waterbottle"
-          position={[-0.474149555, 1.833392952, -2.2993679047]}
-          rotation={[Math.PI, -8.74e-8, Math.PI]}
-          scale={[0.0372310244, 0.1064994857, 0.0372310244]}
-        >
-          <mesh
-            name="Mesh_7"
-            castShadow
-            receiveShadow
-            geometry={nodes.Mesh_7.geometry}
-            material={materials.bottleblue}
-            rotation={[Math.PI, 0, Math.PI]}
-          />
-          <mesh
-            name="Mesh_8"
-            castShadow
-            receiveShadow
-            geometry={nodes.Mesh_8.geometry}
-          >
-            <meshStandardMaterial color="#14213d" />
-          </mesh>
-        </group>
       </group>
     </group>
   );
