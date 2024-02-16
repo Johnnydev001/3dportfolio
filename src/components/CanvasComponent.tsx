@@ -4,7 +4,14 @@ import { FooterComponent } from "./FooterComponent";
 
 import { WorldComponent } from "./WorldComponent";
 
-import { Suspense, useCallback, useEffect, useReducer, useRef } from "react";
+import {
+  Suspense,
+  useCallback,
+  useEffect,
+  useReducer,
+  useRef,
+  useState,
+} from "react";
 import {
   Loader,
   Center,
@@ -68,12 +75,8 @@ export const CanvasComponent = () => {
       <HeaderComponent isNightToggleIconClick={state.isNightToggleIconClick} />
 
       <Canvas
-        // onPointerDown={(e: any) => {
-        //   e.target.requestPointerLock();
-        // }}
         dpr={[1, 2]}
         flat
-        frameloop={"demand"}
         shadows
         camera={{
           near: 1,

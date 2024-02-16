@@ -3,20 +3,75 @@ import {
   SpotLight,
   useGLTF,
   useDepthBuffer,
-  SpotLightShadow,
 } from "@react-three/drei";
-import { useState, useEffect, useLayoutEffect } from "react";
+import { useSpring, a, config } from "@react-spring/three";
+import { useState, useEffect, useLayoutEffect, useReducer } from "react";
 import { renderCursor } from "@components/utils/styling-utils";
 import { Object3D, Vector3 } from "three";
 
-export function OfficeComponent() {
-  const [isHovered, setIsHovered] = useState(false);
-  const [isClicked, setIsClicked] = useState(false);
-  const [isLampLightOn, setIsLampLightOn] = useState(false);
+const initialState = {
+  laptop: {
+    open: false,
+  },
+  lampLight: {
+    on: false,
+  },
+};
 
+const reducer = (state, action) => {
+  switch (action.type) {
+    case "laptopAction":
+      return {
+        ...state,
+        laptop: {
+          open: !state.laptop.open,
+        },
+      };
+
+    case "lampLightAction": {
+      return {
+        ...state,
+        lampLight: {
+          on: !state.lampLight.on,
+        },
+      };
+    }
+    default:
+      return;
+  }
+};
+
+export function OfficeComponent(props) {
+  const [state, dispatch] = useReducer(reducer, initialState);
+  const [isHovered, setIsHovered] = useState(false);
+  const [target] = useState(() => new Object3D());
+
+  const [springs, api] = useSpring(
+    () => ({
+      rotation: [0, 0, 0],
+      config: (key) => {
+        switch (key) {
+          case "rotation":
+            return {
+              duration: 2000,
+            };
+
+          default:
+            break;
+        }
+      },
+    }),
+    []
+  );
   const { nodes, materials } = useGLTF(
     "../../public/models/office-transformed.glb"
   );
+
+  useEffect(() => {
+    api.start({
+      rotation: [-Math.PI / 2, 0, 0],
+    });
+  }, []);
 
   useEffect(() => {
     if (isHovered) {
@@ -30,20 +85,23 @@ export function OfficeComponent() {
     }
   }, [isHovered]);
 
-  const handleClick = (event) => {
+  const handleClick = (event, action) => {
     event.nativeEvent.preventDefault();
     event.nativeEvent.stopPropagation();
-    switch (event.object.name) {
-      case "lamp": {
-        setIsLampLightOn(!isLampLightOn);
+    switch (action) {
+      case "laptopClick": {
+        dispatch({ type: "laptopAction" });
+        api.start({
+          rotation: [!state.laptop.open ? 0.001 : -Math.PI / 2, 0, 0],
+        });
+
         break;
       }
-      case "laptop": {
-        if (actions) {
-          actions?.laptopcloseaction?.fadeIn(0.5).reset().play();
-        }
-        break;
+
+      case "lampLightClick": {
+        dispatch({ type: "lampLightAction" });
       }
+
       default:
         break;
     }
@@ -83,7 +141,7 @@ export function OfficeComponent() {
         name="laptop"
         onPointerOver={() => setIsHovered(true)}
         onPointerOut={() => setIsHovered(false)}
-        onClick={(event) => handleClick(event)}
+        onClick={(event) => handleClick(event, "laptopClick")}
       >
         <mesh
           name="laptop"
@@ -100,6 +158,7 @@ export function OfficeComponent() {
           receiveShadow
           geometry={nodes.laptopbody.geometry}
           material={materials.laptopbody}
+          rotation={[0, 0, 0]}
           position={[0.0504568815, 1.7397300005, -2.126139164]}
           scale={[0.3084389865, 0.0067190002, 0.237688005]}
         ></mesh>
@@ -273,10 +332,10 @@ export function OfficeComponent() {
           rotation={[0, 0.0012594467, 0]}
           scale={[0.011039516, 0.0011481425, 0.0079958187]}
         />
-        <group
+        <a.group
           name="laptop"
           position={[0.0691354275, 1.7400995493, -2.3603265285]}
-          rotation={[-Math.PI / 2, 0, 0]}
+          rotation={springs.rotation}
           scale={[0.3059999943, 0.0067172614, 0.2358999997]}
         >
           <mesh
@@ -285,15 +344,24 @@ export function OfficeComponent() {
             receiveShadow
             geometry={nodes.Mesh_5.geometry}
             material={materials.Laptopscreen}
-          />
+          >
+            <rectAreaLight
+              color="#0c8cbf"
+              width={13}
+              height={20}
+              rotation={[Math.PI / 2, 0, 0]}
+              position={[0, 0, 1.95]}
+              intensity={1}
+            />
+          </mesh>
           <mesh
             name="laptop"
             castShadow
             receiveShadow
             geometry={nodes.Mesh_6.geometry}
             material={materials.laptopbody2}
-          ></mesh>
-        </group>
+          />
+        </a.group>
       </group>
     );
   };
@@ -372,13 +440,21 @@ export function OfficeComponent() {
           rotation={[0, 0.0004837067, -0.3546405595]}
           scale={[0.0734740198, 0.0018267808, 0.0427509919]}
         >
-          {/* {isLampLightOn && (
-            <rectAreaLight
-              intensity={20}
-              color={"red"}
-              position={[-60, 20, -20]}
-            />
-          )} */}
+          <SpotLight
+            castShadow
+            penumbra={0.2}
+            radiusTop={0.4}
+            radiusBottom={40}
+            distance={80}
+            angle={0.45}
+            attenuation={20}
+            anglePower={5}
+            intensity={1}
+            opacity={0.2}
+            position={[-5, 290, 0]}
+            color={"red"}
+            rotation={[0, 0, -3]}
+          />
 
           <mesh
             name="lamp"

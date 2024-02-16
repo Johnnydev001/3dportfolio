@@ -6,7 +6,7 @@ import logo from "../../public/imgs/logo.png";
 
 import { useState } from "react";
 import { HamburgerIcon } from "./icons/HamburgerIcon.tsx";
-import { Test } from "./icons/test.jsx";
+import { Logo } from "./icons/Logo.jsx";
 
 export const NavbarComponent = (props: { isNightToggleIconClick: boolean }) => {
   const { isNightToggleIconClick = false } = props;
@@ -41,7 +41,7 @@ export const NavbarComponent = (props: { isNightToggleIconClick: boolean }) => {
         href="/"
         title="Logo"
       >
-        <Test />
+        <Logo />
       </a>
 
       <div className="flex gap-6 items-center align-middle col-start-6 col-span-3 rounded-full p-1 hover:bg-gray-800">

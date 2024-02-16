@@ -1,7 +1,7 @@
-export const Test = () => {
+export const Logo = () => {
   return (
     <svg
-      className=" h-[2.20rem]"
+      className=" h-6"
       viewBox="0 0 98 15"
       xmlns="http://www.w3.org/2000/svg"
     >
