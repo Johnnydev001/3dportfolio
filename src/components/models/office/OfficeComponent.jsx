@@ -63,9 +63,7 @@ export function OfficeComponent(props) {
     }),
     []
   );
-  const { nodes, materials } = useGLTF(
-    "../../public/models/office-transformed.glb"
-  );
+  const { nodes, materials } = useGLTF("./models/office-transformed.glb");
 
   useEffect(() => {
     api.start({
@@ -345,8 +343,14 @@ export function OfficeComponent(props) {
             geometry={nodes.Mesh_5.geometry}
             material={materials.Laptopscreen}
           >
+            <directionalLight
+              width={13}
+              height={20}
+              rotation={[Math.PI / 2, 0, 0]}
+              position={[0, 0, 1.95]}
+              intensity={1}
+            />
             <rectAreaLight
-              color="#0c8cbf"
               width={13}
               height={20}
               rotation={[Math.PI / 2, 0, 0]}
@@ -440,7 +444,7 @@ export function OfficeComponent(props) {
           rotation={[0, 0.0004837067, -0.3546405595]}
           scale={[0.0734740198, 0.0018267808, 0.0427509919]}
         >
-          <SpotLight
+          {/* <SpotLight
             castShadow
             penumbra={0.2}
             radiusTop={0.4}
@@ -454,7 +458,7 @@ export function OfficeComponent(props) {
             position={[-5, 290, 0]}
             color={"red"}
             rotation={[0, 0, -3]}
-          />
+          /> */}
 
           <mesh
             name="lamp"
