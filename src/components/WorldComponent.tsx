@@ -8,7 +8,6 @@ import {
 } from "@react-three/drei";
 
 import Ecctrl, { EcctrlAnimation } from "ecctrl";
-import { CharacterComponent } from "./models/CharacterComponent";
 
 import { Physics, RigidBody } from "@react-three/rapier";
 import { useThree } from "@react-three/fiber";

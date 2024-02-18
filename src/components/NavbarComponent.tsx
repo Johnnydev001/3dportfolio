@@ -32,20 +32,51 @@ export const NavbarComponent = (props: { isNightToggleIconClick: boolean }) => {
   return (
     <nav
       className={`
-         "text-white xs:text-xs sm:text-sm md:text-md lg:text-lg top-0 w-full h-12 flex justify-between   gap-4 items-center  bg-[${
+         "text-white lg:text-lg xl:text-xl md:text-md sm:text-sm xs:text-xs font-normal top-0 w-full h-12 flex justify-between   gap-4 items-center  bg-[${
            isNightDayModeSet ? "#007381" : "#00ADC2"
          }]  z-20 fixed backdrop-filter pt-10 px-16 `}
     >
       <a
-        className="text-white lg:text-xl xl:text-xl md:text-md sm:text-sm font-normal text-center col-start-1 col-end-2  rounded-lg p-1"
+        className="text-white  font-normal text-center col-start-1 col-end-2   p-1"
         href="/"
         title="Logo"
       >
         <Logo />
       </a>
 
-      <div className="flex gap-6 items-center align-middle col-start-6 col-span-3 rounded-full p-1 hover:bg-gray-800">
-        <HamburgerIcon />
+      <div className="flex gap-10 items-center align-middle  rounded-full p-1 ">
+        <a
+          className=" uppercase hover:border-b-2 hover:border-white hover:font-semibold font-normal"
+          href="/about"
+          title="About"
+        >
+          About
+        </a>
+
+        <a
+          className=" uppercase hover:border-b-2 hover:border-white hover:font-semibold font-normal"
+          href="/experience"
+          title="Experience"
+        >
+          Experience
+        </a>
+
+        <span className="flex gap-x-2 ">
+          <a
+            className=" hover:border-b-2 hover:border-white hover:font-semibold "
+            title="Experience"
+          >
+            EN
+          </a>
+
+          <a
+            className=" hover:border-b-2 hover:border-white hover:font-semibold"
+            title="Experience"
+          >
+            PT
+          </a>
+        </span>
+
         {/* {isNightDayModeSet ? (
           <button onClick={handleToggleNightDayMode}>
             <SunIcon />

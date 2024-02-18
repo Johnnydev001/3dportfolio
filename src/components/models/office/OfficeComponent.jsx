@@ -3,15 +3,17 @@ import {
   SpotLight,
   useGLTF,
   useDepthBuffer,
+  useCursor,
 } from "@react-three/drei";
 import { useSpring, a, config } from "@react-spring/three";
 import { useState, useEffect, useLayoutEffect, useReducer } from "react";
-import { renderCursor } from "@components/utils/styling-utils";
 import { Object3D, Vector3 } from "three";
+import { renderOutline, renderTooltip } from "@components/utils/scene-utils";
 
 const initialState = {
   laptop: {
     open: false,
+    hovered: false,
   },
   lampLight: {
     on: false,
@@ -20,7 +22,21 @@ const initialState = {
 
 const reducer = (state, action) => {
   switch (action.type) {
-    case "laptopAction":
+    case "laptopHoverAction":
+      return {
+        ...state,
+        laptop: {
+          hovered: true,
+        },
+      };
+    case "laptopNotHoverAction":
+      return {
+        ...state,
+        laptop: {
+          hovered: false,
+        },
+      };
+    case "laptopOpenAction":
       return {
         ...state,
         laptop: {
@@ -46,6 +62,7 @@ export function OfficeComponent(props) {
   const [isHovered, setIsHovered] = useState(false);
   const [target] = useState(() => new Object3D());
 
+  useCursor(isHovered, "pointer", "auto");
   const [springs, api] = useSpring(
     () => ({
       rotation: [0, 0, 0],
@@ -71,24 +88,12 @@ export function OfficeComponent(props) {
     });
   }, []);
 
-  useEffect(() => {
-    if (isHovered) {
-      document.body.style.cursor = `url('data:image/svg+xml;base64,${btoa(
-        renderCursor(10, "#284b63", "pointer")
-      )}'), auto`;
-      return () =>
-        (document.body.style.cursor = `url('data:image/svg+xml;base64,${btoa(
-          renderCursor(2, "black", "hand")
-        )}'), auto`);
-    }
-  }, [isHovered]);
-
   const handleClick = (event, action) => {
     event.nativeEvent.preventDefault();
     event.nativeEvent.stopPropagation();
     switch (action) {
       case "laptopClick": {
-        dispatch({ type: "laptopAction" });
+        dispatch({ type: "laptopOpenAction" });
         api.start({
           rotation: [!state.laptop.open ? 0.001 : -Math.PI / 2, 0, 0],
         });
@@ -149,7 +154,9 @@ export function OfficeComponent(props) {
           material={materials.laptoptouchpad}
           position={[0.0416277163, 1.7480000257, -1.9930164814]}
           scale={[0.1381946653, 0.0010369719, 0.0800372139]}
-        />
+        >
+          {renderTooltip("works bro", undefined, false, [0, 100, 0])}
+        </mesh>
         <mesh
           name="laptop"
           castShadow
@@ -159,7 +166,11 @@ export function OfficeComponent(props) {
           rotation={[0, 0, 0]}
           position={[0.0504568815, 1.7397300005, -2.126139164]}
           scale={[0.3084389865, 0.0067190002, 0.237688005]}
-        ></mesh>
+          onPointerOver={() => dispatch({ type: "laptopHoverAction" })}
+          onPointerOut={() => dispatch({ type: "laptopNotHoverAction" })}
+        >
+          {renderOutline("#ffffff", 0.01, state.laptop.hovered)}
+        </mesh>
         <mesh
           name="laptop"
           castShadow
