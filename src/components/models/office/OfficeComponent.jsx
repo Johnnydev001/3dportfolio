@@ -17,6 +17,22 @@ const initialState = {
   },
   lampLight: {
     on: false,
+    hovered: false,
+  },
+  portugalSticker: {
+    hovered: false,
+  },
+  sportsSticker: {
+    hovered: false,
+  },
+  travelSticker: {
+    hovered: false,
+  },
+  musicSticker: {
+    hovered: false,
+  },
+  phone: {
+    hovered: false,
   },
 };
 
@@ -44,6 +60,21 @@ const reducer = (state, action) => {
         },
       };
 
+    case "lampLightHoverAction":
+      return {
+        ...state,
+        lampLight: {
+          hovered: true,
+        },
+      };
+    case "lampLightNotHoverAction":
+      return {
+        ...state,
+        lampLight: {
+          hovered: false,
+        },
+      };
+
     case "lampLightAction": {
       return {
         ...state,
@@ -52,6 +83,91 @@ const reducer = (state, action) => {
         },
       };
     }
+
+    case "portugalStickerHoverAction":
+      return {
+        ...state,
+        portugalSticker: {
+          hovered: true,
+        },
+      };
+
+    case "portugalStickerNotHoverAction":
+      return {
+        ...state,
+        portugalSticker: {
+          hovered: false,
+        },
+      };
+
+    case "sportsStickerHoverAction":
+      return {
+        ...state,
+        sportsSticker: {
+          hovered: true,
+        },
+      };
+    case "sportsStickerNotHoverAction":
+      return {
+        ...state,
+        sportsSticker: {
+          hovered: false,
+        },
+      };
+    case "travelStickerHoverAction":
+      return {
+        ...state,
+        travelSticker: {
+          hovered: true,
+        },
+      };
+    case "travelStickerNotHoverAction":
+      return {
+        ...state,
+        travelSticker: {
+          hovered: false,
+        },
+      };
+
+    case "musicStickerHoverAction":
+      return {
+        ...state,
+        musicSticker: {
+          hovered: true,
+        },
+      };
+
+    case "musicStickerNotHoverAction":
+      return {
+        ...state,
+        musicSticker: {
+          hovered: false,
+        },
+      };
+    case "lampLightNotHoverAction":
+      return {
+        ...state,
+        lampLight: {
+          hovered: false,
+          on: true,
+        },
+      };
+
+    case "phoneHoverAction":
+      return {
+        ...state,
+        phone: {
+          hovered: true,
+        },
+      };
+    case "phoneNotHoverAction":
+      return {
+        ...state,
+        phone: {
+          hovered: false,
+        },
+      };
+
     default:
       return;
   }
@@ -62,10 +178,18 @@ export function OfficeComponent(props) {
   const [isHovered, setIsHovered] = useState(false);
   const [target] = useState(() => new Object3D());
 
-  useCursor(isHovered, "pointer", "auto");
+  useCursor(state.travelSticker.hovered, "pointer", "auto");
+  useCursor(state.sportsSticker.hovered, "pointer", "auto");
+  useCursor(state.portugalSticker.hovered, "pointer", "auto");
+  useCursor(state.musicSticker.hovered, "pointer", "auto");
+
+  useCursor(state.phone.hovered, "pointer", "auto");
+  useCursor(state.lampLight.hovered, "pointer", "auto");
+  useCursor(state.laptop.hovered, "pointer", "auto");
+
   const [springs, api] = useSpring(
     () => ({
-      rotation: [0, 0, 0],
+      rotation: [Math.PI, 0, 0],
       config: (key) => {
         switch (key) {
           case "rotation":
@@ -84,7 +208,7 @@ export function OfficeComponent(props) {
 
   useEffect(() => {
     api.start({
-      rotation: [-Math.PI / 2, 0, 0],
+      rotation: [Math.PI / 2, 0, 0],
     });
   }, []);
 
@@ -508,22 +632,43 @@ export function OfficeComponent(props) {
       dispose={null}
     >
       <group
+        name="lamplight"
+        onClick={(event) => handleClick(event, "lampLightClick")}
         position={[0.0548961349, 2.0931725502, -2.3079645634]}
         rotation={[-0.9635778434, Math.PI / 2, 0]}
         scale={[0.0077706464, 0.0011498036, 0.1795030385]}
       >
-        <mesh
-          castShadow
-          receiveShadow
-          geometry={nodes.Cube029.geometry}
-          material={materials.lamplight}
-        />
+        <group
+          onPointerOver={() => dispatch({ type: "lampLightHoverAction" })}
+          onPointerOut={() => dispatch({ type: "lampLightHoverAction" })}
+        >
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes.Cube029.geometry}
+            material={materials.lamplight}
+          >
+            {renderOutline("#ffffff", 0.51, state.lampLight.hovered)}
+          </mesh>
+          {state.lampLight.on && (
+            <spotLight
+              position={[0, 0, 1]}
+              intensity={200}
+              castShadow
+              angle={0.8}
+              penumbra={0.5}
+            />
+          )}
+        </group>
+
         <mesh
           castShadow
           receiveShadow
           geometry={nodes.Cube029_1.geometry}
           material={materials.lamplightbody}
-        />
+        >
+          {renderOutline("#ffffff", 0.01, state.laptop.hovered)}
+        </mesh>
       </group>
       <mesh
         castShadow
@@ -565,6 +710,8 @@ export function OfficeComponent(props) {
         position={[0.422339201, 1.7808258533, -2.1269814968]}
         rotation={[-1.5707949946, 0.0000039411, 2.8091338948]}
         scale={[0.0423383974, 0.0870933086, 0.0228287447]}
+        onPointerOver={() => dispatch({ type: "phoneHoverAction" })}
+        onPointerOut={() => dispatch({ type: "phoneNotHoverAction" })}
       >
         <mesh
           castShadow
@@ -577,7 +724,9 @@ export function OfficeComponent(props) {
           receiveShadow
           geometry={nodes.Cube009_1.geometry}
           material={materials.phonebody}
-        />
+        >
+          {renderOutline("#ffffff", 0.05, state.phone.hovered)}
+        </mesh>
       </group>
       <group
         position={[-0.4714166224, 1.7837308645, -2.3092377186]}
@@ -724,191 +873,201 @@ export function OfficeComponent(props) {
           material={materials.PaletteMaterial005}
         />
       </group>
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={nodes.laptoptouchpad.geometry}
-        material={materials.laptoptouchpad}
-        position={[0.0494339056, 1.7422263622, -2.210562706]}
-        scale={[0.1071370542, 0.0008039247, 0.052565001]}
-      />
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={nodes.laptopbody.geometry}
-        material={materials.laptopbody}
-        position={[0.0494339056, 1.7422261238, -2.210562706]}
-        scale={[0.2391209602, 0.0052089845, 0.1678496152]}
-      />
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={nodes.Cube052.geometry}
-        material={materials.laptopkey}
-        position={[0.0494338982, 1.742226243, -2.210562706]}
-        rotation={[0, 0.0012594467, 0]}
-        scale={[0.0113856727, 0.0008412109, 0.0118241441]}
-      />
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={nodes.esckey.geometry}
-        material={materials.laptopkey}
-        position={[0.049433887, 1.742226243, -2.2105631828]}
-        rotation={[0, 0.0012594468, 0]}
-        scale={[0.0182275772, 0.0008412109, 0.011824159]}
-      />
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={nodes.Cube054.geometry}
-        material={materials.laptopkey}
-        position={[0.0494338945, 1.742226243, -2.210562706]}
-        rotation={[0, 0.0012594467, 0]}
-        scale={[0.0113856727, 0.0008412109, 0.0118241441]}
-      />
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={nodes.deletekey.geometry}
-        material={materials.laptopkey}
-        position={[0.0494338945, 1.7443157434, -2.2105631828]}
-        rotation={[0, 0.0012594468, 0]}
-        scale={[0.0182275772, 0.0008412109, 0.011824159]}
-      />
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={nodes.tabkey.geometry}
-        material={materials.laptopkey}
-        position={[0.0494338945, 1.742226243, -2.2105631828]}
-        rotation={[0, 0.0012594468, 0]}
-        scale={[0.0182275772, 0.0008412109, 0.011824159]}
-      />
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={nodes.Cube057.geometry}
-        material={materials.laptopkey}
-        position={[0.0494338982, 1.742226243, -2.210562706]}
-        rotation={[0, 0.0012594467, 0]}
-        scale={[0.0113856727, 0.0008412109, 0.0118241441]}
-      />
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={nodes.Cube058.geometry}
-        material={materials.laptopkey}
-        position={[0.0494338945, 1.742226243, -2.210562706]}
-        rotation={[0, 0.0012594467, 0]}
-        scale={[0.0113856727, 0.0008412109, 0.0118241441]}
-      />
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={nodes.capslockkey.geometry}
-        material={materials.laptopkey}
-        position={[0.0494338982, 1.742226243, -2.2105631828]}
-        rotation={[0, 0.0012594467, 0]}
-        scale={[0.020840954, 0.0008412109, 0.0118241627]}
-      />
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={nodes.returnkey.geometry}
-        material={materials.laptopkey}
-        position={[0.0494339019, 1.742226243, -2.2105629444]}
-        rotation={[0, 0.0012594468, 0]}
-        scale={[0.022570651, 0.0008570472, 0.0121094882]}
-      />
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={nodes.Cube061.geometry}
-        material={materials.laptopkey}
-        position={[0.0494338982, 1.742226243, -2.210562706]}
-        rotation={[0, 0.0012594467, 0]}
-        scale={[0.0113856727, 0.0008412109, 0.0118241441]}
-      />
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={nodes.rightshiftkey.geometry}
-        material={materials.laptopkey}
-        position={[0.0494338907, 1.7422261238, -2.210562706]}
-        rotation={[0, 0.0012594466, 0]}
-        scale={[0.0317584723, 0.0008412109, 0.0118241748]}
-      />
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={nodes.leftshiftkey.geometry}
-        material={materials.laptopkey}
-        position={[0.0494338982, 1.7422261238, -2.210562706]}
-        rotation={[0, 0.0012594466, 0]}
-        scale={[0.0317584723, 0.0008412109, 0.0118241748]}
-      />
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={nodes.Cube062.geometry}
-        material={materials.laptopkey}
-        position={[0.0494338982, 1.742226243, -2.210562706]}
-        rotation={[0, 0.0012594467, 0]}
-        scale={[0.0113856727, 0.0008412109, 0.0118241441]}
-      />
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={nodes.Cube065.geometry}
-        material={materials.laptopkey}
-        position={[0.0494338982, 1.742226243, -2.210562706]}
-        rotation={[0, 0.0012594467, 0]}
-        scale={[0.0113856727, 0.0008412109, 0.0118241441]}
-      />
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={nodes.spacebarkey.geometry}
-        material={materials.laptopkey}
-        position={[0.0494339056, 1.742226243, -2.210562706]}
-        rotation={[0, 0.0012594467, 0]}
-        scale={[0.0772221014, 0.0008412109, 0.0118242186]}
-      />
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={nodes.Cube067.geometry}
-        material={materials.laptopkey}
-        position={[0.0494338982, 1.742226243, -2.2105629444]}
-        rotation={[0, 0.0012594467, 0]}
-        scale={[0.0086028762, 0.0008412109, 0.0055923131]}
-      />
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={nodes.upkey.geometry}
-        material={materials.laptopkey}
-        position={[0.0494338982, 1.742226243, -2.2105629444]}
-        rotation={[0, 0.0012594467, 0]}
-        scale={[0.0086028762, 0.0008412109, 0.0055923131]}
-      />
       <group
-        position={[0.0610621348, 1.748567462, -2.3292341232]}
-        rotation={[Math.PI / 2, 0, 0]}
-        scale={[0.2391209602, 0.0031859346, 0.1678496152]}
+        name="laptop"
+        onPointerOver={() => dispatch({ type: "laptopHoverAction" })}
+        onPointerOut={() => dispatch({ type: "laptopNotHoverAction" })}
       >
         <mesh
           castShadow
           receiveShadow
-          geometry={nodes.Cube002.geometry}
-          material={materials.Laptopscreen}
+          geometry={nodes.laptoptouchpad.geometry}
+          material={materials.laptoptouchpad}
+          position={[0.0494339056, 1.7422263622, -2.210562706]}
+          scale={[0.1071370542, 0.0008039247, 0.052565001]}
+        />
+        <a.group
+          position={[0.0610621348, 1.748567462, -2.3292341232]}
+          scale={[0.2391209602, 0.0031859346, 0.1678496152]}
+          rotation={springs.rotation}
+        >
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes.Cube002.geometry}
+            material={materials.Laptopscreen}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes.Cube002_1.geometry}
+            material={materials.laptopbody}
+          >
+            {renderOutline("#ffffff", 0.01, state.laptop.hovered)}
+          </mesh>
+        </a.group>
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.laptopbody.geometry}
+          material={materials.laptopbody}
+          position={[0.0494339056, 1.7422261238, -2.210562706]}
+          scale={[0.2391209602, 0.0052089845, 0.1678496152]}
+        >
+          {renderOutline("#ffffff", 0.01, state.laptop.hovered)}
+        </mesh>
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.Cube052.geometry}
+          material={materials.laptopkey}
+          position={[0.0494338982, 1.742226243, -2.210562706]}
+          rotation={[0, 0.0012594467, 0]}
+          scale={[0.0113856727, 0.0008412109, 0.0118241441]}
         />
         <mesh
           castShadow
           receiveShadow
-          geometry={nodes.Cube002_1.geometry}
-          material={materials.laptopbody}
+          geometry={nodes.esckey.geometry}
+          material={materials.laptopkey}
+          position={[0.049433887, 1.742226243, -2.2105631828]}
+          rotation={[0, 0.0012594468, 0]}
+          scale={[0.0182275772, 0.0008412109, 0.011824159]}
+        />
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.Cube054.geometry}
+          material={materials.laptopkey}
+          position={[0.0494338945, 1.742226243, -2.210562706]}
+          rotation={[0, 0.0012594467, 0]}
+          scale={[0.0113856727, 0.0008412109, 0.0118241441]}
+        />
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.deletekey.geometry}
+          material={materials.laptopkey}
+          position={[0.0494338945, 1.7443157434, -2.2105631828]}
+          rotation={[0, 0.0012594468, 0]}
+          scale={[0.0182275772, 0.0008412109, 0.011824159]}
+        />
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.tabkey.geometry}
+          material={materials.laptopkey}
+          position={[0.0494338945, 1.742226243, -2.2105631828]}
+          rotation={[0, 0.0012594468, 0]}
+          scale={[0.0182275772, 0.0008412109, 0.011824159]}
+        />
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.Cube057.geometry}
+          material={materials.laptopkey}
+          position={[0.0494338982, 1.742226243, -2.210562706]}
+          rotation={[0, 0.0012594467, 0]}
+          scale={[0.0113856727, 0.0008412109, 0.0118241441]}
+        />
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.Cube058.geometry}
+          material={materials.laptopkey}
+          position={[0.0494338945, 1.742226243, -2.210562706]}
+          rotation={[0, 0.0012594467, 0]}
+          scale={[0.0113856727, 0.0008412109, 0.0118241441]}
+        />
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.capslockkey.geometry}
+          material={materials.laptopkey}
+          position={[0.0494338982, 1.742226243, -2.2105631828]}
+          rotation={[0, 0.0012594467, 0]}
+          scale={[0.020840954, 0.0008412109, 0.0118241627]}
+        />
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.returnkey.geometry}
+          material={materials.laptopkey}
+          position={[0.0494339019, 1.742226243, -2.2105629444]}
+          rotation={[0, 0.0012594468, 0]}
+          scale={[0.022570651, 0.0008570472, 0.0121094882]}
+        />
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.Cube061.geometry}
+          material={materials.laptopkey}
+          position={[0.0494338982, 1.742226243, -2.210562706]}
+          rotation={[0, 0.0012594467, 0]}
+          scale={[0.0113856727, 0.0008412109, 0.0118241441]}
+        />
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.rightshiftkey.geometry}
+          material={materials.laptopkey}
+          position={[0.0494338907, 1.7422261238, -2.210562706]}
+          rotation={[0, 0.0012594466, 0]}
+          scale={[0.0317584723, 0.0008412109, 0.0118241748]}
+        />
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.leftshiftkey.geometry}
+          material={materials.laptopkey}
+          position={[0.0494338982, 1.7422261238, -2.210562706]}
+          rotation={[0, 0.0012594466, 0]}
+          scale={[0.0317584723, 0.0008412109, 0.0118241748]}
+        />
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.Cube062.geometry}
+          material={materials.laptopkey}
+          position={[0.0494338982, 1.742226243, -2.210562706]}
+          rotation={[0, 0.0012594467, 0]}
+          scale={[0.0113856727, 0.0008412109, 0.0118241441]}
+        />
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.Cube065.geometry}
+          material={materials.laptopkey}
+          position={[0.0494338982, 1.742226243, -2.210562706]}
+          rotation={[0, 0.0012594467, 0]}
+          scale={[0.0113856727, 0.0008412109, 0.0118241441]}
+        />
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.spacebarkey.geometry}
+          material={materials.laptopkey}
+          position={[0.0494339056, 1.742226243, -2.210562706]}
+          rotation={[0, 0.0012594467, 0]}
+          scale={[0.0772221014, 0.0008412109, 0.0118242186]}
+        />
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.Cube067.geometry}
+          material={materials.laptopkey}
+          position={[0.0494338982, 1.742226243, -2.2105629444]}
+          rotation={[0, 0.0012594467, 0]}
+          scale={[0.0086028762, 0.0008412109, 0.0055923131]}
+        />
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.upkey.geometry}
+          material={materials.laptopkey}
+          position={[0.0494338982, 1.742226243, -2.2105629444]}
+          rotation={[0, 0.0012594467, 0]}
+          scale={[0.0086028762, 0.0008412109, 0.0055923131]}
         />
       </group>
       <group
@@ -990,16 +1149,27 @@ export function OfficeComponent(props) {
           material={materials.bookcolorblue}
         />
       </group>
+      <group
+        onPointerOver={() => dispatch({ type: "portugalStickerHoverAction" })}
+        onPointerOut={() => dispatch({ type: "portugalStickerNotHoverAction" })}
+      >
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.portugalsticker.geometry}
+          material={materials.Material}
+          position={[-0.2956380546, 1.7510349751, -2.1587538719]}
+          rotation={[0, -0.5190931081, 0]}
+          scale={[0.0286115091, 0.0000077322, 0.0286115073]}
+        >
+          {renderOutline("#ffffff", 0.05, state.portugalSticker.hovered)}
+        </mesh>
+        {renderTooltip("works bro", undefined, false, [0, 100, 0])}
+      </group>
+
       <mesh
-        castShadow
-        receiveShadow
-        geometry={nodes.portugalsticker.geometry}
-        material={materials.Material}
-        position={[-0.2956380546, 1.7510349751, -2.1587538719]}
-        rotation={[0, -0.5190931081, 0]}
-        scale={[0.0286115091, 0.0000077322, 0.0286115073]}
-      />
-      <mesh
+        onPointerOver={() => dispatch({ type: "sportsStickerHoverAction" })}
+        onPointerOut={() => dispatch({ type: "sportsStickerNotHoverAction" })}
         castShadow
         receiveShadow
         geometry={nodes.sportssticker.geometry}
@@ -1007,8 +1177,12 @@ export function OfficeComponent(props) {
         position={[-0.2956382036, 1.7510505915, -2.165459156]}
         rotation={[0, -0.5190931081, 0]}
         scale={[0.0272601023, 0.000007367, 0.0272601023]}
-      />
+      >
+        {renderOutline("#ffffff", 0.05, state.sportsSticker.hovered)}
+      </mesh>
       <mesh
+        onPointerOver={() => dispatch({ type: "travelStickerHoverAction" })}
+        onPointerOut={() => dispatch({ type: "travelStickerNotHoverAction" })}
         castShadow
         receiveShadow
         geometry={nodes.travelsticker.geometry}
@@ -1016,8 +1190,12 @@ export function OfficeComponent(props) {
         position={[-0.3245997429, 1.7510432005, -2.1545414925]}
         rotation={[0, -0.5190931081, 0]}
         scale={[0.0314688198, 0.0000085044, 0.0314688198]}
-      />
+      >
+        {renderOutline("#ffffff", 0.05, state.travelSticker.hovered)}
+      </mesh>
       <mesh
+        onPointerOver={() => dispatch({ type: "musicStickerHoverAction" })}
+        onPointerOut={() => dispatch({ type: "musicStickerNotHoverAction" })}
         castShadow
         receiveShadow
         geometry={nodes.musicsticker.geometry}
@@ -1025,7 +1203,9 @@ export function OfficeComponent(props) {
         position={[-0.2956382334, 1.7510350943, -2.1587536335]}
         rotation={[0, -0.5190931081, 0]}
         scale={[0.0270213298, 0.0000073025, 0.0270213298]}
-      />
+      >
+        {renderOutline("#ffffff", 0.05, state.musicSticker.hovered)}
+      </mesh>
     </group>
   );
 }

@@ -20,18 +20,19 @@ export const EffectsComponent = (props: {
       </EffectComposer> */}
       <fog attach="fog" args={["#ffff", 20, 35]} />
       <ambientLight intensity={4} />
+
       <Environment resolution={256} preset="city">
         <mesh scale={100} position={[0, 10, -2]}>
           <meshBasicMaterial color="white" />
           <circleGeometry />
         </mesh>
       </Environment>
-      <directionalLight position={[15, 1, 10]} intensity={2} />
+      {/* <directionalLight position={[15, 1, 10]} intensity={2} /> */}
       <directionalLight
         shadow-normalBias={0.1}
         castShadow
         position={[4, 20, 10]}
-        intensity={2}
+        intensity={0}
         shadow-mapSize={1024}
       >
         <orthographicCamera
