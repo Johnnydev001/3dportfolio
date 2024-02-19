@@ -37,11 +37,11 @@ export const NavbarComponent = (props: { isNightToggleIconClick: boolean }) => {
          }]  z-20 fixed backdrop-filter pt-10 px-16 `}
     >
       <a
-        className="text-white  font-normal text-center col-start-1 col-end-2   p-1"
+        className="uppercase text-white lg:text-xl xl:text-xl md:text-md sm:text-sm xs:text-xs font-normal text-center col-start-1 col-end-2   p-1"
         href="/"
         title="Logo"
       >
-        <Logo />
+        João Saraiva
       </a>
 
       <div className="flex gap-10 items-center align-middle  rounded-full p-1 ">
