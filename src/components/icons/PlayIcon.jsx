@@ -3,10 +3,7 @@ import { useState } from "react";
 export const PlayIcon = () => {
   const [isPlayIconClick, setIsPlayIconClick] = useState(false);
 
-  const handleClick = (event: {
-    preventDefault: () => void;
-    stopPropagation: () => void;
-  }) => {
+  const handleClick = () => {
     event.preventDefault();
     event.stopPropagation();
 

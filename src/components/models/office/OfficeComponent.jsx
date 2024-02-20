@@ -173,10 +173,8 @@ const reducer = (state, action) => {
   }
 };
 
-export function OfficeComponent(props) {
+export function OfficeComponent() {
   const [state, dispatch] = useReducer(reducer, initialState);
-  const [isHovered, setIsHovered] = useState(false);
-  const [target] = useState(() => new Object3D());
 
   useCursor(state.travelSticker.hovered, "pointer", "auto");
   useCursor(state.sportsSticker.hovered, "pointer", "auto");

@@ -1,12 +1,4 @@
-import { MoonIcon } from "./icons/MoonIcon.tsx";
-import { SunIcon } from "./icons/SunIcon.tsx";
-import { VolumeIcon } from "./icons/VolumeIcon.tsx";
-import { PlayIcon } from "./icons/PlayIcon.tsx";
-import logo from "../../public/imgs/logo.png";
-
 import { useState } from "react";
-import { HamburgerIcon } from "./icons/HamburgerIcon.tsx";
-import { Logo } from "./icons/Logo.jsx";
 
 export const NavbarComponent = (props: { isNightToggleIconClick: boolean }) => {
   const { isNightToggleIconClick = false } = props;
@@ -32,9 +24,10 @@ export const NavbarComponent = (props: { isNightToggleIconClick: boolean }) => {
   return (
     <nav
       className={`
-         "text-white lg:text-lg xl:text-xl md:text-md sm:text-sm xs:text-xs font-normal top-0 w-full h-12 flex justify-between   gap-4 items-center  bg-[${
+   
+         "text-white lg:text-lg xl:text-xl md:text-md sm:text-sm xs:text-xs font-normal top-0 w-full h-12 flex justify-between gap-4 items-center  bg-[${
            isNightDayModeSet ? "#007381" : "#00ADC2"
-         }]  z-20 fixed backdrop-filter pt-10 px-16 `}
+         }]  z-20 fixed backdrop-filter pt-14 px-20 `}
     >
       <a
         className="uppercase text-white lg:text-xl xl:text-xl md:text-md sm:text-sm xs:text-xs font-normal text-center col-start-1 col-end-2   p-1"
@@ -61,7 +54,7 @@ export const NavbarComponent = (props: { isNightToggleIconClick: boolean }) => {
           Experience
         </a>
 
-        <span className="flex gap-x-2 ">
+        <span className="flex gap-x-2 cursor-pointer">
           <a
             className=" hover:border-b-2 hover:border-white hover:font-semibold "
             title="Experience"
