@@ -14,7 +14,6 @@ import {
 } from "@react-three/drei";
 import { HeaderComponent } from "./HeaderComponent";
 import { EffectsComponent } from "./EffectsComponent";
-import loaderGif from '../../public/gifs/loader.gif'
 import {LoaderIcon} from "@components/icons/LoaderIcon.jsx";
 
 const initialState = {
@@ -64,13 +63,13 @@ export const CanvasComponent = () => {
 
   const renderCustomLoader = () => {
     return <section className={'flex flex-col gap-y-2 items-center justify-center text-center text-sm'}>
-        <h1>Loading experience... <strong className={'font-bold'}>{progress}</strong>  complete!</h1>
-      <p> <strong className={'font-bold'}>{loaded} </strong> objects loaded, out of <strong className={'font-bold'}> {total} </strong></p>
-        { errors.length > 0 && (
+        <h1>Loading experience... <strong className={'font-bold'}>{progress.toFixed(0)}%</strong>  complete!</h1>
+        <p> <strong className={'font-bold'}>{loaded} </strong> objects loaded, out of <strong className={'font-bold'}> {total} </strong></p>
+          { errors.length > 0 && (
 
-            <p className={'text-red'}>Errors found: <strong className={'font-bold'}>{errors}</strong></p>
-        )}
-      <LoaderIcon/>
+              <p className={'text-red'}>Errors found: <strong className={'font-bold'}>{errors}</strong></p>
+          )}
+        <LoaderIcon/>
     </section>
   }
 
