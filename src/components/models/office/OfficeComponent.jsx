@@ -16,8 +16,8 @@ const initialState = {
     hovered: false,
   },
   lampLight: {
-    on: false,
-    hovered: false,
+    on: true,
+    hovered: true,
   },
   portugalSticker: {
     hovered: false,
@@ -631,7 +631,7 @@ export function OfficeComponent(props) {
       rotation={[0, 0, 0]}
       dispose={null}
     >
-      <group
+      {/* <group
         name="lamplight"
         onClick={(event) => handleClick(event, "lampLightClick")}
         position={[0.0548961349, 2.0931725502, -2.3079645634]}
@@ -651,13 +651,7 @@ export function OfficeComponent(props) {
             {renderOutline("#ffffff", 0.51, state.lampLight.hovered)}
           </mesh>
           {state.lampLight.on && (
-            <spotLight
-              position={[0, 0, 1]}
-              intensity={200}
-              castShadow
-              angle={0.8}
-              penumbra={0.5}
-            />
+            <spotLight position={[0, 0, 1]} intensity={200} penumbra={0.5} />
           )}
         </group>
 
@@ -669,7 +663,7 @@ export function OfficeComponent(props) {
         >
           {renderOutline("#ffffff", 0.01, state.laptop.hovered)}
         </mesh>
-      </group>
+      </group> */}
       <mesh
         castShadow
         receiveShadow
