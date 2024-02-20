@@ -219,7 +219,7 @@ export function OfficeComponent(props) {
       case "laptopClick": {
         dispatch({ type: "laptopOpenAction" });
         api.start({
-          rotation: [!state.laptop.open ? 0.001 : -Math.PI / 2, 0, 0],
+          rotation: [!state.laptop.open ? Math.PI / 2 : Math.PI, 0, 0],
         });
 
         break;
@@ -869,6 +869,7 @@ export function OfficeComponent(props) {
       </group>
       <group
         name="laptop"
+        onClick={(event) => handleClick(event, "laptopClick")}
         onPointerOver={() => dispatch({ type: "laptopHoverAction" })}
         onPointerOut={() => dispatch({ type: "laptopNotHoverAction" })}
       >
