@@ -19,7 +19,7 @@ export const EffectsComponent = (props: {
         /> 
       </EffectComposer> */}
       <fog attach="fog" args={["#ffff", 20, 35]} />
-      <ambientLight intensity={2} />
+      <ambientLight intensity={3} />
 
       <Environment resolution={256} preset="city">
         <mesh scale={100} position={[0, 10, -2]}>
