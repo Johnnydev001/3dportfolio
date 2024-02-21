@@ -43,7 +43,7 @@ export const CanvasComponent = () => {
   const [startExperience, setStartExperience] = useState(false)
   const worldRef = useRef();
   const [state, dispatch] = useReducer(reducer, initialState);
-  const { active, progress, errors, item, loaded, total } = useProgress()
+  const {  progress, errors,loaded } = useProgress()
 
 
   const handleNightModeToggle = useCallback(() => {
@@ -62,9 +62,9 @@ export const CanvasComponent = () => {
   }
 
   const renderCustomLoader = () => {
-    return <section className={'flex flex-col gap-y-2 items-center justify-center text-center text-sm'}>
-        <h1>Loading experience... <strong className={'font-bold'}>{progress.toFixed(0)}%</strong>  complete!</h1>
-        <p> <strong className={'font-bold'}>{loaded} </strong> objects loaded, out of <strong className={'font-bold'}> {total} </strong></p>
+    return <section className={'flex flex-col gap-y-2 items-center justify-center text-center justify-items-center text-sm'}>
+        <h1>Loading experience... </h1>
+        <p> <strong className={'font-bold'}>{progress.toFixed(0)}%</strong>  complete! <strong className={'font-bold'}>{loaded} </strong> objects loaded.</p>
           { errors.length > 0 && (
 
               <p className={'text-red'}>Errors found: <strong className={'font-bold'}>{errors}</strong></p>
@@ -100,6 +100,7 @@ export const CanvasComponent = () => {
   return (
     <section className="relative h-full bg-gradient-radial from-[#ffff] to-[#3b4852]">
       {startExperience && progress === 100 ? (
+
           <>
 
             <HeaderComponent isNightToggleIconClick={state.isNightToggleIconClick} />
