@@ -13,12 +13,21 @@ export const EffectsComponent = (props: {
           luminanceThreshold={0.1}
           luminanceSmoothing={0.1}
           mipmapBlur
-          intensity={isNightToggleIconClick ? 0.1 : 0.05}
+          intensity={isNightToggleIconClick ? 0.05 : 0.025}
           levels={1.3}
           radius={1}
         /> 
       </EffectComposer> */}
-      <fog attach="fog" args={["#ffff", 20, 35]} />
+
+        <mesh
+            rotation={[-Math.PI / 2, 0, 0]}
+            position={[0, -4.38, -20]}
+            receiveShadow
+        >
+            <planeGeometry args={[100, 100]} />
+            <shadowMaterial transparent opacity={0.45} />
+        </mesh>
+        <fog attach="fog" args={["#ffffff", 20, 35]} />
       <ambientLight intensity={3} />
 
       <Environment resolution={256} preset="city">

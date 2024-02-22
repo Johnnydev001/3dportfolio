@@ -41,7 +41,6 @@ const reducer = (state, action) => {
 
 export const CanvasComponent = () => {
   const [startExperience, setStartExperience] = useState(false)
-  const worldRef = useRef();
   const [state, dispatch] = useReducer(reducer, initialState);
   const {  progress, errors,loaded } = useProgress()
 
@@ -62,7 +61,7 @@ export const CanvasComponent = () => {
   }
 
   const renderCustomLoader = () => {
-    return <section className={'flex flex-col gap-y-2 items-center justify-center text-center justify-items-center text-sm'}>
+    return <section className={'flex text-white flex-col gap-y-2 items-center justify-center text-center justify-items-center text-sm'}>
         <h1>Loading experience... </h1>
         <p> <strong className={'font-bold'}>{progress.toFixed(0)}%</strong>  complete! <strong className={'font-bold'}>{loaded} </strong> objects loaded.</p>
           { errors.length > 0 && (
@@ -74,7 +73,7 @@ export const CanvasComponent = () => {
   }
 
   const renderIntroSection = () => {
-    return <section className={'flex flex-col gap-y-4 items-center justify-center text-center'}>
+    return <section className={'flex text-white flex-col gap-y-4 items-center justify-center text-center'}>
       <h2 className={'font-bold text-xl'}>Welcome!</h2>
      <section>
        <h3 className={'text-sm font-thin '}>This is a <strong className={'font-bold'}>3D</strong> representation of my <strong className={'font-bold'}>professional web portfolio.</strong></h3>
@@ -82,7 +81,7 @@ export const CanvasComponent = () => {
      </section>
       <p className={'text-xs font-thin mb-6'}>Feel free to explore and enjoy. </p>
 
-      <button className={'rounded-lg hover:scale-105 p-2 hover:animate-pulse border-2 border-black text-lg shadow-2xl'} aria-label={'begin-experience-button'} onClick={handleBeginExperience}>Start</button>
+      <button className={'rounded-lg hover:scale-105 p-2 hover:animate-bounce  border-[1px] border-white text-lg shadow-2xl'} aria-label={'begin-experience-button'} onClick={handleBeginExperience}>Start</button>
     </section>
   }
 
@@ -97,12 +96,11 @@ export const CanvasComponent = () => {
     };
   });
 
+  // Previous gradient: from-[#ffffff] to-[#3b4852]
   return (
-    <section className="relative h-full bg-gradient-radial from-[#ffff] to-[#3b4852]">
-      {startExperience && progress === 100 ? (
-
+    <section className="relative h-full bg-gradient-radial from-[#517fa4] to-[#243949]">
+      {startExperience  ? (
           <>
-
             <HeaderComponent isNightToggleIconClick={state.isNightToggleIconClick} />
 
             <Canvas
@@ -115,17 +113,8 @@ export const CanvasComponent = () => {
                   position: [0, 1.5, 11],
                   fov: 66,
                 }}
-
             >
-              <CameraControls
-                  polarRotateSpeed={0.5}
-                  azimuthRotateSpeed={0.5}
-                  enabled={true}
-                  maxPolarAngle={Math.PI / 1.9}
-                  dollySpeed={0.5}
-                  truckSpeed={0.4}
-                  fitToSphere={worldRef.current}
-              />
+
 
               <EffectsComponent
                   isNightToggleIconClick={state.isNightToggleIconClick}
