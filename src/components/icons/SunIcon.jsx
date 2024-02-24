@@ -1,7 +1,7 @@
 export const SunIcon = () => {
   return (
     <svg
-      className="h-[1.1rem] w-[1.1rem] rounded-full stroke-white hover:stroke-[1.25] hover:animate-spin hover:scale-110 "
+      className="h-[1.5rem] w-[1.5rem] rounded-full stroke-white hover:stroke-[1.25] hover:animate-spin hover:scale-110 "
       version="1.1"
       id="_x32_"
       xmlns="http://www.w3.org/2000/svg"

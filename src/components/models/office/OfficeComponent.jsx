@@ -1,6 +1,5 @@
 import {
-  useAnimations,
-  SpotLight,
+  Clone,
   useGLTF,
   Html,
   useCursor,
@@ -189,8 +188,6 @@ export function OfficeComponent() {
   const cameraControlsRef = useRef();
   const groupRef = useRef();
 
-  const { viewport } = useThree();
-
   useCursor(state.travelSticker.hovered, "pointer", "auto");
   useCursor(state.sportsSticker.hovered, "pointer", "auto");
   useCursor(state.portugalSticker.hovered, "pointer", "auto");
@@ -217,36 +214,13 @@ export function OfficeComponent() {
     }),
     []
   );
-  const { nodes, materials } = useGLTF("/models/office-transformed.glb");
-
-  useEffect(() => {
-    const handleResize = () => {
-      const scaleFactor = Math.min(viewport.width, viewport.height); // Adjust scale factor as needed
-      groupRef.current.scale.set(scaleFactor, scaleFactor, scaleFactor);
-
-      const modelBoundingBox = new Box3().setFromObject(groupRef.current);
-      const modelWidth = modelBoundingBox.max.x - modelBoundingBox.min.x;
-      const modelHeight = modelBoundingBox.max.y - modelBoundingBox.min.y;
-
-      const newPosX = -(modelWidth / 2);
-      const newPosY = -(modelHeight / 2);
-
-      groupRef.current.position.set(newPosX, newPosY, 0);
-    };
-
-    // Listen for resize event
-    window.addEventListener("resize", handleResize);
-
-    // Cleanup resize event listener
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
-  }, [viewport.width, viewport.height]);
+  const { nodes, materials, scene } = useGLTF("/models/office-transformed.glb");
 
   useEffect(() => {
     api.start({
       rotation: [state.laptop.open === false ? Math.PI / 2 : Math.PI, 0, 0],
     });
+
   }, []);
 
   const handleClick = (event, action) => {
@@ -384,6 +358,8 @@ export function OfficeComponent() {
             material={materials.PaletteMaterial001}
           />
         </group>
+
+
         <group
           position={[0.573153019, 1.8258876801, -2.3173456192]}
           rotation={[0, 1.3162924475, 0]}
@@ -402,67 +378,34 @@ export function OfficeComponent() {
             material={materials.PaletteMaterial001}
           />
         </group>
-        <mesh
-          castShadow
-          receiveShadow
-          geometry={nodes.Plantleave008.geometry}
-          material={materials.PaletteMaterial002}
-          position={[0.563863337, 1.8523191214, -2.3007693291]}
-          rotation={[-9.1e-9, 0.2172021855, 2.0426305445]}
-          scale={[0.0413574018, 0.0940905362, 0.1502788663]}
-        />
-        <mesh
-          castShadow
-          receiveShadow
-          geometry={nodes.Plantleave001.geometry}
-          material={materials.PaletteMaterial002}
-          position={[0.601459384, 1.8489328623, -2.3169839382]}
-          rotation={[Math.PI, -0.1091314152, -1.0989623301]}
-          scale={[0.0271020886, 0.1018465608, 0.1288030297]}
-        />
-        <mesh
-          castShadow
-          receiveShadow
-          geometry={nodes.Plantleave002.geometry}
-          material={materials.PaletteMaterial002}
-          position={[0.5636129975, 1.8497871161, -2.3330628872]}
-          rotation={[-7.26e-8, -0.9285601077, -1.0989627525]}
-          scale={[-0.0359619334, -0.0956439078, -0.1690901965]}
-        />
-        <mesh
-          castShadow
-          receiveShadow
-          geometry={nodes.Plantleave003.geometry}
-          material={materials.PaletteMaterial002}
-          position={[0.5906769037, 1.8691681623, -2.3000969887]}
-          rotation={[Math.PI, 1.115539624, -1.0989621719]}
-          scale={[0.0289470404, 0.072508648, 0.113797076]}
-        />
-        <mesh
-          castShadow
-          receiveShadow
-          geometry={nodes.Plantleave004.geometry}
-          material={materials.PaletteMaterial002}
-          position={[0.5909354687, 1.8556288481, -2.3200957775]}
-          rotation={[-Math.PI, -1.2328851625, -1.0989626223]}
-          scale={[0.0426796079, 0.07563667, 0.1061343402]}
-        />
-        <group
-          position={[-0.4836885333, 1.8544294834, -2.3188471794]}
-          rotation={[Math.PI, -1.4293131578, Math.PI]}
-          scale={[0.025558142, 0.0496190488, 0.025558142]}
-        >
-          <mesh
-            castShadow
-            receiveShadow
-            geometry={nodes.Cylinder014.geometry}
-            material={materials.cactus}
-          />
-          <lineSegments
-            geometry={nodes.Cylinder014_1.geometry}
-            material={materials.PaletteMaterial003}
-          />
-        </group>
+
+        <Clone  castShadow
+                receiveShadow object={nodes.Plantleave008} position={[0.563863337, 1.8523191214, -2.3007693291]}
+                rotation={[-9.1e-9, 0.2172021855, 2.0426305445]}
+                scale={[0.0413574018, 0.0940905362, 0.1502788663]}/>
+
+        <Clone  castShadow
+                receiveShadow object={nodes.Plantleave008}  position={[0.601459384, 1.8489328623, -2.3169839382]}
+                rotation={[Math.PI, -0.1091314152, -1.0989623301]}
+                scale={[0.0271020886, 0.1018465608, 0.1288030297]}/>
+
+        <Clone  castShadow
+                receiveShadow object={nodes.Plantleave008} position={[0.5636129975, 1.8497871161, -2.3330628872]}
+                rotation={[-7.26e-8, -0.9285601077, -1.0989627525]}
+                scale={[-0.0359619334, -0.0956439078, -0.1690901965]}/>
+
+        <Clone  castShadow
+                receiveShadow object={nodes.Plantleave008}   position={[0.5906769037, 1.8691681623, -2.3000969887]}
+                rotation={[Math.PI, 1.115539624, -1.0989621719]}
+                scale={[0.0289470404, 0.072508648, 0.113797076]}/>
+
+
+        <Clone  castShadow
+                receiveShadow object={nodes.Plantleave008}   position={[0.5909354687, 1.8556288481, -2.3200957775]}
+                rotation={[-Math.PI, -1.2328851625, -1.0989626223]}
+                scale={[0.0426796079, 0.07563667, 0.1061343402]}/>
+
+
 
         <group
           name="laptop"
@@ -665,24 +608,7 @@ export function OfficeComponent() {
           </a.group>
         </group>
 
-        <group
-          position={[-0.2977614999, 1.7723567486, -2.1041266918]}
-          rotation={[Math.PI, -0.0236098028, Math.PI]}
-          scale={[-0.0738892034, -0.0020801635, -0.108537741]}
-        >
-          <mesh
-            castShadow
-            receiveShadow
-            geometry={nodes.Cube003.geometry}
-            material={materials.PaletteMaterial001}
-          />
-          <mesh
-            castShadow
-            receiveShadow
-            geometry={nodes.Cube003_1.geometry}
-            material={materials.bookcolorblue}
-          />
-        </group>
+
         <mesh
           castShadow
           receiveShadow
@@ -710,63 +636,61 @@ export function OfficeComponent() {
             material={materials.pentip}
           />
         </group>
-        <group
-          position={[-0.4356543422, 1.8425139189, -2.3089663982]}
-          rotation={[Math.PI, -1.4293131578, Math.PI]}
-          scale={[0.0189403389, 0.0367711224, 0.0189403389]}
-        >
-          <mesh
-            castShadow
-            receiveShadow
-            geometry={nodes.Cylinder006.geometry}
-            material={materials.cactus}
-          />
-          <lineSegments
-            geometry={nodes.Cylinder006_1.geometry}
-            material={materials.PaletteMaterial003}
-          />
-        </group>
-        <group
-          position={[-0.51348418, 1.8364579678, -2.2864239216]}
-          rotation={[Math.PI, -1.4293131578, Math.PI]}
-          scale={[0.0150665715, 0.0292505212, 0.0150665715]}
-        >
-          <mesh
-            castShadow
-            receiveShadow
-            geometry={nodes.Cylinder007.geometry}
-            material={materials.cactus}
-          />
-          <lineSegments
-            geometry={nodes.Cylinder007_1.geometry}
-            material={materials.PaletteMaterial003}
-          />
-        </group>
-        <group
-          position={[-0.4743695855, 1.8245114088, -2.2795033455]}
-          rotation={[Math.PI, -1.4293131578, Math.PI]}
-          scale={[0.0091461008, 0.0177564081, 0.0091461008]}
-        >
-          <mesh
-            castShadow
-            receiveShadow
-            geometry={nodes.Cylinder010.geometry}
-            material={materials.cactus}
-          />
-          <lineSegments
-            geometry={nodes.Cylinder010_1.geometry}
-            material={materials.PaletteMaterial003}
-          />
-        </group>
+
+
+        <Clone object={nodes.Cylinder014}  position={[-0.4836885333, 1.8544294834, -2.3188471794]}
+               rotation={[Math.PI, -1.4293131578, Math.PI]}
+               scale={[0.025558142, 0.0496190488, 0.025558142]}/>
+
+
+        <Clone object={nodes.Cylinder014}  position={[-0.4356543422, 1.8425139189, -2.3089663982]}
+               rotation={[Math.PI, -1.4293131578, Math.PI]}
+               scale={[0.0189403389, 0.0367711224, 0.0189403389]}/>
+
+
+        <Clone object={nodes.Cylinder014}  position={[-0.4356543422, 1.8425139189, -2.3089663982]}
+               rotation={[Math.PI, -1.4293131578, Math.PI]}
+               scale={[0.0189403389, 0.0367711224, 0.0189403389]}/>
+
+        <Clone object={nodes.Cylinder014} position={[-0.51348418, 1.8364579678, -2.2864239216]}
+               rotation={[Math.PI, -1.4293131578, Math.PI]}
+               scale={[0.0150665715, 0.0292505212, 0.0150665715]}/>
+
+
+        <Clone object={nodes.Cylinder014}   position={[-0.4743695855, 1.8245114088, -2.2795033455]}
+               rotation={[Math.PI, -1.4293131578, Math.PI]}
+               scale={[0.0091461008, 0.0177564081, 0.0091461008]}/>
+
+
         <mesh
-          castShadow
-          receiveShadow
-          geometry={nodes.Plane001.geometry}
-          material={materials.PaletteMaterial001}
-          position={[-0.3133324683, 1.772356391, -2.1637055874]}
-          rotation={[0, 0.0685846353, 0]}
-          scale={[0.0323309265, 0.0389280207, 0.035222616]}
+            castShadow
+            receiveShadow
+            geometry={nodes.Plane001.geometry}
+            material={materials.PaletteMaterial001}
+            position={[-0.3133324683, 1.772356391, -2.1637055874]}
+            rotation={[0, 0.0685846353, 0]}
+            scale={[0.0323309265, 0.0389280207, 0.035222616]}
         />
+
+        <group
+            position={[-0.2977614999, 1.7723567486, -2.1041266918]}
+            rotation={[Math.PI, -0.0236098028, Math.PI]}
+            scale={[-0.0738892034, -0.0020801635, -0.108537741]}
+        >
+          <mesh
+              castShadow
+              receiveShadow
+              geometry={nodes.Cube003.geometry}
+              material={materials.PaletteMaterial001}
+          />
+          <mesh
+              castShadow
+              receiveShadow
+              geometry={nodes.Cube003_1.geometry}
+              material={materials.bookcolorblue}
+          />
+        </group>
+
         <group
           position={[-0.2973090112, 1.7357498407, -2.1153593063]}
           rotation={[Math.PI, -0.0200600522, Math.PI]}

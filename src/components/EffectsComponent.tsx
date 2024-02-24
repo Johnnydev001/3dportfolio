@@ -2,9 +2,9 @@ import { BakeShadows, Environment, SoftShadows } from "@react-three/drei";
 import { EffectComposer, Bloom, N8AO } from "@react-three/postprocessing";
 
 export const EffectsComponent = (props: {
-  isNightToggleIconClick: boolean;
+    isNightModeToggled: boolean;
 }) => {
-  const { isNightToggleIconClick = false } = props;
+  const { isNightModeToggled = false } = props;
 
   return (
     <>

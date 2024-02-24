@@ -1,4 +1,6 @@
-import { useState } from "react";
+import React, { useState } from "react";
+import {SunIcon} from "@components/icons/SunIcon.jsx";
+import {MoonIcon} from "@components/icons/MoonIcon.jsx";
 
 export const NavbarComponent = (props: { isNightToggleIconClick: boolean }) => {
   const { isNightToggleIconClick = false } = props;
@@ -70,7 +72,7 @@ export const NavbarComponent = (props: { isNightToggleIconClick: boolean }) => {
           </a>
         </span>
 
-        {/* {isNightDayModeSet ? (
+         {isNightToggleIconClick ? (
           <button onClick={handleToggleNightDayMode}>
             <SunIcon />
           </button>
@@ -78,7 +80,7 @@ export const NavbarComponent = (props: { isNightToggleIconClick: boolean }) => {
           <button onClick={handleToggleNightDayMode}>
             <MoonIcon />
           </button>
-        )} */}
+        )}
       </div>
     </nav>
   );

@@ -11,8 +11,6 @@ C
 tailwind.config.mjs,4\3\43429d2c137d8e134ef73e12c981652ca61f548d
 H
 src/layouts/Layout.astro,1\d\1d11b342ea05fd385899f7e4fc654f60404604f9
-Q
-!src/components/WorldComponent.tsx,0\3\035e23d93b8f171744e7868c3e888b8b4a2f5ceb
 `
 0src/components/models/office/OfficeComponent.jsx,3\4\34a953375a521b13fef9c4aef4adb697615d0333
 S
@@ -21,3 +19,7 @@ R
 "src/components/CanvasComponent.tsx,e\f\ef0a8e2473046f84ad121c85ad83885b888ee5c7
 S
 #src/components/EffectsComponent.tsx,6\5\652641ed80bb544ea55507425c5b20de24a8b308
+R
+"src/components/HeaderComponent.tsx,f\9\f9d0353b04e479a6ea7a0df36d54cfeb4b21514d
+R
+"src/components/FooterComponent.tsx,9\d\9d12064bd0298ef9be13357c45e9b72147923fde
