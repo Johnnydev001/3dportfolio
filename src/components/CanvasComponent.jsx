@@ -1,46 +1,54 @@
 import { Canvas } from "@react-three/fiber";
-import { FooterComponent } from "./FooterComponent";
+import { FooterComponent } from "./FooterComponent.jsx";
 
 import React, {
-  useCallback, useEffect,
+  useCallback,
+  useEffect,
   useReducer,
+  useRef,
   useState,
 } from "react";
 import {useProgress, Center,
 } from "@react-three/drei";
-import { HeaderComponent } from "./HeaderComponent";
-import { EffectsComponent } from "./EffectsComponent";
+import { HeaderComponent } from "./HeaderComponent.jsx";
+import { EffectsComponent } from "./EffectsComponent.jsx";
 import {LoaderIcon} from "@components/icons/LoaderIcon.jsx";
 import {Perf} from "r3f-perf";
 import {OfficeComponent} from "@components/models/office/OfficeComponent.jsx";
-
-const initialState = {
-  isNightToggleIconClick: false,
-  isThirdPersonModeClick: false,
-};
-
-const reducer = (state, action) => {
-  switch (action.type) {
-    case "toggleNightDayMode":
-      return {
-        ...state,
-        isNightToggleIconClick: !state.isNightToggleIconClick,
-      };
-
-    case "toggleGameMode":
-      return {
-        ...state,
-        isThirdPersonModeClick: !state.isThirdPersonModeClick,
-      };
-    default:
-      break;
-  }
-};
+import {useSpring} from "@react-spring/three";
+import {initialState, reducer} from "../state/reducer.js";
 
 export const CanvasComponent = () => {
   const [startExperience, setStartExperience] = useState(false)
   const [state, dispatch] = useReducer(reducer, initialState);
+  const cameraControlsRef= useRef()
   const {  progress, errors,loaded } = useProgress()
+  const [springs, api] = useSpring(
+      () => ({
+        rotation: [Math.PI, 0, 0],
+        config: (key) => {
+          switch (key) {
+            case "rotation":
+              return {
+                duration: 2000,
+              };
+
+            default:
+              break;
+          }
+        },
+      }),
+      []
+  );
+
+  const handleNavbarLinkClick = useCallback(() => {
+    api.start({
+      rotation: [state.laptop.open === false ? Math.PI / 2 : Math.PI, 0, 0],
+    });
+    cameraControlsRef.current.setLookAt(0, -0.5, 9, 0, -2, -5, true);
+
+  }, [state.laptop.open])
+
 
   const handleNightModeToggle = useCallback(() => {
     dispatch({ type: "toggleNightDayMode" });
@@ -50,7 +58,7 @@ export const CanvasComponent = () => {
     dispatch({ type: "toggleGameMode" });
   }, []);
 
-  const handleBeginExperience = (event: React.MouseEvent<HTMLButtonElement>) => {
+  const handleBeginExperience = (event) => {
     event.preventDefault()
     event.stopPropagation()
 
@@ -58,13 +66,24 @@ export const CanvasComponent = () => {
   }
 
   const renderCustomLoader = () => {
+
+    const mappedErrors = errors.map((error) =>
+      <strong className={'font-bold max-w-screen-md'}>{error}</strong>
+    )
+
     return <section className={'flex text-black flex-col gap-y-4 items-center justify-center text-center justify-items-center text-sm'}>
+      <strong>
         <h1 className={'text-xl'}>Loading experience... </h1>
-      <article className={'grid text-md mb-2'}>
-        <span>  <strong className={'font-bold'}>{loaded} </strong> objects loaded - {progress.toFixed(0)}% complete. </span>
+      </strong>
+      <article className={'grid text-md mb-1 text-center'}>
+        <span>  <strong >{loaded} </strong> objects loaded - {progress.toFixed(0)}% complete. </span>
         { errors.length > 0 && (
-            <p className={'text-red'}>Errors found: <strong className={'font-bold'}>{errors}</strong></p>
+            <article>   <p className={'text-red mt-4 mb-2 '}>Errors found: </p>
+              <div className={'grid'}>
+                { mappedErrors}
+              </div> </article>
         )}
+
       </article>
       <LoaderIcon/>
     </section>
@@ -72,7 +91,9 @@ export const CanvasComponent = () => {
 
   const renderIntroSection = () => {
     return <section className={'flex text-black flex-col gap-y-4 items-center justify-center text-center'}>
-      <h2 className={' text-xl'}>Welcome!</h2>
+      <strong>
+        <h2 className={'text-xl'}>Welcome!</h2>
+      </strong>
      <section className={'text-md '}>
        <h3 className={'font-thin '}>In this little 3D world, i'll showcase my experience as a full-stack web developer.</h3>
        <h4 className={'font-thin mb-4'}>Feel free to explore and enjoy!</h4>
@@ -82,22 +103,31 @@ export const CanvasComponent = () => {
     </section>
   }
 
+  useEffect(() => {
+    api.start({
+      rotation: [state.laptop.open === false ? Math.PI / 2 : Math.PI, 0, 0],
+    });
+
+  }, []);
 
   useEffect(() => {
+    document.addEventListener("toggleAboutClick", handleNavbarLinkClick);
+    document.addEventListener("toggleExperienceClick", handleNavbarLinkClick);
     document.addEventListener("toggleNightDayMode", handleNightModeToggle);
     document.addEventListener("toggleGameMode", handleCameraToggle);
 
     return () => {
+      document.removeEventListener("toggleAboutClick", handleNavbarLinkClick);
+      document.removeEventListener("toggleExperienceClick", handleNavbarLinkClick);
       document.removeEventListener("toggleNightDayMode", handleNightModeToggle);
       document.removeEventListener("toggleGameMode", handleCameraToggle);
     };
   });
-// from-[${state.isNightToggleIconClick ? '#517fa4' : '#ffffff'}] to-[${state.isNightToggleIconClick ? '#3b4852' : '#243949'}]
   return (
-    <section className={`relative h-full bg-gradient-radial ${state.isNightToggleIconClick ? 'from-[#517fa4] to-[#3b4852]' : 'from-[#ffffff] to-[#243949]' }`}>
+    <section className={` relative h-full bg-gradient-radial ${state.isNightModeToggled ? 'from-[#517fa4] to-[#243949]' : 'from-[#ffffff] to-[#3b4852]' }`}>
       {startExperience  ? (
           <>
-            <HeaderComponent isNightToggleIconClick={state.isNightToggleIconClick} />
+            <HeaderComponent isNightToggleIconClick={state.isNightModeToggled} />
 
             <Canvas
                 dpr={[1, 2]}
@@ -117,7 +147,7 @@ export const CanvasComponent = () => {
               />
 
               <Center disableY>
-                <OfficeComponent />
+                <OfficeComponent cameraControlsRef={cameraControlsRef} springs={springs} api={api} state={state} dispatch={dispatch} />
               </Center>
             </Canvas>
 
@@ -136,11 +166,7 @@ export const CanvasComponent = () => {
                   )}
             </section>
           </>
-
       }
-
-
-
     </section>
   );
 };

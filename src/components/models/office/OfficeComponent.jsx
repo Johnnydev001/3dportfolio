@@ -14,178 +14,13 @@ import React, {
   useRef,
 } from "react";
 import { renderOutline, renderTooltip } from "@components/utils/scene-utils";
-import { useThree } from "@react-three/fiber";
-import { Box3 } from "three";
 
-const initialState = {
-  laptop: {
-    open: false,
-    hovered: false,
-  },
-  lampLight: {
-    on: true,
-    hovered: true,
-  },
-  portugalSticker: {
-    hovered: false,
-  },
-  sportsSticker: {
-    hovered: false,
-  },
-  travelSticker: {
-    hovered: false,
-  },
-  musicSticker: {
-    hovered: false,
-  },
-  phone: {
-    on: false,
-    hovered: false,
-  },
-};
+import {LinkedInIcon} from "@components/icons/LinkedInIcon.jsx";
+import {GitHubIcon} from "@components/icons/GitHubIcon.jsx";
 
-const reducer = (state, action) => {
-  switch (action.type) {
-    case "laptopHoverAction":
-      return {
-        ...state,
-        laptop: {
-          hovered: true,
-        },
-      };
-    case "laptopNotHoverAction":
-      return {
-        ...state,
-        laptop: {
-          hovered: false,
-        },
-      };
-    case "laptopOpenAction":
-      return {
-        ...state,
-        laptop: {
-          open: !state.laptop.open,
-        },
-      };
-
-    case "lampLightHoverAction":
-      return {
-        ...state,
-        lampLight: {
-          hovered: true,
-        },
-      };
-    case "lampLightNotHoverAction":
-      return {
-        ...state,
-        lampLight: {
-          hovered: false,
-        },
-      };
-
-    case "lampLightAction": {
-      return {
-        ...state,
-        lampLight: {
-          on: !state.lampLight.on,
-        },
-      };
-    }
-
-    case "portugalStickerHoverAction":
-      return {
-        ...state,
-        portugalSticker: {
-          hovered: true,
-        },
-      };
-
-    case "portugalStickerNotHoverAction":
-      return {
-        ...state,
-        portugalSticker: {
-          hovered: false,
-        },
-      };
-
-    case "sportsStickerHoverAction":
-      return {
-        ...state,
-        sportsSticker: {
-          hovered: true,
-        },
-      };
-    case "sportsStickerNotHoverAction":
-      return {
-        ...state,
-        sportsSticker: {
-          hovered: false,
-        },
-      };
-    case "travelStickerHoverAction":
-      return {
-        ...state,
-        travelSticker: {
-          hovered: true,
-        },
-      };
-    case "travelStickerNotHoverAction":
-      return {
-        ...state,
-        travelSticker: {
-          hovered: false,
-        },
-      };
-
-    case "musicStickerHoverAction":
-      return {
-        ...state,
-        musicSticker: {
-          hovered: true,
-        },
-      };
-
-    case "musicStickerNotHoverAction":
-      return {
-        ...state,
-        musicSticker: {
-          hovered: false,
-        },
-      };
-
-    case "phoneHoverAction":
-      return {
-        ...state,
-        phone: {
-          hovered: true,
-        },
-      };
-    case "phoneNotHoverAction":
-      return {
-        ...state,
-        phone: {
-          hovered: false,
-        },
-      };
-
-    case "phoneOnAction": {
-      return {
-        ...state,
-        phone: {
-          on: true,
-        },
-      };
-    }
-
-    default:
-      return;
-  }
-};
-
-export function OfficeComponent() {
-  const [state, dispatch] = useReducer(reducer, initialState);
+export function OfficeComponent({cameraControlsRef, springs, api, state, dispatch}) {
+  const { nodes, materials, scene } = useGLTF("/models/office-transformed.glb");
   const [scaleFactor, setScaleFactor] = useState(20);
-  const cameraControlsRef = useRef();
   const groupRef = useRef();
 
   useCursor(state.travelSticker.hovered, "pointer", "auto");
@@ -196,32 +31,7 @@ export function OfficeComponent() {
   useCursor(state.phone.hovered, "pointer", "auto");
   useCursor(state.lampLight.hovered, "pointer", "auto");
   useCursor(state.laptop.hovered, "pointer", "auto");
-
-  const [springs, api] = useSpring(
-    () => ({
-      rotation: [Math.PI, 0, 0],
-      config: (key) => {
-        switch (key) {
-          case "rotation":
-            return {
-              duration: 2000,
-            };
-
-          default:
-            break;
-        }
-      },
-    }),
-    []
-  );
-  const { nodes, materials, scene } = useGLTF("/models/office-transformed.glb");
-
-  useEffect(() => {
-    api.start({
-      rotation: [state.laptop.open === false ? Math.PI / 2 : Math.PI, 0, 0],
-    });
-
-  }, []);
+  useCursor(state.postit.hovered, "pointer", "auto");
 
   const handleClick = (event, action) => {
     event.nativeEvent.preventDefault();
@@ -256,6 +66,33 @@ export function OfficeComponent() {
         return;
     }
   };
+
+  const renderPhoneContent = () => {
+    const currentDate = new Date().toLocaleTimeString('pt-PT',{
+      hour: '2-digit',
+      minute: '2-digit'
+    })
+    return (
+        <aside className={`p-2 text-white rounded-sm grid space-y-4 bg-cover bg-no-repeat bg-center bg-[url('imgs/phone-background.jpg')] text-center justify-center`}>
+
+          <h1 clasName={'text-lg font-thin'}>{currentDate}</h1>
+          <article className={'flex items-center justify-center pb-2 space-x-1'}>
+            <a        href="https://www.linkedin.com/in/jo%C3%A3o-saraiva-ab662b197/"
+                      title="LinkedIn">
+              <LinkedInIcon/>
+
+            </a>
+
+            <a        href="https://github.com/Johnnydev001"
+                      title="GitHub">
+              <GitHubIcon/>
+
+            </a>
+          </article>
+
+        </aside>
+    )
+  }
 
   return (
     <>
@@ -325,11 +162,10 @@ export function OfficeComponent() {
             geometry={nodes.Cube009.geometry}
             material={materials.phonescreen}
           >
-            {state.phone.on && (
-              <Html transform scale={1} occlude position={[0, 0, 0]}>
-                <div className={"text-lg text-red"}>works</div>
-              </Html>
-            )}
+            <Html transform scale={[1.35,1.05,1]} occlude position={[0, 0, -0.873]} rotation-z={Math.PI}>
+              {renderPhoneContent()}
+
+            </Html>
           </mesh>
           <mesh
             castShadow
@@ -669,8 +505,13 @@ export function OfficeComponent() {
             material={materials.PaletteMaterial001}
             position={[-0.3133324683, 1.772356391, -2.1637055874]}
             rotation={[0, 0.0685846353, 0]}
-            scale={[0.0323309265, 0.0389280207, 0.035222616]}
-        />
+            scale={[0.0323309265, 0.2389280207, 0.035222616]}
+            onPointerOver={() => dispatch({ type: "postitHoverAction" })}
+            onPointerOut={() => dispatch({ type: "postitNotHoverAction" })}
+        >
+          {renderOutline("white", 0.03, state.postit.hovered)}
+
+        </mesh>
 
         <group
             position={[-0.2977614999, 1.7723567486, -2.1041266918]}

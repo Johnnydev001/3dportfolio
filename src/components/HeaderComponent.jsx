@@ -1,8 +1,7 @@
-import { NavbarComponent } from "./NavbarComponent";
+import { NavbarComponent } from "./NavbarComponent.jsx";
 
-export const HeaderComponent = (props: {isNightToggleIconClick: false}) => {
+export const HeaderComponent = ({isNightToggleIconClick}) => {
 
-const {isNightToggleIconClick = false} = props;
   return (
     <header className="text-white xs:text-xs sm:text-sm md:text-md lg:text-lg top-0  max-w-full ">
       <NavbarComponent isNightToggleIconClick={isNightToggleIconClick} />

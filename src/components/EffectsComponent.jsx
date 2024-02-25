@@ -1,23 +1,22 @@
 import { BakeShadows, Environment, SoftShadows } from "@react-three/drei";
 import { EffectComposer, Bloom, N8AO } from "@react-three/postprocessing";
 
-export const EffectsComponent = (props: {
-    isNightModeToggled: boolean;
+export const EffectsComponent = ({
+    isNightModeToggled
 }) => {
-  const { isNightModeToggled = false } = props;
 
   return (
     <>
-      {/* <EffectComposer autoClear>
+     {/* <EffectComposer autoClear>
          <Bloom
           luminanceThreshold={0.1}
           luminanceSmoothing={0.1}
           mipmapBlur
-          intensity={isNightToggleIconClick ? 0.05 : 0.025}
+          intensity={isNightModeToggled ? 0.025 : 0}
           levels={1.3}
           radius={1}
-        /> 
-      </EffectComposer> */}
+        />
+      </EffectComposer>*/}
 
         <mesh
             rotation={[-Math.PI / 2, 0, 0]}
