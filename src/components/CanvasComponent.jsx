@@ -47,7 +47,7 @@ export const CanvasComponent = () => {
     });
     cameraControlsRef.current.setLookAt(0, -0.5, 9, 0, -2, -5, true);
 
-  }, [state.laptop.open])
+  }, [])
 
 
   const handleNightModeToggle = useCallback(() => {

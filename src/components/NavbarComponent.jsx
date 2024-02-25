@@ -41,7 +41,7 @@ export const NavbarComponent = ({isNightToggleIconClick}) => {
     <nav
       className={`
    
-         "text-white lg:text-lg xl:text-xl md:text-md sm:text-sm xs:text-xs font-normal top-0 w-full h-12 flex justify-between gap-4 items-center z-20 fixed backdrop-filter pt-14 px-20 `}
+         "text-white lg:text-lg xl:text-xl md:text-md sm:text-sm xs:text-xs font-normal top-0 w-full h-12 flex justify-between gap-4 items-center z-20 absolute backdrop-filter pt-14 px-20 `}
     >
       <a
         className="uppercase text-white lg:text-xl xl:text-xl md:text-md sm:text-sm xs:text-xs font-normal text-center col-start-1 col-end-2   p-1"

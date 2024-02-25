@@ -5,10 +5,7 @@ export const initialState = {
         open: false,
         hovered: false,
     },
-    lampLight: {
-        on: true,
-        hovered: true,
-    },
+
     portugalSticker: {
         hovered: false,
     },
@@ -55,30 +52,6 @@ export const reducer = (state, action) => {
                     open: !state.laptop.open,
                 },
             };
-
-        case "lampLightHoverAction":
-            return {
-                ...state,
-                lampLight: {
-                    hovered: true,
-                },
-            };
-        case "lampLightNotHoverAction":
-            return {
-                ...state,
-                lampLight: {
-                    hovered: false,
-                },
-            };
-
-        case "lampLightAction": {
-            return {
-                ...state,
-                lampLight: {
-                    on: !state.lampLight.on,
-                },
-            };
-        }
 
         case "portugalStickerHoverAction":
             return {

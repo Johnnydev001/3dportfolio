@@ -21,6 +21,7 @@ import {GitHubIcon} from "@components/icons/GitHubIcon.jsx";
 export function OfficeComponent({cameraControlsRef, springs, api, state, dispatch}) {
   const { nodes, materials, scene } = useGLTF("/models/office-transformed.glb");
   const [scaleFactor, setScaleFactor] = useState(20);
+
   const groupRef = useRef();
 
   useCursor(state.travelSticker.hovered, "pointer", "auto");
@@ -29,7 +30,6 @@ export function OfficeComponent({cameraControlsRef, springs, api, state, dispatc
   useCursor(state.musicSticker.hovered, "pointer", "auto");
 
   useCursor(state.phone.hovered, "pointer", "auto");
-  useCursor(state.lampLight.hovered, "pointer", "auto");
   useCursor(state.laptop.hovered, "pointer", "auto");
   useCursor(state.postit.hovered, "pointer", "auto");
 
@@ -51,11 +51,6 @@ export function OfficeComponent({cameraControlsRef, springs, api, state, dispatc
         return;
       }
 
-      case "lampLightClick": {
-        dispatch({ type: "lampLightAction" });
-        return;
-      }
-
       case "phoneClick": {
         dispatch({ type: "phoneOnAction" });
         cameraControlsRef?.current?.setLookAt(5, 0.25, 4, 6, -3.5, 1.5, true);
@@ -73,9 +68,9 @@ export function OfficeComponent({cameraControlsRef, springs, api, state, dispatc
       minute: '2-digit'
     })
     return (
-        <aside className={`p-2 text-white rounded-sm grid space-y-4 bg-cover bg-no-repeat bg-center bg-[url('imgs/phone-background.jpg')] text-center justify-center`}>
+        <aside className={`bg-opacity-30 ${state.phone.on ? 'brightness-100' : 'brightness-50'} p-4 text-white rounded-sm grid space-y-4 bg-cover bg-no-repeat bg-center bg-[url('imgs/phone-background.jpg')] text-center justify-center`}>
 
-          <h1 clasName={'text-lg font-thin'}>{currentDate}</h1>
+          <p className={'text-md font-thin mx-auto'}>{currentDate}</p>
           <article className={'flex items-center justify-center pb-2 space-x-1'}>
             <a        href="https://www.linkedin.com/in/jo%C3%A3o-saraiva-ab662b197/"
                       title="LinkedIn">
@@ -148,34 +143,40 @@ export function OfficeComponent({cameraControlsRef, springs, api, state, dispatc
           rotation={[0, -0.1791387966, 0]}
           scale={[0.0221679267, 0.0213850103, 0.0153377792]}
         />
-        <group
-          position={[0.3712246418, 1.7612390518, -2.1579508781]}
-          rotation={[-Math.PI / 2, 0.0000040962, 2.983666838]}
-          scale={[0.0423383974, 0.0870933086, 0.0228287447]}
-          onPointerOver={() => dispatch({ type: "phoneHoverAction" })}
-          onPointerOut={() => dispatch({ type: "phoneNotHoverAction" })}
-          onClick={(event) => handleClick(event, "phoneClick")}
-        >
-          <mesh
-            castShadow
-            receiveShadow
-            geometry={nodes.Cube009.geometry}
-            material={materials.phonescreen}
-          >
-            <Html transform scale={[1.35,1.05,1]} occlude position={[0, 0, -0.873]} rotation-z={Math.PI}>
-              {renderPhoneContent()}
+        <group name={'phone'}  onPointerOver={() => dispatch({ type: "laptopHoverAction" })}
+               onPointerOut={() => dispatch({ type: "laptopNotHoverAction" })}>
+          <group
+              position={[0.3712246418, 1.7612390518, -2.1579508781]}
+              rotation={[-Math.PI / 2, 0.0000040962, 2.983666838]}
+              scale={[0.0423383974, 0.0870933086, 0.0228287447]}
+              onClick={(event) => handleClick(event, "phoneClick")}
 
-            </Html>
-          </mesh>
-          <mesh
-            castShadow
-            receiveShadow
-            geometry={nodes.Cube009_1.geometry}
-            material={materials.phonebody}
           >
-            {renderOutline("white", 0.03, state.phone.hovered)}
-          </mesh>
+            <mesh
+                castShadow
+                receiveShadow
+                geometry={nodes.Cube009.geometry}
+                material={materials.phonescreen}
+
+            >
+              <Html  center transform scale-y={0.81} scale-x={1.045} position={[0, 0, -0.87]} rotation-z={Math.PI} occlude="blending">
+                {renderPhoneContent()}
+
+              </Html>
+            </mesh>
+            <mesh
+
+                castShadow
+                receiveShadow
+                geometry={nodes.Cube009_1.geometry}
+                material={materials.phonebody}
+
+            >
+              {renderOutline("white", 0.03, state.phone.hovered)}
+            </mesh>
+          </group>
         </group>
+
         <group
           position={[-0.4842910171, 1.7926368713, -2.3092377186]}
           rotation={[0, -1.4563385691, 0]}
@@ -247,6 +248,7 @@ export function OfficeComponent({cameraControlsRef, springs, api, state, dispatc
           name="laptop"
           onPointerOver={() => dispatch({ type: "laptopHoverAction" })}
           onPointerOut={() => dispatch({ type: "laptopNotHoverAction" })}
+
         >
           <group onClick={(event) => handleClick(event, "laptopClick")}>
             <mesh
