@@ -15,10 +15,16 @@ import React, {
 } from "react";
 import { renderOutline, renderTooltip } from "@components/utils/scene-utils";
 
-import {LinkedInIcon} from "@components/icons/LinkedInIcon.jsx";
-import {GitHubIcon} from "@components/icons/GitHubIcon.jsx";
+import { LinkedInIcon } from "@components/icons/LinkedInIcon.jsx";
+import { GitHubIcon } from "@components/icons/GitHubIcon.jsx";
 
-export function OfficeComponent({cameraControlsRef, springs, api, state, dispatch}) {
+export function OfficeComponent({
+  cameraControlsRef,
+  springs,
+  api,
+  state,
+  dispatch,
+}) {
   const { nodes, materials, scene } = useGLTF("/models/office-transformed.glb");
   const [scaleFactor, setScaleFactor] = useState(20);
 
@@ -63,31 +69,32 @@ export function OfficeComponent({cameraControlsRef, springs, api, state, dispatc
   };
 
   const renderPhoneContent = () => {
-    const currentDate = new Date().toLocaleTimeString('pt-PT',{
-      hour: '2-digit',
-      minute: '2-digit'
-    })
+    const currentDate = new Date().toLocaleTimeString("pt-PT", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
     return (
-        <aside className={`bg-opacity-30 ${state.phone.on ? 'brightness-100' : 'brightness-50'} p-4 text-white rounded-sm grid space-y-4 bg-cover bg-no-repeat bg-center bg-[url('imgs/phone-background.jpg')] text-center justify-center`}>
+      <aside
+        className={`bg-opacity-30 ${
+          state.phone.on ? "brightness-100" : "brightness-50"
+        } p-4 text-white rounded-sm grid space-y-4 bg-cover bg-no-repeat bg-center bg-[url('imgs/phone-background.jpg')] text-center justify-center`}
+      >
+        <p className={"text-md font-thin mx-auto"}>{currentDate}</p>
+        <article className={"flex items-center justify-center pb-2 space-x-1"}>
+          <a
+            href="https://www.linkedin.com/in/jo%C3%A3o-saraiva-ab662b197/"
+            title="LinkedIn"
+          >
+            <LinkedInIcon />
+          </a>
 
-          <p className={'text-md font-thin mx-auto'}>{currentDate}</p>
-          <article className={'flex items-center justify-center pb-2 space-x-1'}>
-            <a        href="https://www.linkedin.com/in/jo%C3%A3o-saraiva-ab662b197/"
-                      title="LinkedIn">
-              <LinkedInIcon/>
-
-            </a>
-
-            <a        href="https://github.com/Johnnydev001"
-                      title="GitHub">
-              <GitHubIcon/>
-
-            </a>
-          </article>
-
-        </aside>
-    )
-  }
+          <a href="https://github.com/Johnnydev001" title="GitHub">
+            <GitHubIcon />
+          </a>
+        </article>
+      </aside>
+    );
+  };
 
   return (
     <>
@@ -96,9 +103,12 @@ export function OfficeComponent({cameraControlsRef, springs, api, state, dispatc
         polarRotateSpeed={0.5}
         azimuthRotateSpeed={0.5}
         enabled={true}
-        maxPolarAngle={Math.PI / 1.9}
+        maxPolarAngle={Math.PI / 2.1}
+        minPolarAngle={0.5}
         dollySpeed={0.5}
-        truckSpeed={0.4}
+        truckSpeed={0}
+        minDistance={4}
+        maxDistance={17.5}
       />
       <group
         ref={groupRef}
@@ -143,34 +153,40 @@ export function OfficeComponent({cameraControlsRef, springs, api, state, dispatc
           rotation={[0, -0.1791387966, 0]}
           scale={[0.0221679267, 0.0213850103, 0.0153377792]}
         />
-        <group name={'phone'}  onPointerOver={() => dispatch({ type: "laptopHoverAction" })}
-               onPointerOut={() => dispatch({ type: "laptopNotHoverAction" })}>
+        <group
+          name={"phone"}
+          onPointerOver={() => dispatch({ type: "laptopHoverAction" })}
+          onPointerOut={() => dispatch({ type: "laptopNotHoverAction" })}
+        >
           <group
-              position={[0.3712246418, 1.7612390518, -2.1579508781]}
-              rotation={[-Math.PI / 2, 0.0000040962, 2.983666838]}
-              scale={[0.0423383974, 0.0870933086, 0.0228287447]}
-              onClick={(event) => handleClick(event, "phoneClick")}
-
+            position={[0.3712246418, 1.7612390518, -2.1579508781]}
+            rotation={[-Math.PI / 2, 0.0000040962, 2.983666838]}
+            scale={[0.0423383974, 0.0870933086, 0.0228287447]}
+            onClick={(event) => handleClick(event, "phoneClick")}
           >
             <mesh
-                castShadow
-                receiveShadow
-                geometry={nodes.Cube009.geometry}
-                material={materials.phonescreen}
-
+              castShadow
+              receiveShadow
+              geometry={nodes.Cube009.geometry}
+              material={materials.phonescreen}
             >
-              <Html  center transform scale-y={0.81} scale-x={1.045} position={[0, 0, -0.87]} rotation-z={Math.PI} occlude="blending">
+              <Html
+                center
+                transform
+                scale-y={0.81}
+                scale-x={1.045}
+                position={[0, 0, -0.87]}
+                rotation-z={Math.PI}
+                occlude="blending"
+              >
                 {renderPhoneContent()}
-
               </Html>
             </mesh>
             <mesh
-
-                castShadow
-                receiveShadow
-                geometry={nodes.Cube009_1.geometry}
-                material={materials.phonebody}
-
+              castShadow
+              receiveShadow
+              geometry={nodes.Cube009_1.geometry}
+              material={materials.phonebody}
             >
               {renderOutline("white", 0.03, state.phone.hovered)}
             </mesh>
@@ -196,7 +212,6 @@ export function OfficeComponent({cameraControlsRef, springs, api, state, dispatc
           />
         </group>
 
-
         <group
           position={[0.573153019, 1.8258876801, -2.3173456192]}
           rotation={[0, 1.3162924475, 0]}
@@ -216,39 +231,55 @@ export function OfficeComponent({cameraControlsRef, springs, api, state, dispatc
           />
         </group>
 
-        <Clone  castShadow
-                receiveShadow object={nodes.Plantleave008} position={[0.563863337, 1.8523191214, -2.3007693291]}
-                rotation={[-9.1e-9, 0.2172021855, 2.0426305445]}
-                scale={[0.0413574018, 0.0940905362, 0.1502788663]}/>
+        <Clone
+          castShadow
+          receiveShadow
+          object={nodes.Plantleave008}
+          position={[0.563863337, 1.8523191214, -2.3007693291]}
+          rotation={[-9.1e-9, 0.2172021855, 2.0426305445]}
+          scale={[0.0413574018, 0.0940905362, 0.1502788663]}
+        />
 
-        <Clone  castShadow
-                receiveShadow object={nodes.Plantleave008}  position={[0.601459384, 1.8489328623, -2.3169839382]}
-                rotation={[Math.PI, -0.1091314152, -1.0989623301]}
-                scale={[0.0271020886, 0.1018465608, 0.1288030297]}/>
+        <Clone
+          castShadow
+          receiveShadow
+          object={nodes.Plantleave008}
+          position={[0.591459384, 1.8489328623, -2.3169839382]}
+          rotation={[Math.PI, -0.1091314152, -1.0989623301]}
+          scale={[0.0271020886, 0.1018465608, 0.1288030297]}
+        />
 
-        <Clone  castShadow
-                receiveShadow object={nodes.Plantleave008} position={[0.5636129975, 1.8497871161, -2.3330628872]}
-                rotation={[-7.26e-8, -0.9285601077, -1.0989627525]}
-                scale={[-0.0359619334, -0.0956439078, -0.1690901965]}/>
+        <Clone
+          castShadow
+          receiveShadow
+          object={nodes.Plantleave008}
+          position={[0.5636129975, 1.8497871161, -2.3330628872]}
+          rotation={[-7.26e-8, -0.9285601077, -1.0989627525]}
+          scale={[-0.0359619334, -0.0956439078, -0.1690901965]}
+        />
 
-        <Clone  castShadow
-                receiveShadow object={nodes.Plantleave008}   position={[0.5906769037, 1.8691681623, -2.3000969887]}
-                rotation={[Math.PI, 1.115539624, -1.0989621719]}
-                scale={[0.0289470404, 0.072508648, 0.113797076]}/>
+        <Clone
+          castShadow
+          receiveShadow
+          object={nodes.Plantleave008}
+          position={[0.5906769037, 1.8691681623, -2.3000969887]}
+          rotation={[Math.PI, 1.115539624, -1.0989621719]}
+          scale={[0.0289470404, 0.072508648, 0.113797076]}
+        />
 
-
-        <Clone  castShadow
-                receiveShadow object={nodes.Plantleave008}   position={[0.5909354687, 1.8556288481, -2.3200957775]}
-                rotation={[-Math.PI, -1.2328851625, -1.0989626223]}
-                scale={[0.0426796079, 0.07563667, 0.1061343402]}/>
-
-
+        <Clone
+          castShadow
+          receiveShadow
+          object={nodes.Plantleave008}
+          position={[0.5909354687, 1.8556288481, -2.3200957775]}
+          rotation={[-Math.PI, -1.2328851625, -1.0989626223]}
+          scale={[0.0426796079, 0.07563667, 0.1061343402]}
+        />
 
         <group
           name="laptop"
           onPointerOver={() => dispatch({ type: "laptopHoverAction" })}
           onPointerOut={() => dispatch({ type: "laptopNotHoverAction" })}
-
         >
           <group onClick={(event) => handleClick(event, "laptopClick")}>
             <mesh
@@ -446,7 +477,6 @@ export function OfficeComponent({cameraControlsRef, springs, api, state, dispatc
           </a.group>
         </group>
 
-
         <mesh
           castShadow
           receiveShadow
@@ -475,62 +505,71 @@ export function OfficeComponent({cameraControlsRef, springs, api, state, dispatc
           />
         </group>
 
+        <Clone
+          object={nodes.Cylinder014}
+          position={[-0.4836885333, 1.8544294834, -2.3188471794]}
+          rotation={[Math.PI, -1.4293131578, Math.PI]}
+          scale={[0.025558142, 0.0496190488, 0.025558142]}
+        />
 
-        <Clone object={nodes.Cylinder014}  position={[-0.4836885333, 1.8544294834, -2.3188471794]}
-               rotation={[Math.PI, -1.4293131578, Math.PI]}
-               scale={[0.025558142, 0.0496190488, 0.025558142]}/>
+        <Clone
+          object={nodes.Cylinder014}
+          position={[-0.4356543422, 1.8425139189, -2.3089663982]}
+          rotation={[Math.PI, -1.4293131578, Math.PI]}
+          scale={[0.0189403389, 0.0367711224, 0.0189403389]}
+        />
 
+        <Clone
+          object={nodes.Cylinder014}
+          position={[-0.4356543422, 1.8425139189, -2.3089663982]}
+          rotation={[Math.PI, -1.4293131578, Math.PI]}
+          scale={[0.0189403389, 0.0367711224, 0.0189403389]}
+        />
 
-        <Clone object={nodes.Cylinder014}  position={[-0.4356543422, 1.8425139189, -2.3089663982]}
-               rotation={[Math.PI, -1.4293131578, Math.PI]}
-               scale={[0.0189403389, 0.0367711224, 0.0189403389]}/>
+        <Clone
+          object={nodes.Cylinder014}
+          position={[-0.51348418, 1.8364579678, -2.2864239216]}
+          rotation={[Math.PI, -1.4293131578, Math.PI]}
+          scale={[0.0150665715, 0.0292505212, 0.0150665715]}
+        />
 
-
-        <Clone object={nodes.Cylinder014}  position={[-0.4356543422, 1.8425139189, -2.3089663982]}
-               rotation={[Math.PI, -1.4293131578, Math.PI]}
-               scale={[0.0189403389, 0.0367711224, 0.0189403389]}/>
-
-        <Clone object={nodes.Cylinder014} position={[-0.51348418, 1.8364579678, -2.2864239216]}
-               rotation={[Math.PI, -1.4293131578, Math.PI]}
-               scale={[0.0150665715, 0.0292505212, 0.0150665715]}/>
-
-
-        <Clone object={nodes.Cylinder014}   position={[-0.4743695855, 1.8245114088, -2.2795033455]}
-               rotation={[Math.PI, -1.4293131578, Math.PI]}
-               scale={[0.0091461008, 0.0177564081, 0.0091461008]}/>
-
+        <Clone
+          object={nodes.Cylinder014}
+          position={[-0.4743695855, 1.8245114088, -2.2795033455]}
+          rotation={[Math.PI, -1.4293131578, Math.PI]}
+          scale={[0.0091461008, 0.0177564081, 0.0091461008]}
+        />
 
         <mesh
-            castShadow
-            receiveShadow
-            geometry={nodes.Plane001.geometry}
-            material={materials.PaletteMaterial001}
-            position={[-0.3133324683, 1.772356391, -2.1637055874]}
-            rotation={[0, 0.0685846353, 0]}
-            scale={[0.0323309265, 0.2389280207, 0.035222616]}
-            onPointerOver={() => dispatch({ type: "postitHoverAction" })}
-            onPointerOut={() => dispatch({ type: "postitNotHoverAction" })}
+          castShadow
+          receiveShadow
+          geometry={nodes.Plane001.geometry}
+          material={materials.PaletteMaterial001}
+          position={[-0.3133324683, 1.772356391, -2.1637055874]}
+          rotation={[0, 0.0685846353, 0]}
+          scale={[0.0323309265, 0.2389280207, 0.035222616]}
+          onPointerOver={() => dispatch({ type: "postitHoverAction" })}
+          onPointerOut={() => dispatch({ type: "postitNotHoverAction" })}
         >
           {renderOutline("white", 0.03, state.postit.hovered)}
-
         </mesh>
 
         <group
-            position={[-0.2977614999, 1.7723567486, -2.1041266918]}
-            rotation={[Math.PI, -0.0236098028, Math.PI]}
-            scale={[-0.0738892034, -0.0020801635, -0.108537741]}
+          position={[-0.2977614999, 1.7723567486, -2.1041266918]}
+          rotation={[Math.PI, -0.0236098028, Math.PI]}
+          scale={[-0.0738892034, -0.0020801635, -0.108537741]}
         >
           <mesh
-              castShadow
-              receiveShadow
-              geometry={nodes.Cube003.geometry}
-              material={materials.PaletteMaterial001}
+            castShadow
+            receiveShadow
+            geometry={nodes.Cube003.geometry}
+            material={materials.PaletteMaterial001}
           />
           <mesh
-              castShadow
-              receiveShadow
-              geometry={nodes.Cube003_1.geometry}
-              material={materials.bookcolorblue}
+            castShadow
+            receiveShadow
+            geometry={nodes.Cube003_1.geometry}
+            material={materials.bookcolorblue}
           />
         </group>
 

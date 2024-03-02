@@ -1,13 +1,10 @@
 import { BakeShadows, Environment, SoftShadows } from "@react-three/drei";
 import { EffectComposer, Bloom, N8AO } from "@react-three/postprocessing";
 
-export const EffectsComponent = ({
-    isNightModeToggled
-}) => {
-
+export const EffectsComponent = ({ isNightModeToggled }) => {
   return (
     <>
-     {/* <EffectComposer autoClear>
+      {/* <EffectComposer autoClear>
          <Bloom
           luminanceThreshold={0.1}
           luminanceSmoothing={0.1}
@@ -18,23 +15,18 @@ export const EffectsComponent = ({
         />
       </EffectComposer>*/}
 
-        <mesh
-            rotation={[-Math.PI / 2, 0, 0]}
-            position={[0, -4.38, -20]}
-            receiveShadow
-        >
-            <planeGeometry args={[100, 100]} />
-            <shadowMaterial transparent opacity={0.45} />
-        </mesh>
-        <fog attach="fog" args={["#ffffff", 20, 35]} />
+      <mesh
+        rotation={[-Math.PI / 2, 0, 0]}
+        position={[0, -4.38, -20]}
+        receiveShadow
+      >
+        <planeGeometry args={[1000, 1000]} />
+        <shadowMaterial transparent opacity={0.45} />
+      </mesh>
+
       <ambientLight intensity={3} />
 
-      <Environment resolution={256} preset="city">
-        <mesh scale={100} position={[0, 10, -2]}>
-          <meshBasicMaterial color="white" />
-          <circleGeometry />
-        </mesh>
-      </Environment>
+      <Environment resolution={256} preset="city"></Environment>
       <directionalLight
         shadow-normalBias={0.1}
         castShadow

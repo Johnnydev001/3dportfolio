@@ -18,7 +18,7 @@ export const renderOutline = (
 ) => {
   const hoveredThickness = isHovered ? thickness * 2 : thickness;
 
-  return <Outlines color={color} thickness={hoveredThickness} />;
+  return <Outlines color={color} thickness={hoveredThickness} angle={0.5} />;
 };
 
 export const renderTooltip = (
