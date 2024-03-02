@@ -13,12 +13,12 @@ export const getModelDimensions = (model) => {
 
 export const renderOutline = (
   color = "#ffffff",
-  thickness = 0.01,
+  thickness = 0,
   isHovered = false
 ) => {
   const hoveredThickness = isHovered ? thickness * 2 : thickness;
 
-  return <Outlines color={color} thickness={hoveredThickness} angle={0.5} />;
+  return <Outlines color={color} thickness={hoveredThickness} />;
 };
 
 export const renderTooltip = (

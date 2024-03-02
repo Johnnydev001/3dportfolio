@@ -12,8 +12,10 @@ import React, {
   useLayoutEffect,
   useReducer,
   useRef,
+  useMemo,
 } from "react";
 import { renderOutline, renderTooltip } from "@components/utils/scene-utils";
+import { applyProps } from "@react-three/fiber";
 
 import { LinkedInIcon } from "@components/icons/LinkedInIcon.jsx";
 import { GitHubIcon } from "@components/icons/GitHubIcon.jsx";
@@ -39,6 +41,17 @@ export function OfficeComponent({
   useCursor(state.laptop.hovered, "pointer", "auto");
   useCursor(state.postit.hovered, "pointer", "auto");
 
+  useMemo(() => {
+    applyProps(materials.phonescreen, {
+      emissiveIntensity: 30,
+      toneMapped: false,
+    });
+    applyProps(materials.Laptopscreen, {
+      emissiveIntensity: 30,
+      toneMapped: false,
+    });
+  }, [materials.phonescreen, materials.Laptopscreen]);
+
   const handleClick = (event, action) => {
     event.nativeEvent.preventDefault();
     event.nativeEvent.stopPropagation();
@@ -48,24 +61,35 @@ export function OfficeComponent({
         api.start({
           rotation: [state.laptop.open === false ? Math.PI / 2 : Math.PI, 0, 0],
         });
-        return;
+        break;
       }
 
       case "laptopScreenClick": {
         dispatch({ type: "laptopOpenAction" });
         cameraControlsRef?.current?.setLookAt(0, -0.5, 9, 0, -2, -5, true);
-        return;
+        break;
       }
 
       case "phoneClick": {
         dispatch({ type: "phoneOnAction" });
         cameraControlsRef?.current?.setLookAt(5, 0.25, 4, 6, -3.5, 1.5, true);
-        return;
+        break;
       }
 
       default:
-        return;
+        break;
     }
+  };
+
+  const renderLaptopContent = () => {
+    return (
+      <aside className={`p-4 grid space-y-4 text-center justify-center`}>
+        <p className={"text-md font-thin mx-auto"}>asdas</p>
+        <article className={"flex items-center justify-center pb-2 space-x-1"}>
+          adasdasdad
+        </article>
+      </aside>
+    );
   };
 
   const renderPhoneContent = () => {
@@ -76,8 +100,8 @@ export function OfficeComponent({
     return (
       <aside
         className={`bg-opacity-30 ${
-          state.phone.on ? "brightness-100" : "brightness-50"
-        } p-4 text-white rounded-sm grid space-y-4 bg-cover bg-no-repeat bg-center bg-[url('imgs/phone-background.jpg')] text-center justify-center`}
+          state.phone.on ? "brightness-100" : "brightness-0"
+        } p-4  rounded-sm grid space-y-4  text-center justify-center`}
       >
         <p className={"text-md font-thin mx-auto"}>{currentDate}</p>
         <article className={"flex items-center justify-center pb-2 space-x-1"}>
@@ -155,38 +179,49 @@ export function OfficeComponent({
         />
         <group
           name={"phone"}
-          onPointerOver={() => dispatch({ type: "laptopHoverAction" })}
-          onPointerOut={() => dispatch({ type: "laptopNotHoverAction" })}
+          onClick={(event) => handleClick(event, "phoneClick")}
         >
           <group
             position={[0.3712246418, 1.7612390518, -2.1579508781]}
             rotation={[-Math.PI / 2, 0.0000040962, 2.983666838]}
             scale={[0.0423383974, 0.0870933086, 0.0228287447]}
-            onClick={(event) => handleClick(event, "phoneClick")}
           >
             <mesh
               castShadow
               receiveShadow
               geometry={nodes.Cube009.geometry}
               material={materials.phonescreen}
+              onPointerOver={() => dispatch({ type: "phoneHoverAction" })}
+              onPointerOut={() => dispatch({ type: "phoneNotHoverAction" })}
             >
-              <Html
-                center
-                transform
-                scale-y={0.81}
-                scale-x={1.045}
-                position={[0, 0, -0.87]}
-                rotation-z={Math.PI}
-                occlude="blending"
-              >
-                {renderPhoneContent()}
-              </Html>
+              {state.phone.on ? (
+                <group>
+                  <Html
+                    transform
+                    scale-y={0.8}
+                    scale-x={1}
+                    position={[0, 0, -0.87]}
+                    rotation-z={Math.PI}
+                    occlude={"raycast"}
+                    onPointerOver={() => dispatch({ type: "phoneHoverAction" })}
+                    onPointerOut={() =>
+                      dispatch({ type: "phoneNotHoverAction" })
+                    }
+                  >
+                    {renderPhoneContent()}
+                  </Html>
+                </group>
+              ) : (
+                <meshBasicMaterial color={"black"} />
+              )}
             </mesh>
             <mesh
               castShadow
               receiveShadow
               geometry={nodes.Cube009_1.geometry}
               material={materials.phonebody}
+              onPointerOver={() => dispatch({ type: "phoneHoverAction" })}
+              onPointerOut={() => dispatch({ type: "phoneNotHoverAction" })}
             >
               {renderOutline("white", 0.03, state.phone.hovered)}
             </mesh>
@@ -465,14 +500,33 @@ export function OfficeComponent({
               receiveShadow
               geometry={nodes.Cube002.geometry}
               material={materials.Laptopscreen}
-            />
+            >
+              {state.laptop.open ? (
+                <Html
+                  center
+                  position={[-0.0425, 2, -1]}
+                  scale={[0.5, 0.5, 0.1]}
+                  transform
+                  occlude="raycast"
+                  rotation={[1.5, 3.14, 3.14]}
+                  onPointerOver={() => dispatch({ type: "laptopHoverAction" })}
+                  onPointerOut={() =>
+                    dispatch({ type: "laptopNotHoverAction" })
+                  }
+                >
+                  {renderLaptopContent()}
+                </Html>
+              ) : (
+                <meshBasicMaterial color={"black"} />
+              )}
+            </mesh>
             <mesh
               castShadow
               receiveShadow
               geometry={nodes.Cube002_1.geometry}
               material={materials.laptopbody}
             >
-              {renderOutline("white", 0.01, state.laptop.hovered)}
+              {renderOutline("white", 0.005, state.laptop.hovered)}
             </mesh>
           </a.group>
         </group>

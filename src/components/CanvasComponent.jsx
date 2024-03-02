@@ -78,15 +78,13 @@ export const CanvasComponent = () => {
         </strong>
         <article className={"grid text-md mb-1 text-center"}>
           <span>
-            {" "}
             <strong>{loaded} </strong> objects loaded - {progress.toFixed(0)}%
-            complete.{" "}
+            complete.
           </span>
           {errors.length > 0 && (
             <article>
-              {" "}
               <p className={"text-red mt-4 mb-2 "}>Errors found: </p>
-              <div className={"grid"}>{mappedErrors}</div>{" "}
+              <div className={"grid"}>{mappedErrors}</div>
             </article>
           )}
         </article>
@@ -150,14 +148,14 @@ export const CanvasComponent = () => {
   });
   return (
     <section
-      className={`z-10 relative h-full bg-gradient-radial ${
+      className={`z-10 relative xs:w-screen overflow-hidden xs:min-h-[844px] sm:min-h-[844px]  md:w-full lg:w-full xl:w-full md:h-full lg:h-full xl:h-full   bg-gradient-radial ${
         state.isNightModeToggled
           ? "from-[#517fa4] to-[#243949]"
           : "from-[#ffffff] to-[#3b4852]"
       }`}
     >
       {startExperience ? (
-        <>
+        <main className="relative overflow-hidden xs:w-[844px] xs:h-[844px] md:h-full lg:h-full xl:h-full md:w-full lg:w-full xl:w-full ">
           <HeaderComponent isNightToggleIconClick={state.isNightModeToggled} />
 
           <Canvas
@@ -170,7 +168,7 @@ export const CanvasComponent = () => {
               position: [0, 5, 20],
               fov: 66,
             }}
-            className="z-10"
+            className="fixed top-0 left-0 z-0 w-full h-full"
           >
             <Perf position={"bottom-left"} />
 
@@ -183,6 +181,7 @@ export const CanvasComponent = () => {
                 api={api}
                 state={state}
                 dispatch={dispatch}
+                isNightModeToggled={state.isNightModeToggled}
               />
             </Center>
           </Canvas>
@@ -190,7 +189,7 @@ export const CanvasComponent = () => {
           <aside className="flex justify-center px-28 gap-4 items-center  font-normal z-10 fixed -bottom-1 w-full h-10 xs:text-xs sm:text-sm md:text-md lg:text-md ">
             <FooterComponent />
           </aside>
-        </>
+        </main>
       ) : (
         <>
           <section
