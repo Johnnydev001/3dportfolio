@@ -15,10 +15,12 @@ import React, {
   useMemo,
 } from "react";
 import { renderOutline, renderTooltip } from "@components/utils/scene-utils";
-import { applyProps } from "@react-three/fiber";
+import { applyProps, useThree } from "@react-three/fiber";
 
 import { LinkedInIcon } from "@components/icons/LinkedInIcon.jsx";
 import { GitHubIcon } from "@components/icons/GitHubIcon.jsx";
+import { linkedInUrl, githubUrl } from "src/constants";
+import * as three from "three";
 
 export function OfficeComponent({
   cameraControlsRef,
@@ -26,10 +28,13 @@ export function OfficeComponent({
   api,
   state,
   dispatch,
+  adjustCamera = true,
+  setAdjustCamera,
 }) {
   const { nodes, materials, scene } = useGLTF("/models/office-transformed.glb");
   const [scaleFactor, setScaleFactor] = useState(20);
 
+  const { viewport } = useThree();
   const groupRef = useRef();
 
   useCursor(state.travelSticker.hovered, "pointer", "auto");
@@ -52,6 +57,24 @@ export function OfficeComponent({
     });
   }, [materials.phonescreen, materials.Laptopscreen]);
 
+  useEffect(() => {
+    let timeout;
+    const handleResize = () => {
+      clearTimeout(timeout);
+
+      setAdjustCamera(true);
+
+      timeout = setTimeout(() => {
+        setAdjustCamera(false);
+      }, 100);
+    };
+    window.addEventListener("resize", handleResize);
+
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  const handleCameraChange = (e) => {};
+
   const handleClick = (event, action) => {
     event.nativeEvent.preventDefault();
     event.nativeEvent.stopPropagation();
@@ -66,13 +89,21 @@ export function OfficeComponent({
 
       case "laptopScreenClick": {
         dispatch({ type: "laptopOpenAction" });
-        cameraControlsRef?.current?.setLookAt(0, -0.5, 9, 0, -2, -5, true);
+        cameraControlsRef?.current?.setLookAt(0, 1, 9, 0, -2, -5, true);
         break;
       }
 
       case "phoneClick": {
         dispatch({ type: "phoneOnAction" });
-        cameraControlsRef?.current?.setLookAt(5, 0.25, 4, 6, -3.5, 1.5, true);
+        cameraControlsRef?.current?.setLookAt(
+          6.25,
+          0.25,
+          2.5,
+          6.5,
+          -3.5,
+          1.25,
+          true
+        );
         break;
       }
 
@@ -105,14 +136,11 @@ export function OfficeComponent({
       >
         <p className={"text-md font-thin mx-auto"}>{currentDate}</p>
         <article className={"flex items-center justify-center pb-2 space-x-1"}>
-          <a
-            href="https://www.linkedin.com/in/jo%C3%A3o-saraiva-ab662b197/"
-            title="LinkedIn"
-          >
+          <a href={linkedInUrl} title="LinkedIn">
             <LinkedInIcon />
           </a>
 
-          <a href="https://github.com/Johnnydev001" title="GitHub">
+          <a href={githubUrl} title="GitHub">
             <GitHubIcon />
           </a>
         </article>
@@ -133,10 +161,11 @@ export function OfficeComponent({
         truckSpeed={0}
         minDistance={4}
         maxDistance={17.5}
+        onChange={handleCameraChange}
       />
       <group
         ref={groupRef}
-        scale={scaleFactor}
+        scale={20}
         position={[-1, -39, 20]}
         rotation={[0, 0, 0]}
         dispose={null}
@@ -223,7 +252,7 @@ export function OfficeComponent({
               onPointerOver={() => dispatch({ type: "phoneHoverAction" })}
               onPointerOut={() => dispatch({ type: "phoneNotHoverAction" })}
             >
-              {renderOutline("white", 0.03, state.phone.hovered)}
+              {renderOutline("white", 0.02, state.phone.hovered)}
             </mesh>
           </group>
         </group>
@@ -526,7 +555,7 @@ export function OfficeComponent({
               geometry={nodes.Cube002_1.geometry}
               material={materials.laptopbody}
             >
-              {renderOutline("white", 0.005, state.laptop.hovered)}
+              {renderOutline("white", 0.01, state.laptop.hovered)}
             </mesh>
           </a.group>
         </group>

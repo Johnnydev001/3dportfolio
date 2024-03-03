@@ -3,22 +3,32 @@ import { Environment } from "@react-three/drei";
 export const EffectsComponent = ({ isNightModeToggled }) => {
   return (
     <>
+      {/* <EffectComposer autoClear>
+         <Bloom
+          luminanceThreshold={0.1}
+          luminanceSmoothing={0.1}
+          mipmapBlur
+          intensity={isNightToggleIconClick ? 0.1 : 0.05}
+          levels={1.3}
+          radius={1}
+        /> 
+      </EffectComposer> */}
       <mesh
         rotation={[-Math.PI / 2, 0, 0]}
-        position={[0, -4.38, -20]}
+        position={[0, -2.55, -20]}
         receiveShadow
       >
         <planeGeometry args={[1000, 1000]} />
-        <shadowMaterial transparent opacity={0.45} />
+        <shadowMaterial transparent opacity={isNightModeToggled ? 0.25 : 0.7} />
       </mesh>
 
-      <ambientLight intensity={3} />
+      <ambientLight intensity={isNightModeToggled ? 1 : 3} />
 
       <Environment resolution={256} preset="city"></Environment>
       <directionalLight
         shadow-normalBias={0.1}
         castShadow
-        position={[4, 30, 10]}
+        position={isNightModeToggled ? [4, 30, 10] : [2, 10, 3]}
         intensity={2}
         shadow-mapSize={1024}
       >

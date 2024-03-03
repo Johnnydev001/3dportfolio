@@ -4,7 +4,6 @@ import { MoonIcon } from "@components/icons/MoonIcon.jsx";
 import { useTranslation } from "react-i18next";
 
 export const NavbarComponent = ({ isNightToggleIconClick }) => {
-  const [isNightDayModeSet, setIsNightDayModeSet] = useState(false);
   const [nav, setNav] = useState(false);
   let logoRef = useRef();
   let itemsRef = useRef();
@@ -17,12 +16,6 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
     event.preventDefault();
 
     switch (action) {
-      case "toggleNightDayMode": {
-        setIsNightDayModeSet(!isNightDayModeSet);
-
-        document.dispatchEvent(new CustomEvent("toggleNightDayMode"));
-        break;
-      }
       case "toggleAboutClick": {
         document.dispatchEvent(new CustomEvent("toggleAboutClick"));
         break;
@@ -49,7 +42,7 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
     >
       <h1
         ref={(el) => (logoRef = el)}
-        className="w-full xs:text-xl sm:text-2xl md:text-3xl font-bold text-blue-600 "
+        className="w-full xs:text-xl sm:text-2xl md:text-3xl font-bold "
       >
         <a
           className="uppercase text-white lg:text-xl xl:text-xl md:text-md sm:text-sm xs:text-xs font-normal text-center col-start-1 col-end-2   p-1"
@@ -62,9 +55,9 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
 
       <ul
         ref={(el) => (itemsRef = el)}
-        className="hidden md:flex items-center text-lg"
+        className="hidden md:flex items-center text-lg gap-10  align-middle  rounded-full p-1 "
       >
-        <li className="p-3 hover:text-blue-600 hover:rounded-md hover:font-semibold ">
+        <li className=" cursor-pointer uppercase hover:border-b-2 hover:border-white hover:font-semibold font-normal ">
           <a
             title="About"
             onClick={(event) => handleClick(event, "toggleAboutClick")}
@@ -72,7 +65,7 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
             About
           </a>
         </li>
-        <li className="p-3 hover:text-blue-600 hover:rounded-md hover:font-semibold ">
+        <li className=" cursor-pointer uppercase hover:border-b-2 hover:border-white hover:font-semibold font-normal ">
           <a
             title="Experience"
             onClick={(event) => handleClick(event, "toggleExperienceClick")}
@@ -81,19 +74,19 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
           </a>
         </li>
 
-        <li className="p-4 rounded-md " onClick={handleLanguageChange}>
+        {/* <li className="p-4 " onClick={handleLanguageChange}>
           <select
             onChange={handleLanguageChange}
-            className="p-2 rounded-md border-2 border-solid  text-white"
+            className="p-2  border-2 border-solid  text-white"
           >
-            <option className="p-2 rounded-md" value="pt">
-              {t("navbar.portuguese")}
+            <option className="p-2" value="pt">
+              PT
             </option>
-            <option className="p-2  rounded-md" value="en">
-              {t("navbar.english")}
+            <option className="p-2 " value="en">
+              EN
             </option>
           </select>
-        </li>
+        </li> */}
       </ul>
 
       <div onClick={handleNav} className="block md:hidden cursor-pointer">
@@ -108,11 +101,11 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
       <ul
         className={
           nav
-            ? "items-center fixed left-0 top-0 xs:w-[65%] sm:w-[50%] md:w-[40%] h-full border-r border-r-gray-900 bg-white ease-in-out duration-500 z-10 divide-y-2 divide-blue-200 divide-double "
+            ? "items-center fixed left-0 top-0 xs:w-[65%] sm:w-[50%] md:w-[40%] h-full border-r border-r-gray-900 bg-white ease-in-out duration-500 z-10 divide-y-2  divide-double "
             : "items-center ease-in-out duration-500 fixed left-[-100%]"
         }
       >
-        <li className="w-full font-bold text-blue-600 m-4">
+        <li className="w-full font-bold  m-4">
           <div className="flex items-center space-x-4 xs:space-x-2">
             <a
               title="About"
@@ -130,7 +123,7 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
           </div>
         </li>
 
-        <li className="p-4 hover:text-blue-600 hover:rounded-md hover:font-semibold ">
+        <li className=" cursor-pointer uppercase hover:border-b-2 hover:border-white hover:font-semibold font-normal ">
           <a
             title="About"
             onClick={(event) => handleClick(event, "toggleAboutClick")}
@@ -138,7 +131,7 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
             About
           </a>
         </li>
-        <li className="p-4 hover:text-blue-600 hover:rounded-md hover:font-semibold  ">
+        <li className=" cursor-pointer uppercase hover:border-b-2 hover:border-white hover:font-semibold font-normal ">
           <a
             title="Experience"
             onClick={(event) => handleClick(event, "toggleExperienceClick")}
@@ -147,19 +140,37 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
           </a>
         </li>
 
-        <li className="p-2  rounded-md ">
+        <li className="p-2 ">
           <select
             onChange={handleLanguageChange}
-            className="p-2 border-2  rounded-md border-solid bg-blue-600 text-white "
+            className="p-2 border-2 border-solid "
           >
-            <option className="p-2 rounded-md" value="pt">
-              {t("navbar.portuguese")}
+            <option className="p-2 " value="pt">
+              PT
             </option>
-            <option className="p-2  rounded-md" value="en">
-              {t("navbar.english")}
+            <option className="p-2  " value="en">
+              EN
             </option>
           </select>
         </li>
+
+        {isNightToggleIconClick ? (
+          <li>
+            <button
+              onClick={(event) => handleClick(event, "toggleNightDayMode")}
+            >
+              <SunIcon />
+            </button>
+          </li>
+        ) : (
+          <li>
+            <button
+              onClick={(event) => handleClick(event, "toggleNightDayMode")}
+            >
+              <MoonIcon />
+            </button>
+          </li>
+        )}
       </ul>
     </nav>
   );

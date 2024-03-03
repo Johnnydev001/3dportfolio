@@ -1,4 +1,4 @@
-import { Canvas } from "@react-three/fiber";
+import { Canvas, useThree } from "@react-three/fiber";
 import { FooterComponent } from "./FooterComponent.jsx";
 
 import React, {
@@ -8,7 +8,7 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { useProgress, Center } from "@react-three/drei";
+import { useProgress, Center, Stage, Resize } from "@react-three/drei";
 import { HeaderComponent } from "./HeaderComponent.jsx";
 import { EffectsComponent } from "./EffectsComponent.jsx";
 import { LoaderIcon } from "@components/icons/LoaderIcon.jsx";
@@ -18,7 +18,10 @@ import { useSpring } from "@react-spring/three";
 import { initialState, reducer } from "../state/reducer.js";
 
 export const CanvasComponent = () => {
-  const [startExperience, setStartExperience] = useState(false);
+  const [startWorldExperience, setStartWorldExperience] = useState(false);
+  const [startWebsiteExperience, setStartWebsiteExperience] = useState(false);
+  const [adjustCamera, setAdjustCamera] = useState(false);
+
   const [state, dispatch] = useReducer(reducer, initialState);
   const cameraControlsRef = useRef();
   const { progress, errors, loaded } = useProgress();
@@ -44,7 +47,7 @@ export const CanvasComponent = () => {
     api.start({
       rotation: [Math.PI / 2, 0, 0],
     });
-    cameraControlsRef.current.setLookAt(0, -0.5, 9, 0, -2, -5, true);
+    cameraControlsRef.current.setLookAt(0, 1, 9, 0, -2, -5, true);
   }, []);
 
   const handleNightModeToggle = useCallback(() => {
@@ -55,11 +58,29 @@ export const CanvasComponent = () => {
     dispatch({ type: "toggleGameMode" });
   }, []);
 
-  const handleBeginExperience = (event) => {
+  const handleDefaultEnterClick = (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.code === "Enter" || event.code === "NumpadEnter") {
+      setStartWorldExperience(false);
+      setStartWebsiteExperience(true);
+    }
+  };
+
+  const handleBeginWorldExperience = (event) => {
     event.preventDefault();
     event.stopPropagation();
 
-    setStartExperience(true);
+    setStartWebsiteExperience(false);
+    setStartWorldExperience(true);
+  };
+
+  const handleBeginWebsiteExperience = (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+
+    setStartWorldExperience(false);
+    setStartWebsiteExperience(true);
   };
 
   const renderCustomLoader = () => {
@@ -105,21 +126,35 @@ export const CanvasComponent = () => {
         </strong>
         <section className={"text-md "}>
           <h3 className={"font-thin "}>
-            In this little 3D world, i'll showcase my experience as a full-stack
-            web developer.
+            Please choose which content to visit:
           </h3>
-          <h4 className={"font-thin mb-4"}>Feel free to explore and enjoy!</h4>
-        </section>
 
-        <button
-          className={
-            "rounded-lg hover:opacity-100 px-4 py-1 animate-pulse hover:animate-none  border-[1px] border-black text-lg shadow-2xl"
-          }
-          aria-label={"begin-experience-button"}
-          onClick={handleBeginExperience}
-        >
-          Start
-        </button>
+          <div className="flex space-x-6 my-6 items-center justify-center">
+            <button
+              title="A 3D world where the user can interact with the elements and know about my professional path as a software engineer in an gamified way (requires some GPU usage)."
+              onClick={handleBeginWorldExperience}
+              aria-label={"begin-experience-button-3d-world"}
+              className={
+                "rounded-lg hover:opacity-100 px-4 py-1 animate-pulse hover:animate-none  border-[1px] border-black text-lg shadow-2xl"
+              }
+            >
+              3D World
+            </button>
+
+            <button
+              title="A normal website portfolio where the user can navigate and discover more about me in a traditional way (requires no GPU usage)."
+              onClick={handleBeginWebsiteExperience}
+              aria-label={"begin-experience-button-website"}
+              className={
+                "rounded-lg hover:opacity-100 px-4 py-1 animate-pulse hover:animate-none  border-[1px] border-black text-lg shadow-2xl"
+              }
+            >
+              Website
+            </button>
+          </div>
+
+          <h4>Enjoy!</h4>
+        </section>
       </section>
     );
   };
@@ -135,6 +170,7 @@ export const CanvasComponent = () => {
     document.addEventListener("toggleExperienceClick", handleNavbarLinkClick);
     document.addEventListener("toggleNightDayMode", handleNightModeToggle);
     document.addEventListener("toggleGameMode", handleCameraToggle);
+    document.addEventListener("keydown", handleDefaultEnterClick);
 
     return () => {
       document.removeEventListener("toggleAboutClick", handleNavbarLinkClick);
@@ -144,6 +180,7 @@ export const CanvasComponent = () => {
       );
       document.removeEventListener("toggleNightDayMode", handleNightModeToggle);
       document.removeEventListener("toggleGameMode", handleCameraToggle);
+      document.removeEventListener("keydown", handleDefaultEnterClick);
     };
   });
   return (
@@ -154,7 +191,7 @@ export const CanvasComponent = () => {
           : "from-[#ffffff] to-[#3b4852]"
       }`}
     >
-      {startExperience ? (
+      {startWorldExperience ? (
         <main className="relative overflow-hidden xs:w-[844px] xs:h-[844px] md:h-full lg:h-full xl:h-full md:w-full lg:w-full xl:w-full ">
           <HeaderComponent isNightToggleIconClick={state.isNightModeToggled} />
 
@@ -163,8 +200,6 @@ export const CanvasComponent = () => {
             flat
             shadows
             camera={{
-              near: 1,
-              far: 40,
               position: [0, 5, 20],
               fov: 66,
             }}
@@ -174,7 +209,7 @@ export const CanvasComponent = () => {
 
             <EffectsComponent isNightModeToggled={state.isNightModeToggled} />
 
-            <Center disableY>
+            <Stage shadows={false} intensity={0} adjustCamera={adjustCamera}>
               <OfficeComponent
                 cameraControlsRef={cameraControlsRef}
                 springs={springs}
@@ -182,14 +217,20 @@ export const CanvasComponent = () => {
                 state={state}
                 dispatch={dispatch}
                 isNightModeToggled={state.isNightModeToggled}
+                adjustCamera={adjustCamera}
+                setAdjustCamera={setAdjustCamera}
               />
-            </Center>
+            </Stage>
           </Canvas>
 
           <aside className="flex justify-center px-28 gap-4 items-center  font-normal z-10 fixed -bottom-1 w-full h-10 xs:text-xs sm:text-sm md:text-md lg:text-md ">
-            <FooterComponent />
+            <FooterComponent
+              isNightToggleIconClick={state.isNightModeToggled}
+            />
           </aside>
         </main>
+      ) : startWebsiteExperience ? (
+        <>website lol</>
       ) : (
         <>
           <section
