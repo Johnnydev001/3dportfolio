@@ -200,7 +200,7 @@ export const CanvasComponent = () => {
             flat
             shadows
             camera={{
-              position: [0, 5, 20],
+              position: [0, 5, 13],
               fov: 66,
             }}
             className="fixed top-0 left-0 z-0 w-full h-full"

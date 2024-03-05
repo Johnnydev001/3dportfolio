@@ -142,6 +142,15 @@ export const reducer = (state, action) => {
       };
     }
 
+    case "postitAction": {
+      return {
+        ...state,
+        postit: {
+          on: true,
+        },
+      };
+    }
+
     case "postitHoverAction":
       return {
         ...state,

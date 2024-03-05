@@ -2,6 +2,7 @@ import React, { useState, useRef } from "react";
 import { SunIcon } from "@components/icons/SunIcon.jsx";
 import { MoonIcon } from "@components/icons/MoonIcon.jsx";
 import { useTranslation } from "react-i18next";
+import { InformationIcon } from "@components/icons/InformationIcon.jsx";
 
 export const NavbarComponent = ({ isNightToggleIconClick }) => {
   const [nav, setNav] = useState(false);

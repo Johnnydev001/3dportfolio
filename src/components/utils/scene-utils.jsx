@@ -1,5 +1,6 @@
 import { Html, Outlines } from "@react-three/drei";
 import { Vector3, Box3 } from "three";
+import { InformationIcon } from "@components/icons/InformationIcon.jsx";
 export const getModelDimensions = (model) => {
   let box;
   const size = new Vector3();
@@ -14,7 +15,7 @@ export const getModelDimensions = (model) => {
 export const renderOutline = (
   color = "#ffffff",
   thickness = 0,
-  isHovered = false
+  isHovered = false,
 ) => {
   const hoveredThickness = isHovered ? thickness * 2 : thickness;
 
@@ -26,20 +27,33 @@ export const renderTooltip = (
   className = "",
   occlude = false,
   position = [0, 0, 0],
+  scale = [1, 1, 1],
+  rotation = [0, 0, Math.PI / 2],
   onClick = () => {},
-  onPointerOver = () => {}
+  onPointerOver = () => {},
 ) => {
   let isHovering = false;
   return (
-    <Html transform scale={[1, 30, 1]} occlude={occlude} position={position}>
-      <div
-        className={`${className} p-1 text-lg  hover:animation-spin cursor-pointer bg-gray-700 text-white `}
+    <Html
+      transform
+      scale={scale}
+      occlude={occlude}
+      position={position}
+      rotation={rotation}
+      className={"hover:animation-pulse cursor-pointer"}
+    >
+      <article
+        className={`${className} flex align-middle items-center justify-center space-x-2 p-1 text-sm   text-white rounded-lg backdrop-blur-3xl backdrop-filter bg-slate-800/50 border-white border-[0.5px]  hover:border-[1px] `}
         aria-label="tooltip"
-        onClick={onClick}
+        onClick={(event) => onClick(event)}
         onPointerOver={onPointerOver}
       >
-        {text}
-      </div>
+        <div className={"justify-self-center"}>
+          <InformationIcon />
+        </div>
+
+        <div>{text}</div>
+      </article>
     </Html>
   );
 };

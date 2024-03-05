@@ -102,14 +102,33 @@ export function OfficeComponent({
           6.5,
           -3.5,
           1.25,
-          true
+          true,
         );
+        break;
+      }
+
+      case "postitClick": {
+        dispatch({ type: "postitAction" });
+        cameraControlsRef?.current?.setLookAt(-7, 0, 2, -7, -4, 0, true);
         break;
       }
 
       default:
         break;
     }
+  };
+
+  const renderPostitContent = () => {
+    return (
+      <aside className={"text-xs max-w-24"}>
+        <ul className={"grid space-y-2"}>
+          <li>Traveler.</li>
+          <li>Music lover.</li>
+          <li>Healthy lifestyle and sports enthusiast.</li>
+          <li>Born in Portugal.</li>
+        </ul>
+      </aside>
+    );
   };
 
   const renderLaptopContent = () => {
@@ -132,7 +151,7 @@ export function OfficeComponent({
       <aside
         className={`bg-opacity-30 ${
           state.phone.on ? "brightness-100" : "brightness-0"
-        } p-4  rounded-sm grid space-y-4  text-center justify-center`}
+        } p-4  rounded-sm grid space-y-4  text-center justify-center bg-cover bg-no-repeat bg-center bg-[url('imgs/phone-background.jpg')] `}
       >
         <p className={"text-md font-thin mx-auto"}>{currentDate}</p>
         <article className={"flex items-center justify-center pb-2 space-x-1"}>
@@ -155,12 +174,12 @@ export function OfficeComponent({
         polarRotateSpeed={0.5}
         azimuthRotateSpeed={0.5}
         enabled={true}
-        maxPolarAngle={Math.PI / 2.1}
+        maxPolarAngle={Math.PI / 2.5}
         minPolarAngle={0.5}
         dollySpeed={0.5}
         truckSpeed={0}
         minDistance={4}
-        maxDistance={17.5}
+        maxDistance={16}
         onChange={handleCameraChange}
       />
       <group
@@ -252,6 +271,16 @@ export function OfficeComponent({
               onPointerOver={() => dispatch({ type: "phoneHoverAction" })}
               onPointerOut={() => dispatch({ type: "phoneNotHoverAction" })}
             >
+              {renderTooltip(
+                "Social media links",
+                "max-w-24 text-xs",
+                true,
+                [0, -0.25, 2],
+                [1, 1, 1],
+                [-Math.PI / 2, 0.1, Math.PI],
+                (event) => handleClick(event, "phoneClick"),
+                () => {},
+              )}
               {renderOutline("white", 0.02, state.phone.hovered)}
             </mesh>
           </group>
@@ -346,6 +375,16 @@ export function OfficeComponent({
           onPointerOut={() => dispatch({ type: "laptopNotHoverAction" })}
         >
           <group onClick={(event) => handleClick(event, "laptopClick")}>
+            {renderTooltip(
+              "Click to open the laptop and vice versa",
+              "text-md",
+              true,
+              [0.05, 2.1, -2.3],
+              [0.03, 0.03, 0.03],
+              [0, 0, 0],
+              (event) => handleClick(event, "laptopClick"),
+              () => {},
+            )}
             <mesh
               castShadow
               receiveShadow
@@ -633,8 +672,29 @@ export function OfficeComponent({
           scale={[0.0323309265, 0.2389280207, 0.035222616]}
           onPointerOver={() => dispatch({ type: "postitHoverAction" })}
           onPointerOut={() => dispatch({ type: "postitNotHoverAction" })}
+          onClick={(event) => handleClick(event, "postitClick")}
         >
-          {renderOutline("white", 0.03, state.postit.hovered)}
+          {renderTooltip(
+            "Personal details",
+            " text-xs",
+            false,
+            [0, 0.15, -1],
+            [0.5, 0.15, 0.5],
+            [0, 0.2, 0],
+            (event) => handleClick(event, "postitClick"),
+            () => {},
+          )}
+          <Html
+            onPointerOver={() => dispatch({ type: "postitHoverAction" })}
+            onPointerOut={() => dispatch({ type: "postitNotHoverAction" })}
+            transform
+            scale={0.5}
+            occlude
+            position={[0, 0.005, 0]}
+            rotation={[-Math.PI / 2, 0, 0]}
+          >
+            {renderPostitContent()}
+          </Html>
         </mesh>
 
         <group
