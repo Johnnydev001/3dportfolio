@@ -24,6 +24,11 @@ export const FooterComponent = ({ isNightToggleIconClick }) => {
         document.dispatchEvent(new CustomEvent("toggleNightDayMode"));
         break;
       }
+
+      case "toggleInformation": {
+        document.dispatchEvent(new CustomEvent("toggleInformation"));
+        break;
+      }
     }
   };
 
@@ -38,20 +43,33 @@ export const FooterComponent = ({ isNightToggleIconClick }) => {
       </a>
 
       <div className="flex justify-self-end space-x-4 col-start-5 col-span-1">
-        <button onClick={(event) => handleClick(event, "toggleAudio")}>
+        <button
+          onClick={(event) => handleClick(event, "toggleAudio")}
+          aria-label={"enable/disable audio"}
+        >
           <AudioIcon isAudioSet={isAudioSet} />
         </button>
         {isNightToggleIconClick ? (
-          <button onClick={(event) => handleClick(event, "toggleNightDayMode")}>
+          <button
+            onClick={(event) => handleClick(event, "toggleNightDayMode")}
+            aria-label={"enable day mode"}
+          >
             <SunIcon />
           </button>
         ) : (
-          <button onClick={(event) => handleClick(event, "toggleNightDayMode")}>
+          <button
+            onClick={(event) => handleClick(event, "toggleNightDayMode")}
+            aria-label={"enable night mode"}
+          >
             <MoonIcon />
           </button>
         )}
 
-        <button className="rounded-full  hover:stroke-[1.25] hover:animate-spin hover:scale-110 p-[1px]">
+        <button
+          aria-label={"click for more information"}
+          className="rounded-full  hover:stroke-[1.25] hover:animate-spin hover:scale-110 p-[1px]"
+          onClick={(event) => handleClick(event, "toggleInformation")}
+        >
           <QuestionIcon />
         </button>
       </div>

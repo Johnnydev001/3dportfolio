@@ -1,4 +1,4 @@
-import { Canvas, useThree } from "@react-three/fiber";
+import { Canvas } from "@react-three/fiber";
 import { FooterComponent } from "./FooterComponent.jsx";
 
 import React, {
@@ -8,7 +8,7 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { useProgress, Center, Stage, Resize } from "@react-three/drei";
+import { useProgress, Stage } from "@react-three/drei";
 import { HeaderComponent } from "./HeaderComponent.jsx";
 import { EffectsComponent } from "./EffectsComponent.jsx";
 import { LoaderIcon } from "@components/icons/LoaderIcon.jsx";
@@ -20,6 +20,9 @@ import { initialState, reducer } from "../state/reducer.js";
 export const CanvasComponent = () => {
   const [startWorldExperience, setStartWorldExperience] = useState(false);
   const [startWebsiteExperience, setStartWebsiteExperience] = useState(false);
+  const [displayInformationDialog, setDisplayInformationDialog] =
+    useState(false);
+
   const [adjustCamera, setAdjustCamera] = useState(false);
 
   const [state, dispatch] = useReducer(reducer, initialState);
@@ -40,14 +43,14 @@ export const CanvasComponent = () => {
         }
       },
     }),
-    []
+    [],
   );
 
   const handleNavbarLinkClick = useCallback(() => {
     api.start({
       rotation: [Math.PI / 2, 0, 0],
     });
-    cameraControlsRef.current.setLookAt(0, 1, 9, 0, -2, -5, true);
+    cameraControlsRef.current.setLookAt(0, 3, 10, 0, -2, -5, true);
   }, []);
 
   const handleNightModeToggle = useCallback(() => {
@@ -81,6 +84,45 @@ export const CanvasComponent = () => {
 
     setStartWorldExperience(false);
     setStartWebsiteExperience(true);
+  };
+
+  const handleToggleInformationDialog = (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+
+    setDisplayInformationDialog(!displayInformationDialog);
+  };
+
+  const renderInformationDialog = () => {
+    return (
+      <section
+        className={
+          " flex text-black flex-col gap-y-4 items-center justify-center text-center"
+        }
+      >
+        <strong>
+          <h2 className={"text-xl"}>Welcome!</h2>
+        </strong>
+        <section className={"text-md "}>
+          <h3 className={"font-thin "}>
+            Please choose which content to visit:
+          </h3>
+
+          <button
+            title="Close"
+            onClick={handleToggleInformationDialog}
+            aria-label={"begin-experience-button-3d-world"}
+            className={
+              "rounded-lg hover:opacity-100 px-4 py-1 animate-pulse hover:animate-none  border-[1px] border-black text-lg shadow-2xl"
+            }
+          >
+            Close
+          </button>
+
+          <h4>Enjoy!</h4>
+        </section>
+      </section>
+    );
   };
 
   const renderCustomLoader = () => {
@@ -149,7 +191,7 @@ export const CanvasComponent = () => {
                 "rounded-lg hover:opacity-100 px-4 py-1 animate-pulse hover:animate-none  border-[1px] border-black text-lg shadow-2xl"
               }
             >
-              Website
+              Close
             </button>
           </div>
 
@@ -171,16 +213,24 @@ export const CanvasComponent = () => {
     document.addEventListener("toggleNightDayMode", handleNightModeToggle);
     document.addEventListener("toggleGameMode", handleCameraToggle);
     document.addEventListener("keydown", handleDefaultEnterClick);
+    document.addEventListener(
+      "toggleInformation",
+      handleToggleInformationDialog,
+    );
 
     return () => {
       document.removeEventListener("toggleAboutClick", handleNavbarLinkClick);
       document.removeEventListener(
         "toggleExperienceClick",
-        handleNavbarLinkClick
+        handleNavbarLinkClick,
       );
       document.removeEventListener("toggleNightDayMode", handleNightModeToggle);
       document.removeEventListener("toggleGameMode", handleCameraToggle);
       document.removeEventListener("keydown", handleDefaultEnterClick);
+      document.removeEventListener(
+        "toggleInformation",
+        handleToggleInformationDialog,
+      );
     };
   });
   return (
@@ -194,6 +244,16 @@ export const CanvasComponent = () => {
       {startWorldExperience ? (
         <main className="relative overflow-hidden xs:w-[844px] xs:h-[844px] md:h-full lg:h-full xl:h-full md:w-full lg:w-full xl:w-full ">
           <HeaderComponent isNightToggleIconClick={state.isNightModeToggled} />
+
+          {displayInformationDialog && (
+            <section
+              className={
+                "absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 "
+              }
+            >
+              {renderInformationDialog()}
+            </section>
+          )}
 
           <Canvas
             dpr={[1, 2]}

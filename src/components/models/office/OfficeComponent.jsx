@@ -5,22 +5,14 @@ import {
   useCursor,
   CameraControls,
 } from "@react-three/drei";
-import { useSpring, a, config } from "@react-spring/three";
-import React, {
-  useState,
-  useEffect,
-  useLayoutEffect,
-  useReducer,
-  useRef,
-  useMemo,
-} from "react";
+import { a } from "@react-spring/three";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import { renderOutline, renderTooltip } from "@components/utils/scene-utils";
 import { applyProps, useThree } from "@react-three/fiber";
 
 import { LinkedInIcon } from "@components/icons/LinkedInIcon.jsx";
 import { GitHubIcon } from "@components/icons/GitHubIcon.jsx";
 import { linkedInUrl, githubUrl } from "src/constants";
-import * as three from "three";
 
 export function OfficeComponent({
   cameraControlsRef,
@@ -34,8 +26,9 @@ export function OfficeComponent({
   const { nodes, materials, scene } = useGLTF("/models/office-transformed.glb");
   const [scaleFactor, setScaleFactor] = useState(20);
 
-  const { viewport } = useThree();
   const groupRef = useRef();
+
+  const [display3DText, setDisplay3DText] = useState(false);
 
   useCursor(state.travelSticker.hovered, "pointer", "auto");
   useCursor(state.sportsSticker.hovered, "pointer", "auto");
@@ -73,7 +66,13 @@ export function OfficeComponent({
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  const handleCameraChange = (e) => {};
+  useEffect(() => {
+    setTimeout(() => {
+      setDisplay3DText(true);
+    }, 2000);
+  }, []);
+
+  const handleCameraChange = () => {};
 
   const handleClick = (event, action) => {
     event.nativeEvent.preventDefault();
@@ -97,7 +96,7 @@ export function OfficeComponent({
         dispatch({ type: "phoneOnAction" });
         cameraControlsRef?.current?.setLookAt(
           6.25,
-          0.25,
+          0.35,
           2.5,
           6.5,
           -3.5,
@@ -122,10 +121,10 @@ export function OfficeComponent({
     return (
       <aside className={"text-xs max-w-24"}>
         <ul className={"grid space-y-2"}>
+          <li>Born in Portugal.</li>
           <li>Traveler.</li>
           <li>Music lover.</li>
           <li>Healthy lifestyle and sports enthusiast.</li>
-          <li>Born in Portugal.</li>
         </ul>
       </aside>
     );
@@ -151,10 +150,10 @@ export function OfficeComponent({
       <aside
         className={`bg-opacity-30 ${
           state.phone.on ? "brightness-100" : "brightness-0"
-        } p-4  rounded-sm grid space-y-4  text-center justify-center bg-cover bg-no-repeat bg-center bg-[url('imgs/phone-background.jpg')] `}
+        } p-4  rounded-sm grid space-y-4  text-center justify-center text-white bg-cover bg-no-repeat bg-center bg-[url('imgs/phone-background.jpg')] `}
       >
-        <p className={"text-md font-thin mx-auto"}>{currentDate}</p>
-        <article className={"flex items-center justify-center pb-2 space-x-1"}>
+        <p className={"text-sm font-thin mx-auto"}>{currentDate}</p>
+        <article className={"flex items-center justify-center pb-2 space-x-1 "}>
           <a href={linkedInUrl} title="LinkedIn">
             <LinkedInIcon />
           </a>
@@ -178,7 +177,7 @@ export function OfficeComponent({
         minPolarAngle={0.5}
         dollySpeed={0.5}
         truckSpeed={0}
-        minDistance={4}
+        minDistance={4.5}
         maxDistance={16}
         onChange={handleCameraChange}
       />
@@ -246,8 +245,8 @@ export function OfficeComponent({
                 <group>
                   <Html
                     transform
-                    scale-y={0.8}
-                    scale-x={1}
+                    scale-y={0.84}
+                    scale-x={1.025}
                     position={[0, 0, -0.87]}
                     rotation-z={Math.PI}
                     occlude={"raycast"}
@@ -271,16 +270,17 @@ export function OfficeComponent({
               onPointerOver={() => dispatch({ type: "phoneHoverAction" })}
               onPointerOut={() => dispatch({ type: "phoneNotHoverAction" })}
             >
-              {renderTooltip(
-                "Social media links",
-                "max-w-24 text-xs",
-                true,
-                [0, -0.25, 2],
-                [1, 1, 1],
-                [-Math.PI / 2, 0.1, Math.PI],
-                (event) => handleClick(event, "phoneClick"),
-                () => {},
-              )}
+              {display3DText &&
+                renderTooltip(
+                  "Social media links",
+                  " text-xs",
+                  "raycast",
+                  [0, -0.25, 2],
+                  [1, 1.5, 0.5],
+                  [-Math.PI / 2, 0.1, Math.PI],
+                  (event) => handleClick(event, "phoneClick"),
+                  () => {},
+                )}
               {renderOutline("white", 0.02, state.phone.hovered)}
             </mesh>
           </group>
@@ -375,16 +375,17 @@ export function OfficeComponent({
           onPointerOut={() => dispatch({ type: "laptopNotHoverAction" })}
         >
           <group onClick={(event) => handleClick(event, "laptopClick")}>
-            {renderTooltip(
-              "Click to open the laptop and vice versa",
-              "text-md",
-              true,
-              [0.05, 2.1, -2.3],
-              [0.03, 0.03, 0.03],
-              [0, 0, 0],
-              (event) => handleClick(event, "laptopClick"),
-              () => {},
-            )}
+            {display3DText &&
+              renderTooltip(
+                "Click to open/close the laptop",
+                "text-md",
+                "raycast",
+                [0.05, 2.1, -2.3],
+                [0.03, 0.03, 0.03],
+                [0, 0, 0],
+                (event) => handleClick(event, "laptopClick"),
+                () => {},
+              )}
             <mesh
               castShadow
               receiveShadow
@@ -570,20 +571,32 @@ export function OfficeComponent({
               material={materials.Laptopscreen}
             >
               {state.laptop.open ? (
-                <Html
-                  center
-                  position={[-0.0425, 2, -1]}
-                  scale={[0.5, 0.5, 0.1]}
-                  transform
-                  occlude="raycast"
-                  rotation={[1.5, 3.14, 3.14]}
-                  onPointerOver={() => dispatch({ type: "laptopHoverAction" })}
-                  onPointerOut={() =>
-                    dispatch({ type: "laptopNotHoverAction" })
-                  }
-                >
-                  {renderLaptopContent()}
-                </Html>
+                <>
+                  <rectAreaLight
+                    color={"white"}
+                    intensity={state.isNightModeToggled ? 40 : 25}
+                    position={[0, 0, 0]}
+                    rotation={[0.5, 0, 0]}
+                    width={10}
+                    height={3.5}
+                  />
+                  <Html
+                    center
+                    position={[-0.0425, 2, -1]}
+                    scale={[0.5, 0.5, 0.1]}
+                    transform
+                    occlude="raycast"
+                    rotation={[1.5, 3.14, 3.14]}
+                    onPointerOver={() =>
+                      dispatch({ type: "laptopHoverAction" })
+                    }
+                    onPointerOut={() =>
+                      dispatch({ type: "laptopNotHoverAction" })
+                    }
+                  >
+                    {renderLaptopContent()}
+                  </Html>
+                </>
               ) : (
                 <meshBasicMaterial color={"black"} />
               )}
@@ -674,27 +687,32 @@ export function OfficeComponent({
           onPointerOut={() => dispatch({ type: "postitNotHoverAction" })}
           onClick={(event) => handleClick(event, "postitClick")}
         >
-          {renderTooltip(
-            "Personal details",
-            " text-xs",
-            false,
-            [0, 0.15, -1],
-            [0.5, 0.15, 0.5],
-            [0, 0.2, 0],
-            (event) => handleClick(event, "postitClick"),
-            () => {},
+          {renderOutline("white", 0.015, state.postit.hovered)}
+
+          {display3DText &&
+            renderTooltip(
+              "Personal details",
+              " text-xs",
+              "raycast",
+              [0, 0.15, -1],
+              [1, 0.15, 0.5],
+              [0, 0.2, 0],
+              (event) => handleClick(event, "postitClick"),
+              () => {},
+            )}
+          {display3DText && (
+            <Html
+              onPointerOver={() => dispatch({ type: "postitHoverAction" })}
+              onPointerOut={() => dispatch({ type: "postitNotHoverAction" })}
+              transform
+              scale={0.5}
+              occlude={"raycast"}
+              position={[0, 0.005, 0]}
+              rotation={[-Math.PI / 2, 0, 0]}
+            >
+              {renderPostitContent()}
+            </Html>
           )}
-          <Html
-            onPointerOver={() => dispatch({ type: "postitHoverAction" })}
-            onPointerOut={() => dispatch({ type: "postitNotHoverAction" })}
-            transform
-            scale={0.5}
-            occlude
-            position={[0, 0.005, 0]}
-            rotation={[-Math.PI / 2, 0, 0]}
-          >
-            {renderPostitContent()}
-          </Html>
         </mesh>
 
         <group
