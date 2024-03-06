@@ -88,7 +88,8 @@ export function OfficeComponent({
 
       case "laptopScreenClick": {
         dispatch({ type: "laptopOpenAction" });
-        cameraControlsRef?.current?.setLookAt(0, 1, 9, 0, -2, -5, true);
+        cameraControlsRef.current.setLookAt(0, 3, 10, 0, -2, -5, true);
+
         break;
       }
 
@@ -279,7 +280,6 @@ export function OfficeComponent({
                   [1, 1.5, 0.5],
                   [-Math.PI / 2, 0.1, Math.PI],
                   (event) => handleClick(event, "phoneClick"),
-                  () => {},
                 )}
               {renderOutline("white", 0.02, state.phone.hovered)}
             </mesh>
@@ -384,7 +384,7 @@ export function OfficeComponent({
                 [0.03, 0.03, 0.03],
                 [0, 0, 0],
                 (event) => handleClick(event, "laptopClick"),
-                () => {},
+                [0, 0],
               )}
             <mesh
               castShadow
@@ -698,7 +698,7 @@ export function OfficeComponent({
               [1, 0.15, 0.5],
               [0, 0.2, 0],
               (event) => handleClick(event, "postitClick"),
-              () => {},
+              [0, 0.1],
             )}
           {display3DText && (
             <Html

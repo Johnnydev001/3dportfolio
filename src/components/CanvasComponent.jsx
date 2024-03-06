@@ -16,6 +16,7 @@ import { Perf } from "r3f-perf";
 import { OfficeComponent } from "@components/models/office/OfficeComponent.jsx";
 import { useSpring } from "@react-spring/three";
 import { initialState, reducer } from "../state/reducer.js";
+import { InformationIcon } from "@components/icons/InformationIcon.jsx";
 
 export const CanvasComponent = () => {
   const [startWorldExperience, setStartWorldExperience] = useState(false);
@@ -97,16 +98,14 @@ export const CanvasComponent = () => {
     return (
       <section
         className={
-          " flex text-black flex-col gap-y-4 items-center justify-center text-center"
+          "flex flex-col gap-y-4 items-center justify-center text-center"
         }
       >
         <strong>
-          <h2 className={"text-xl"}>Welcome!</h2>
+          <InformationIcon height={"2rem"} width={"2rem"} />
         </strong>
         <section className={"text-md "}>
-          <h3 className={"font-thin "}>
-            Please choose which content to visit:
-          </h3>
+          <h3 className={"font-thin "}>Information about this website:</h3>
 
           <button
             title="Close"
@@ -245,15 +244,14 @@ export const CanvasComponent = () => {
         <main className="relative overflow-hidden xs:w-[844px] xs:h-[844px] md:h-full lg:h-full xl:h-full md:w-full lg:w-full xl:w-full ">
           <HeaderComponent isNightToggleIconClick={state.isNightModeToggled} />
 
-          {displayInformationDialog && (
-            <section
-              className={
-                "absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 "
-              }
-            >
-              {renderInformationDialog()}
-            </section>
-          )}
+          <dialog
+            open={displayInformationDialog}
+            className={
+              "absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-30 bg-white/50 p-11 backdrop-blur-3xl rounded-lg"
+            }
+          >
+            {renderInformationDialog()}
+          </dialog>
 
           <Canvas
             dpr={[1, 2]}

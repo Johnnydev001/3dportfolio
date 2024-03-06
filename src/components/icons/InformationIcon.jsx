@@ -1,7 +1,7 @@
-export const InformationIcon = () => {
+export const InformationIcon = ({ width = "1.5rem", height = "1.5rem" }) => {
   return (
     <svg
-      className="h-[1.5rem] w-[1.5rem] rounded-full stroke-white hover:stroke-[1.25] hover:animate-spin hover:scale-110 "
+      className={`w-[${width}] w-[${height}] rounded-full stroke-white hover:stroke-[1.25] hover:animate-spin hover:scale-110`}
       version="1.1"
       id="Layer_1"
       xmlns="http://www.w3.org/2000/svg"
