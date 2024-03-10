@@ -5,7 +5,7 @@ export const AudioIcon = ({ isAudioSet }) => {
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 50 38.05"
       fill="white"
-      className="h-[1.5rem] w-[2rem] rounded-full stroke-white hover:stroke-[1.25] hover:animate-spin hover:scale-110 "
+      className={`h-[1.5rem] w-[2rem] rounded-full stroke-white hover:stroke-[1.25] ${isAudioSet ? "" : "hover:animate-pulse"}`}
     >
       <title>Audio Wave</title>
       <path

@@ -1,7 +1,7 @@
 export const QuestionIcon = () => {
   return (
     <svg
-      className="h-[1.5rem] w-[1.5rem] rounded-full stroke-white hover:stroke-[1.25] hover:animate-spin hover:scale-110 "
+      className="h-[1.5rem] w-[1.5rem] rounded-full stroke-white hover:stroke-[1.15] hover:animate-spin hover:scale-105 "
       viewBox="0 0 24 24"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

@@ -25,6 +25,7 @@ export const CanvasComponent = () => {
     useState(false);
 
   const [adjustCamera, setAdjustCamera] = useState(false);
+  const [maxPolarAngle, setMaxPolarAngle] = useState(Math.PI / 2.5);
 
   const [state, dispatch] = useReducer(reducer, initialState);
   const cameraControlsRef = useRef();
@@ -47,52 +48,54 @@ export const CanvasComponent = () => {
     [],
   );
 
-  const handleNavbarLinkClick = useCallback(() => {
-    api.start({
-      rotation: [Math.PI / 2, 0, 0],
-    });
-    cameraControlsRef.current.setLookAt(0, 3, 10, 0, -2, -5, true);
-  }, []);
-
-  const handleNightModeToggle = useCallback(() => {
-    dispatch({ type: "toggleNightDayMode" });
-  }, []);
-
-  const handleCameraToggle = useCallback(() => {
-    dispatch({ type: "toggleGameMode" });
-  }, []);
-
-  const handleDefaultEnterClick = (event) => {
+  const handleEventListeners = useCallback((event, actionName) => {
     event.preventDefault();
     event.stopPropagation();
-    if (event.code === "Enter" || event.code === "NumpadEnter") {
-      setStartWorldExperience(false);
-      setStartWebsiteExperience(true);
+
+    switch (actionName) {
+      case "navbarClick": {
+        setMaxPolarAngle(Math.PI / 2.5);
+        api.start({
+          rotation: [Math.PI / 2, 0, 0],
+        });
+        cameraControlsRef.current.setLookAt(0, 3, 10, 0, -2, -5, true);
+        break;
+      }
+
+      case "toggleNightDayMode": {
+        dispatch({ type: "toggleNightDayMode" });
+        break;
+      }
+
+      case "cameraToggle": {
+        dispatch({ type: "toggleGameMode" });
+        break;
+      }
+
+      case "worldExperienceStart": {
+        setMaxPolarAngle(Math.PI / 2.5);
+
+        setStartWebsiteExperience(false);
+        setStartWorldExperience(true);
+        break;
+      }
+
+      case "websiteExperienceStart": {
+        if (event.code === "Enter" || event.code === "NumpadEnter") {
+          setStartWorldExperience(false);
+          setStartWebsiteExperience(true);
+        }
+        break;
+      }
+
+      case "toggleInformation": {
+        setDisplayInformationDialog(!displayInformationDialog);
+        break;
+      }
+      default:
+        break;
     }
-  };
-
-  const handleBeginWorldExperience = (event) => {
-    event.preventDefault();
-    event.stopPropagation();
-
-    setStartWebsiteExperience(false);
-    setStartWorldExperience(true);
-  };
-
-  const handleBeginWebsiteExperience = (event) => {
-    event.preventDefault();
-    event.stopPropagation();
-
-    setStartWorldExperience(false);
-    setStartWebsiteExperience(true);
-  };
-
-  const handleToggleInformationDialog = (event) => {
-    event.preventDefault();
-    event.stopPropagation();
-
-    setDisplayInformationDialog(!displayInformationDialog);
-  };
+  }, []);
 
   const renderInformationDialog = () => {
     return (
@@ -109,7 +112,9 @@ export const CanvasComponent = () => {
 
           <button
             title="Close"
-            onClick={handleToggleInformationDialog}
+            onClick={(event) =>
+              setDisplayInformationDialog(!displayInformationDialog)
+            }
             aria-label={"begin-experience-button-3d-world"}
             className={
               "rounded-lg hover:opacity-100 px-4 py-1 animate-pulse hover:animate-none  border-[1px] border-black text-lg shadow-2xl"
@@ -173,7 +178,9 @@ export const CanvasComponent = () => {
           <div className="flex space-x-6 my-6 items-center justify-center">
             <button
               title="A 3D world where the user can interact with the elements and know about my professional path as a software engineer in an gamified way (requires some GPU usage)."
-              onClick={handleBeginWorldExperience}
+              onClick={(event) =>
+                handleEventListeners(event, "worldExperienceStart")
+              }
               aria-label={"begin-experience-button-3d-world"}
               className={
                 "rounded-lg hover:opacity-100 px-4 py-1 animate-pulse hover:animate-none  border-[1px] border-black text-lg shadow-2xl"
@@ -184,7 +191,9 @@ export const CanvasComponent = () => {
 
             <button
               title="A normal website portfolio where the user can navigate and discover more about me in a traditional way (requires no GPU usage)."
-              onClick={handleBeginWebsiteExperience}
+              onClick={(event) =>
+                handleEventListeners(event, "websiteExperienceStart")
+              }
               aria-label={"begin-experience-button-website"}
               className={
                 "rounded-lg hover:opacity-100 px-4 py-1 animate-pulse hover:animate-none  border-[1px] border-black text-lg shadow-2xl"
@@ -207,28 +216,44 @@ export const CanvasComponent = () => {
   }, []);
 
   useEffect(() => {
-    document.addEventListener("toggleAboutClick", handleNavbarLinkClick);
-    document.addEventListener("toggleExperienceClick", handleNavbarLinkClick);
-    document.addEventListener("toggleNightDayMode", handleNightModeToggle);
-    document.addEventListener("toggleGameMode", handleCameraToggle);
-    document.addEventListener("keydown", handleDefaultEnterClick);
-    document.addEventListener(
-      "toggleInformation",
-      handleToggleInformationDialog,
+    document.addEventListener("toggleAboutClick", (event) =>
+      handleEventListeners(event, "navbarClick"),
+    );
+    document.addEventListener("toggleExperienceClick", (event) =>
+      handleEventListeners(event, "navbarClick"),
+    );
+    document.addEventListener("toggleNightDayMode", (event) =>
+      handleEventListeners(event, "toggleNightDayMode"),
+    );
+    // to be used when the ragdoll is implemented
+    document.addEventListener("toggleGameMode", (event) =>
+      handleEventListeners(event, "cameraToggle"),
+    );
+    document.addEventListener("keydown", (event) =>
+      handleEventListeners(event, "websiteExperienceStart"),
+    );
+    document.addEventListener("toggleInformation", (event) =>
+      handleEventListeners(event, "toggleInformation"),
     );
 
     return () => {
-      document.removeEventListener("toggleAboutClick", handleNavbarLinkClick);
-      document.removeEventListener(
-        "toggleExperienceClick",
-        handleNavbarLinkClick,
+      document.removeEventListener("toggleAboutClick", (event) =>
+        handleEventListeners(event, "navbarClick"),
       );
-      document.removeEventListener("toggleNightDayMode", handleNightModeToggle);
-      document.removeEventListener("toggleGameMode", handleCameraToggle);
-      document.removeEventListener("keydown", handleDefaultEnterClick);
-      document.removeEventListener(
-        "toggleInformation",
-        handleToggleInformationDialog,
+      document.removeEventListener("toggleExperienceClick", (event) =>
+        handleEventListeners(event, "navbarClick"),
+      );
+      document.removeEventListener("toggleNightDayMode", (event) =>
+        handleEventListeners(event, "toggleNightDayMode"),
+      );
+      document.removeEventListener("toggleGameMode", (event) =>
+        handleEventListeners(event, "cameraToggle"),
+      );
+      document.removeEventListener("keydown", (event) =>
+        handleEventListeners(event, "websiteExperienceStart"),
+      );
+      document.removeEventListener("toggleInformation", (event) =>
+        handleEventListeners(event, "toggleInformation"),
       );
     };
   });
@@ -244,22 +269,26 @@ export const CanvasComponent = () => {
         <main className="relative overflow-hidden xs:w-[844px] xs:h-[844px] md:h-full lg:h-full xl:h-full md:w-full lg:w-full xl:w-full ">
           <HeaderComponent isNightToggleIconClick={state.isNightModeToggled} />
 
-          <dialog
-            open={displayInformationDialog}
-            className={
-              "absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-30 bg-white/50 p-11 backdrop-blur-3xl rounded-lg"
-            }
-          >
-            {renderInformationDialog()}
-          </dialog>
+          {displayInformationDialog && (
+            <article
+              className={
+                "absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-30 bg-white p-11 backdrop-blur-3xl rounded-lg"
+              }
+            >
+              {renderInformationDialog()}
+            </article>
+          )}
 
           <Canvas
             dpr={[1, 2]}
             flat
             shadows
+            gl={{
+              antialias: true,
+            }}
             camera={{
               position: [0, 5, 13],
-              fov: 66,
+              fov: 65,
             }}
             className="fixed top-0 left-0 z-0 w-full h-full"
           >
@@ -277,6 +306,8 @@ export const CanvasComponent = () => {
                 isNightModeToggled={state.isNightModeToggled}
                 adjustCamera={adjustCamera}
                 setAdjustCamera={setAdjustCamera}
+                maxPolarAngle={maxPolarAngle}
+                setMaxPolarAngle={setMaxPolarAngle}
               />
             </Stage>
           </Canvas>

@@ -6,7 +6,13 @@ import {
   CameraControls,
 } from "@react-three/drei";
 import { a } from "@react-spring/three";
-import React, { useState, useEffect, useRef, useMemo } from "react";
+import React, {
+  useState,
+  useEffect,
+  useRef,
+  useMemo,
+  useLayoutEffect,
+} from "react";
 import { renderOutline, renderTooltip } from "@components/utils/scene-utils";
 import { applyProps, useThree } from "@react-three/fiber";
 
@@ -22,6 +28,8 @@ export function OfficeComponent({
   dispatch,
   adjustCamera = true,
   setAdjustCamera,
+  maxPolarAngle = Math.PI / 2.5,
+  setMaxPolarAngle,
 }) {
   const { nodes, materials, scene } = useGLTF("/models/office-transformed.glb");
   const [scaleFactor, setScaleFactor] = useState(20);
@@ -68,17 +76,19 @@ export function OfficeComponent({
 
   useEffect(() => {
     setTimeout(() => {
+      setMaxPolarAngle(Math.PI / 2.5);
+      dispatch({ type: "laptopOpenAction" });
       setDisplay3DText(true);
     }, 2000);
   }, []);
-
-  const handleCameraChange = () => {};
 
   const handleClick = (event, action) => {
     event.nativeEvent.preventDefault();
     event.nativeEvent.stopPropagation();
     switch (action) {
       case "laptopClick": {
+        setMaxPolarAngle(Math.PI / 2.5);
+
         dispatch({ type: "laptopOpenAction" });
         api.start({
           rotation: [state.laptop.open === false ? Math.PI / 2 : Math.PI, 0, 0],
@@ -87,6 +97,7 @@ export function OfficeComponent({
       }
 
       case "laptopScreenClick": {
+        setMaxPolarAngle(Math.PI / 2.5);
         dispatch({ type: "laptopOpenAction" });
         cameraControlsRef.current.setLookAt(0, 3, 10, 0, -2, -5, true);
 
@@ -94,11 +105,13 @@ export function OfficeComponent({
       }
 
       case "phoneClick": {
+        setMaxPolarAngle(Math.PI / 3.3);
+
         dispatch({ type: "phoneOnAction" });
         cameraControlsRef?.current?.setLookAt(
           6.25,
-          0.35,
-          2.5,
+          1.4,
+          3,
           6.5,
           -3.5,
           1.25,
@@ -108,8 +121,11 @@ export function OfficeComponent({
       }
 
       case "postitClick": {
+        setMaxPolarAngle(Math.PI / 3.3);
+
         dispatch({ type: "postitAction" });
-        cameraControlsRef?.current?.setLookAt(-7, 0, 2, -7, -4, 0, true);
+
+        cameraControlsRef?.current?.setLookAt(-7, 1.4, 2, -7, -4, 0, true);
         break;
       }
 
@@ -143,18 +159,17 @@ export function OfficeComponent({
   };
 
   const renderPhoneContent = () => {
-    const currentDate = new Date().toLocaleTimeString("pt-PT", {
-      hour: "2-digit",
-      minute: "2-digit",
-    });
     return (
       <aside
         className={`bg-opacity-30 ${
           state.phone.on ? "brightness-100" : "brightness-0"
-        } p-4  rounded-sm grid space-y-4  text-center justify-center text-white bg-cover bg-no-repeat bg-center bg-[url('imgs/phone-background.jpg')] `}
+        } p-5  rounded-sm grid space-y-4  text-center justify-center text-white bg-cover bg-no-repeat bg-center bg-[url('imgs/phone-background.jpg')] `}
       >
-        <p className={"text-sm font-thin mx-auto"}>{currentDate}</p>
-        <article className={"flex items-center justify-center pb-2 space-x-1 "}>
+        <article
+          className={
+            "flex items-center justify-center justify-items-center gap-1"
+          }
+        >
           <a href={linkedInUrl} title="LinkedIn">
             <LinkedInIcon />
           </a>
@@ -174,13 +189,12 @@ export function OfficeComponent({
         polarRotateSpeed={0.5}
         azimuthRotateSpeed={0.5}
         enabled={true}
-        maxPolarAngle={Math.PI / 2.5}
+        maxPolarAngle={maxPolarAngle}
         minPolarAngle={0.5}
         dollySpeed={0.5}
         truckSpeed={0}
-        minDistance={4.5}
+        minDistance={5.5}
         maxDistance={16}
-        onChange={handleCameraChange}
       />
       <group
         ref={groupRef}
@@ -244,10 +258,14 @@ export function OfficeComponent({
             >
               {state.phone.on ? (
                 <group>
+                  <rectAreaLight
+                    intensity={state.isNightModeToggled ? 0.5 : 0.25}
+                    rotation={[0, 0, 0]}
+                  />
                   <Html
                     transform
-                    scale-y={0.84}
-                    scale-x={1.025}
+                    scale-y={1.45}
+                    scale-x={1.1}
                     position={[0, 0, -0.87]}
                     rotation-z={Math.PI}
                     occlude={"raycast"}
@@ -276,9 +294,9 @@ export function OfficeComponent({
                   "Social media links",
                   " text-xs",
                   "raycast",
-                  [0, -0.25, 2],
+                  [0, -0.7, 1],
                   [1, 1.5, 0.5],
-                  [-Math.PI / 2, 0.1, Math.PI],
+                  [-Math.PI / 2, 0.001, Math.PI],
                   (event) => handleClick(event, "phoneClick"),
                 )}
               {renderOutline("white", 0.02, state.phone.hovered)}
@@ -374,17 +392,16 @@ export function OfficeComponent({
           onPointerOver={() => dispatch({ type: "laptopHoverAction" })}
           onPointerOut={() => dispatch({ type: "laptopNotHoverAction" })}
         >
-          <group onClick={(event) => handleClick(event, "laptopClick")}>
+          <group>
             {display3DText &&
               renderTooltip(
-                "Click to open/close the laptop",
+                "Click to open and turn on the laptop",
                 "text-md",
                 "raycast",
                 [0.05, 2.1, -2.3],
-                [0.03, 0.03, 0.03],
+                [0.04, 0.03, 0.03],
                 [0, 0, 0],
                 (event) => handleClick(event, "laptopClick"),
-                [0, 0],
               )}
             <mesh
               castShadow
@@ -401,9 +418,7 @@ export function OfficeComponent({
               material={materials.laptopbody}
               position={[0.0494339056, 1.7422261238, -2.210562706]}
               scale={[0.2391209602, 0.0052089845, 0.1678496152]}
-            >
-              {renderOutline("white", 0.01, state.laptop.hovered)}
-            </mesh>
+            ></mesh>
             <mesh
               castShadow
               receiveShadow
@@ -562,7 +577,6 @@ export function OfficeComponent({
             position={[0.0610621348, 1.748567462, -2.3292341232]}
             rotation={springs.rotation}
             scale={[0.2391209602, 0.0031859346, 0.1678496152]}
-            onClick={(event) => handleClick(event, "laptopScreenClick")}
           >
             <mesh
               castShadow
@@ -574,7 +588,7 @@ export function OfficeComponent({
                 <>
                   <rectAreaLight
                     color={"white"}
-                    intensity={state.isNightModeToggled ? 40 : 25}
+                    intensity={state.isNightModeToggled ? 70 : 25}
                     position={[0, 0, 0]}
                     rotation={[0.5, 0, 0]}
                     width={10}
@@ -606,9 +620,7 @@ export function OfficeComponent({
               receiveShadow
               geometry={nodes.Cube002_1.geometry}
               material={materials.laptopbody}
-            >
-              {renderOutline("white", 0.01, state.laptop.hovered)}
-            </mesh>
+            ></mesh>
           </a.group>
         </group>
 
@@ -694,11 +706,10 @@ export function OfficeComponent({
               "Personal details",
               " text-xs",
               "raycast",
-              [0, 0.15, -1],
+              [0, 0.23, -1.1],
               [1, 0.15, 0.5],
-              [0, 0.2, 0],
+              [0, 0, 0],
               (event) => handleClick(event, "postitClick"),
-              [0, 0.1],
             )}
           {display3DText && (
             <Html
