@@ -36,9 +36,9 @@ export const FooterComponent = ({ isNightToggleIconClick }) => {
   );
 
   return (
-    <footer className="grid grid-cols-5 align-items-center justify-evenly text-white w-full text-center mx-auto font-thin text-md mb-8 items-center rounded-full">
+    <footer className="grid grid-cols-5 align-items-center justify-evenly text-white w-full text-center mx-auto font-thin text-md mb-10 items-center rounded-full">
       <a
-        className="col-start-3 col-span-1 justify-self-center"
+        className="font-thin xs:col-start-1 xs:col-span-1 sm:col-start-3 sm:col-span-1  md:col-start-3 md:col-span-1 lg:col-start-3 lg:col-span-1 xl:col-start-3 xl:col-span-1  justify-self-center xs:text-xs sm:text-sm"
         href={linkedInUrl}
         title="LinkedIn"
       >

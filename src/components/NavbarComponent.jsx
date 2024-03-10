@@ -43,7 +43,7 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
     >
       <h1
         ref={(el) => (logoRef = el)}
-        className="w-full xs:text-xl sm:text-2xl md:text-3xl font-bold "
+        className="w-full xs:text-xl sm:text-2xl md:text-3xl font-bold xs:text-center xs:justify-self-center xs:justify-center"
       >
         <a
           className="uppercase text-white lg:text-xl xl:text-xl md:text-md sm:text-sm xs:text-xs font-normal text-center col-start-1 col-end-2   p-1"
@@ -58,7 +58,7 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
         ref={(el) => (itemsRef = el)}
         className="hidden md:flex items-center text-lg gap-10  align-middle  rounded-full p-1 "
       >
-        <li className=" cursor-pointer uppercase hover:border-b-2 hover:border-white hover:font-semibold font-normal ">
+        <li className=" uppercase hover:border-b-2 hover:border-white hover:font-semibold font-normal ">
           <a
             title="About"
             onClick={(event) => handleClick(event, "toggleAboutClick")}
@@ -66,7 +66,7 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
             About
           </a>
         </li>
-        <li className=" cursor-pointer uppercase hover:border-b-2 hover:border-white hover:font-semibold font-normal ">
+        <li className="  uppercase hover:border-b-2 hover:border-white hover:font-semibold font-normal ">
           <a
             title="Experience"
             onClick={(event) => handleClick(event, "toggleExperienceClick")}
@@ -90,37 +90,26 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
         </li> */}
       </ul>
 
-      <div onClick={handleNav} className="block md:hidden cursor-pointer">
+      <div onClick={handleNav} className="block md:hidden ">
         {nav === false && <HamburgerIcon />}
       </div>
 
       <ul
         className={
           nav
-            ? "items-center fixed left-0 top-0 xs:w-[65%] sm:w-[50%] md:w-[40%] h-full border-r border-r-gray-900 bg-white ease-in-out duration-500 z-10 divide-y-2  divide-double "
+            ? "text-black items-center fixed left-0 top-0  xs:w-[12%] sm:w-[14%] md:w-[14%] h-full border-r border-r-gray-900 bg-white ease-in-out duration-500 z-10 grid grid-rows-[0.15fr_0.2fr_0.2fr_0.2fr] text-center justify-center justify-items-center"
             : "items-center ease-in-out duration-500 fixed left-[-100%]"
         }
       >
-        <li className="w-full font-bold  m-4">
-          <div className="flex items-center space-x-4 xs:space-x-2">
-            <a
-              title="About"
-              onClick={(event) => handleClick(event, "toggleAboutClick")}
-            >
-              About
-            </a>
-            {nav && (
-              <button
-                onClick={handleNav}
-                className="xs:w-[15px] xs:h-[15px] sm:w-[20px] sm:h-[20px] md:w-[20px] md:h-[20px] cursor-pointer text-black stroke-black"
-              >
-                <HamburgerIcon strokeColor={"black"} />
-              </button>
-            )}
-          </div>
+        <li className="flex justify-items-center justify-center">
+          {nav && (
+            <button onClick={handleNav} className=" text-black stroke-black">
+              <HamburgerIcon strokeColor={"black"} />
+            </button>
+          )}
         </li>
 
-        <li className=" cursor-pointer uppercase hover:border-b-2 hover:border-white hover:font-semibold font-normal ">
+        <li className="-rotate-90 uppercase hover:border-b-2 hover:border-white hover:font-semibold font-normal text-center">
           <a
             title="About"
             onClick={(event) => handleClick(event, "toggleAboutClick")}
@@ -128,7 +117,7 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
             About
           </a>
         </li>
-        <li className=" cursor-pointer uppercase hover:border-b-2 hover:border-white hover:font-semibold font-normal ">
+        <li className="-rotate-90 uppercase hover:border-b-2 hover:border-white hover:font-semibold font-normal text-center">
           <a
             title="Experience"
             onClick={(event) => handleClick(event, "toggleExperienceClick")}
@@ -137,11 +126,8 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
           </a>
         </li>
 
-        <li className="p-2 ">
-          <select
-            onChange={handleLanguageChange}
-            className="p-2 border-2 border-solid "
-          >
+        <li className="-rotate-90 uppercase hover:border-b-2 hover:border-white hover:font-semibold font-normal text-center">
+          <select onChange={handleLanguageChange} className="p-2">
             <option className="p-2 " value="pt">
               PT
             </option>
@@ -150,24 +136,6 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
             </option>
           </select>
         </li>
-
-        {isNightToggleIconClick ? (
-          <li>
-            <button
-              onClick={(event) => handleClick(event, "toggleNightDayMode")}
-            >
-              <SunIcon />
-            </button>
-          </li>
-        ) : (
-          <li>
-            <button
-              onClick={(event) => handleClick(event, "toggleNightDayMode")}
-            >
-              <MoonIcon />
-            </button>
-          </li>
-        )}
       </ul>
     </nav>
   );
@@ -189,7 +157,7 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
       </a>
 
       <ul className="flex gap-10 items-center align-middle  rounded-full p-1 ">
-        <li className="cursor-pointer uppercase hover:border-b-2 hover:border-white hover:font-semibold font-normal">
+        <li className=" uppercase hover:border-b-2 hover:border-white hover:font-semibold font-normal">
           <a
             title="About"
             onClick={(event) => handleClick(event, "toggleAboutClick")}
@@ -198,7 +166,7 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
           </a>
         </li>
 
-        <li className="cursor-pointer uppercase hover:border-b-2 hover:border-white hover:font-semibold font-normal">
+        <li className="uppercase hover:border-b-2 hover:border-white hover:font-semibold font-normal">
           <a
             title="Experience"
             onClick={(event) => handleClick(event, "toggleExperienceClick")}
@@ -207,7 +175,7 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
           </a>
         </li>
 
-        <li className="flex gap-x-2 cursor-pointer">
+        <li className="flex gap-x-2 ">
           <a
             className=" hover:border-b-2 hover:border-white hover:font-semibold "
             title="English"

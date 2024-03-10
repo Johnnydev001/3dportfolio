@@ -55,67 +55,6 @@ export const reducer = (state, action) => {
         },
       };
 
-    case "portugalStickerHoverAction":
-      return {
-        ...state,
-        portugalSticker: {
-          hovered: true,
-        },
-      };
-
-    case "portugalStickerNotHoverAction":
-      return {
-        ...state,
-        portugalSticker: {
-          hovered: false,
-        },
-      };
-
-    case "sportsStickerHoverAction":
-      return {
-        ...state,
-        sportsSticker: {
-          hovered: true,
-        },
-      };
-    case "sportsStickerNotHoverAction":
-      return {
-        ...state,
-        sportsSticker: {
-          hovered: false,
-        },
-      };
-    case "travelStickerHoverAction":
-      return {
-        ...state,
-        travelSticker: {
-          hovered: true,
-        },
-      };
-    case "travelStickerNotHoverAction":
-      return {
-        ...state,
-        travelSticker: {
-          hovered: false,
-        },
-      };
-
-    case "musicStickerHoverAction":
-      return {
-        ...state,
-        musicSticker: {
-          hovered: true,
-        },
-      };
-
-    case "musicStickerNotHoverAction":
-      return {
-        ...state,
-        musicSticker: {
-          hovered: false,
-        },
-      };
-
     case "phoneHoverAction":
       return {
         ...state,
