@@ -1,0 +1,33 @@
+{
+  "name": "João Saraiva",
+  "short_name": "João Saraiva",
+ "theme_color": "#ffffff",
+    "background_color": "#ffffff",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "scope": "/",
+  "start_url": "/",
+  "description": "João Saraiva professional portfolio website.",
+  "display_override": ["window-controls-overlay"],
+  "icons": [
+    {
+      "src": "icon-72x72.png",
+      "sizes": "72x72",
+      "type": "image/png"
+    },
+
+    {
+      "src": "icon-144x144.png",
+      "sizes": "144x144",
+      "type": "image/png",
+        "purpose": "any"
+    },
+
+    {
+      "src": "icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+         "purpose": "any"
+    }
+  ]
+}

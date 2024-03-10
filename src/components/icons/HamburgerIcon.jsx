@@ -1,7 +1,7 @@
-export const HamburgerIcon = () => {
+export const HamburgerIcon = ({ strokeColor = "white" }) => {
   return (
     <svg
-      className="w-10 h-10 stroke-white  hover:stroke-[1.5]  hover:animate-spin hover:scale-110"
+      className={`w-10 h-10 stroke-${strokeColor}  hover:stroke-[1.5]  hover:animate-spin hover:scale-110`}
       viewBox="0 0 24 24"
       role="img"
       xmlns="http://www.w3.org/2000/svg"

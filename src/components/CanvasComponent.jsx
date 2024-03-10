@@ -259,7 +259,7 @@ export const CanvasComponent = () => {
   });
   return (
     <section
-      className={`z-10 relative xs:w-screen overflow-hidden xs:min-h-[844px] sm:min-h-[844px]  md:w-full lg:w-full xl:w-full md:h-full lg:h-full xl:h-full   bg-gradient-radial ${
+      className={`z-10 relative xs:w-screen overflow-hidden  md:w-full lg:w-full xl:w-full md:h-full lg:h-full xl:h-full   bg-gradient-radial ${
         state.isNightModeToggled
           ? "from-[#517fa4] to-[#243949]"
           : "from-[#ffffff] to-[#3b4852]"

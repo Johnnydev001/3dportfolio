@@ -2,6 +2,7 @@ import React, { useState, useRef } from "react";
 import { SunIcon } from "@components/icons/SunIcon.jsx";
 import { MoonIcon } from "@components/icons/MoonIcon.jsx";
 import { useTranslation } from "react-i18next";
+import { HamburgerIcon } from "@components/icons/HamburgerIcon.jsx";
 
 export const NavbarComponent = ({ isNightToggleIconClick }) => {
   const [nav, setNav] = useState(false);
@@ -90,12 +91,7 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
       </ul>
 
       <div onClick={handleNav} className="block md:hidden cursor-pointer">
-        {nav === false && (
-          <img
-            className="xs:w-[15px] xs:h-[15px] sm:w-[20px] sm:h-[20px] md:w-[30px] md:h-[30px]"
-            alt="Menu"
-          />
-        )}
+        {nav === false && <HamburgerIcon />}
       </div>
 
       <ul
@@ -114,11 +110,12 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
               About
             </a>
             {nav && (
-              <img
+              <button
                 onClick={handleNav}
-                className="xs:w-[15px] xs:h-[15px] sm:w-[20px] sm:h-[20px] md:w-[20px] md:h-[20px] cursor-pointer"
-                alt="Close"
-              />
+                className="xs:w-[15px] xs:h-[15px] sm:w-[20px] sm:h-[20px] md:w-[20px] md:h-[20px] cursor-pointer text-black stroke-black"
+              >
+                <HamburgerIcon strokeColor={"black"} />
+              </button>
             )}
           </div>
         </li>

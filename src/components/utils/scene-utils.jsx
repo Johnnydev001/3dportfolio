@@ -42,7 +42,7 @@ export const renderTooltip = (
       className={"hover:animation-pulse cursor-pointer"}
     >
       <article
-        className={`${className} flex align-middle items-center justify-center space-x-1 p-1 text-sm  rounded-lg backdrop-blur-3xl backdrop-filter bg-white text-black border-white border-[0.5px]  hover:border-[2px] `}
+        className={`${className} flex align-middle items-center justify-center space-x-1 p-1 text-sm   text-white rounded-lg backdrop-blur-3xl backdrop-filter bg-slate-800/50 border-white border-[0.5px]  hover:border-[2px] `}
         aria-label="tooltip"
         onClick={(event) => onClick(event)}
       >
