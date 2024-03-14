@@ -2,11 +2,13 @@ import { Canvas } from "@react-three/fiber";
 import { FooterComponent } from "./FooterComponent.jsx";
 
 import React, {
+  Suspense,
   useCallback,
   useEffect,
   useReducer,
   useRef,
   useState,
+  lazy,
 } from "react";
 import { useProgress, Stage } from "@react-three/drei";
 import { HeaderComponent } from "./HeaderComponent.jsx";
@@ -17,7 +19,6 @@ import { OfficeComponent } from "@components/models/office/OfficeComponent.jsx";
 import { useSpring } from "@react-spring/three";
 import { initialState, reducer } from "../state/reducer.js";
 import { InformationIcon } from "@components/icons/InformationIcon.jsx";
-
 export const CanvasComponent = () => {
   const [startWorldExperience, setStartWorldExperience] = useState(false);
   const [startWebsiteExperience, setStartWebsiteExperience] = useState(false);
@@ -63,7 +64,8 @@ export const CanvasComponent = () => {
       }
 
       case "toggleNightDayMode": {
-        dispatch({ type: "toggleNightDayMode" });
+        toggleNightDayMode;
+        dispatch({ type: "" });
         break;
       }
 
@@ -81,7 +83,11 @@ export const CanvasComponent = () => {
       }
 
       case "websiteExperienceStart": {
-        if (event.code === "Enter" || event.code === "NumpadEnter") {
+        if (
+          event.code === "Enter" ||
+          event.code === "NumpadEnter" ||
+          event.type === "click"
+        ) {
           setStartWorldExperience(false);
           setStartWebsiteExperience(true);
         }
@@ -168,12 +174,10 @@ export const CanvasComponent = () => {
         }
       >
         <strong>
-          <h2 className={"text-xl"}>Welcome!</h2>
+          <h2 className={"text-xl mb-4"}>Welcome my web portfolio!</h2>
         </strong>
         <section className={"text-md "}>
-          <h3 className={"font-thin "}>
-            Please choose which content to visit:
-          </h3>
+          <h3 className={"font-thin "}>Please choose which content to view:</h3>
 
           <div className="flex space-x-6 my-6 items-center justify-center">
             <button
@@ -199,11 +203,11 @@ export const CanvasComponent = () => {
                 "rounded-lg hover:opacity-100 px-4 py-1 animate-pulse hover:animate-none  border-[1px] border-black text-lg shadow-2xl"
               }
             >
-              Close
+              Website
             </button>
           </div>
 
-          <h4>Enjoy!</h4>
+          <h4 className={"mt-10"}>Enjoy!</h4>
         </section>
       </section>
     );
@@ -259,7 +263,7 @@ export const CanvasComponent = () => {
   });
   return (
     <section
-      className={`z-10 relative xs:w-screen overflow-hidden  md:w-full lg:w-full xl:w-full md:h-full lg:h-full xl:h-full   bg-gradient-radial ${
+      className={`z-10 relative xs:w-screen overflow-hidden w-full h-full bg-gradient-radial ${
         state.isNightModeToggled
           ? "from-[#517fa4] to-[#243949]"
           : "from-[#ffffff] to-[#3b4852]"
@@ -272,7 +276,7 @@ export const CanvasComponent = () => {
           {displayInformationDialog && (
             <article
               className={
-                "absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-30 bg-white p-11 backdrop-blur-3xl rounded-lg"
+                "fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white p-11 rounded-lg z-50 border-[1px]"
               }
             >
               {renderInformationDialog()}
@@ -290,26 +294,27 @@ export const CanvasComponent = () => {
               position: [0, 5, 13],
               fov: 65,
             }}
-            className="fixed top-0 left-0 z-0 w-full h-full"
           >
             <Perf position={"bottom-left"} />
 
-            <EffectsComponent isNightModeToggled={state.isNightModeToggled} />
+            <Suspense fallback={null}>
+              <EffectsComponent isNightModeToggled={state.isNightModeToggled} />
 
-            <Stage shadows={false} intensity={0} adjustCamera={adjustCamera}>
-              <OfficeComponent
-                cameraControlsRef={cameraControlsRef}
-                springs={springs}
-                api={api}
-                state={state}
-                dispatch={dispatch}
-                isNightModeToggled={state.isNightModeToggled}
-                adjustCamera={adjustCamera}
-                setAdjustCamera={setAdjustCamera}
-                maxPolarAngle={maxPolarAngle}
-                setMaxPolarAngle={setMaxPolarAngle}
-              />
-            </Stage>
+              <Stage shadows={false} intensity={0} adjustCamera={adjustCamera}>
+                <OfficeComponent
+                  cameraControlsRef={cameraControlsRef}
+                  springs={springs}
+                  api={api}
+                  state={state}
+                  dispatch={dispatch}
+                  isNightModeToggled={state.isNightModeToggled}
+                  adjustCamera={adjustCamera}
+                  setAdjustCamera={setAdjustCamera}
+                  maxPolarAngle={maxPolarAngle}
+                  setMaxPolarAngle={setMaxPolarAngle}
+                />
+              </Stage>
+            </Suspense>
           </Canvas>
 
           <aside className="flex justify-center px-28 gap-4 items-center  font-normal z-10 fixed -bottom-1 w-full h-10 xs:text-xs sm:text-sm md:text-md lg:text-md ">

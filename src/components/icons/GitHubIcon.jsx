@@ -1,7 +1,7 @@
 export const GitHubIcon = () => {
   return (
     <svg
-      className="h-3 w-3 rounded-full"
+      className="h-4 w-4 rounded-full"
       viewBox="0 0 48 48"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

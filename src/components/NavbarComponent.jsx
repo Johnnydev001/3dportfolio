@@ -1,8 +1,8 @@
 import React, { useState, useRef } from "react";
-import { SunIcon } from "@components/icons/SunIcon.jsx";
-import { MoonIcon } from "@components/icons/MoonIcon.jsx";
 import { useTranslation } from "react-i18next";
 import { HamburgerIcon } from "@components/icons/HamburgerIcon.jsx";
+import { DownloadIcon } from "@components/icons/DownloadIcon.jsx";
+import cvFile from "../../public/files/cv.pdf";
 
 export const NavbarComponent = ({ isNightToggleIconClick }) => {
   const [nav, setNav] = useState(false);
@@ -38,7 +38,7 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
 
   return (
     <nav
-      className="xs:max-w-[1240px] mx-auto text-white lg:text-lg xl:text-xl md:text-md sm:text-sm xs:text-xs font-normal top-0 w-full h-12 flex justify-between gap-4 items-center z-20 absolute backdrop-filter pt-14 px-20"
+      className="xs:max-w-[1240px] mx-auto text-white lg:text-lg xl:text-xl md:text-md sm:text-sm xs:text-xs font-normal top-0 w-full h-12 flex justify-between gap-4 items-center z-50 absolute backdrop-filter pt-14 px-20"
       id="navbar"
     >
       <h1
@@ -58,7 +58,7 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
         ref={(el) => (itemsRef = el)}
         className="hidden md:flex items-center text-lg gap-10  align-middle  rounded-full p-1 "
       >
-        <li className=" uppercase hover:border-b-2 hover:border-white hover:font-semibold font-normal ">
+        <li className=" uppercase hover:border-b-[1px] hover:border-white  font-normal ">
           <a
             title="About"
             onClick={(event) => handleClick(event, "toggleAboutClick")}
@@ -66,12 +66,22 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
             About
           </a>
         </li>
-        <li className="  uppercase hover:border-b-2 hover:border-white hover:font-semibold font-normal ">
+        <li className="  uppercase hover:border-b-[1px] hover:border-white  font-normal ">
           <a
             title="Experience"
             onClick={(event) => handleClick(event, "toggleExperienceClick")}
           >
             Experience
+          </a>
+        </li>
+
+        <li>
+          <a
+            title="Download CV PDF"
+            href={cvFile}
+            download={"Joao-Saraiva-CV.pdf"}
+          >
+            <DownloadIcon color={"white"} />
           </a>
         </li>
 
@@ -97,7 +107,7 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
       <ul
         className={
           nav
-            ? "text-black items-center fixed left-0 top-0  xs:w-[12%] sm:w-[14%] md:w-[14%] h-full border-r border-r-gray-900 bg-white ease-in-out duration-500 z-10 grid grid-rows-[0.15fr_0.2fr_0.2fr_0.2fr] text-center justify-center justify-items-center"
+            ? "text-black items-center fixed left-0 top-0  xs:w-[12%] sm:w-[14%] md:w-[14%] h-full border-r border-r-gray-900 bg-white ease-in-out duration-500 z-10 grid grid-rows-[0.15fr_0.2fr_0.2fr_0.2fr_0.1fr] text-center justify-center justify-items-center"
             : "items-center ease-in-out duration-500 fixed left-[-100%]"
         }
       >
@@ -109,7 +119,7 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
           )}
         </li>
 
-        <li className="-rotate-90 uppercase hover:border-b-2 hover:border-white hover:font-semibold font-normal text-center">
+        <li className="-rotate-90 uppercase hover:border-b-[1px] hover:border-black font-normal text-center">
           <a
             title="About"
             onClick={(event) => handleClick(event, "toggleAboutClick")}
@@ -117,7 +127,7 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
             About
           </a>
         </li>
-        <li className="-rotate-90 uppercase hover:border-b-2 hover:border-white hover:font-semibold font-normal text-center">
+        <li className="-rotate-90 uppercase hover:border-b-[1px] hover:border-black  font-normal text-center">
           <a
             title="Experience"
             onClick={(event) => handleClick(event, "toggleExperienceClick")}
@@ -126,7 +136,7 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
           </a>
         </li>
 
-        <li className="-rotate-90 uppercase hover:border-b-2 hover:border-white hover:font-semibold font-normal text-center">
+        <li className="-rotate-90 uppercase hover:border-b-[1px] hover:border-black font-normal text-center">
           <select onChange={handleLanguageChange} className="p-2">
             <option className="p-2 " value="pt">
               PT
@@ -135,6 +145,16 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
               EN
             </option>
           </select>
+        </li>
+
+        <li className={"-rotate-90"}>
+          <a
+            title="Download CV PDF"
+            href={cvFile}
+            download={"Joao-Saraiva-CV.pdf"}
+          >
+            <DownloadIcon />
+          </a>
         </li>
       </ul>
     </nav>

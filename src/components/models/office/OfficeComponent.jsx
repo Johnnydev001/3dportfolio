@@ -17,8 +17,10 @@ import { renderOutline, renderTooltip } from "@components/utils/scene-utils";
 import { applyProps, useThree } from "@react-three/fiber";
 
 import { LinkedInIcon } from "@components/icons/LinkedInIcon.jsx";
+import { TwitterIcon } from "@components/icons/TwitterIcon.jsx";
 import { GitHubIcon } from "@components/icons/GitHubIcon.jsx";
-import { linkedInUrl, githubUrl } from "src/constants";
+import { linkedInUrl, githubUrl, twitterUrl } from "src/constants";
+import { EmailIcon } from "@components/icons/EmailIcon.jsx";
 
 export function OfficeComponent({
   cameraControlsRef,
@@ -32,8 +34,6 @@ export function OfficeComponent({
   setMaxPolarAngle,
 }) {
   const { nodes, materials, scene } = useGLTF("/models/office-transformed.glb");
-  const [scaleFactor, setScaleFactor] = useState(20);
-
   const groupRef = useRef();
 
   const [display3DText, setDisplay3DText] = useState(false);
@@ -77,6 +77,7 @@ export function OfficeComponent({
     setTimeout(() => {
       setMaxPolarAngle(Math.PI / 2.5);
       dispatch({ type: "laptopOpenAction" });
+      dispatch({ type: "phoneOnAction" });
       setDisplay3DText(true);
     }, 2000);
   }, []);
@@ -109,7 +110,7 @@ export function OfficeComponent({
         dispatch({ type: "phoneOnAction" });
         cameraControlsRef?.current?.setLookAt(
           6.25,
-          1.4,
+          2.8,
           3,
           6.5,
           -3.5,
@@ -163,19 +164,25 @@ export function OfficeComponent({
       <aside
         className={`bg-opacity-30 ${
           state.phone.on ? "brightness-100" : "brightness-0"
-        } p-5  rounded-sm grid space-y-4  text-center justify-center text-white bg-cover bg-no-repeat bg-center bg-[url('imgs/phone-background.jpg')] `}
+        } p-5  rounded-sm grid space-y-4  text-center justify-center text-white `}
       >
         <article
           className={
-            "flex items-center justify-center justify-items-center gap-1"
+            "grid grid-cols-2 grid-rows-2 items-center justify-center justify-items-center gap-1"
           }
         >
           <a href={linkedInUrl} title="LinkedIn">
             <LinkedInIcon />
           </a>
 
+          <a href={twitterUrl} title="LinkedIn">
+            <TwitterIcon />
+          </a>
           <a href={githubUrl} title="GitHub">
             <GitHubIcon />
+          </a>
+          <a title="Email" href={"mailto:j.pedroabrantessaraiva@gmail.com"}>
+            <EmailIcon />
           </a>
         </article>
       </aside>
@@ -250,8 +257,6 @@ export function OfficeComponent({
               receiveShadow
               geometry={nodes.Cube009.geometry}
               material={materials.phonescreen}
-              onPointerOver={() => dispatch({ type: "phoneHoverAction" })}
-              onPointerOut={() => dispatch({ type: "phoneNotHoverAction" })}
             >
               {state.phone.on ? (
                 <group>
@@ -262,8 +267,8 @@ export function OfficeComponent({
 
                   <Html
                     transform
-                    scale-y={1.45}
-                    scale-x={1.1}
+                    scale-y={1}
+                    scale-x={1}
                     position={[0, 0, -0.87]}
                     rotation-z={Math.PI}
                     occlude={"raycast"}
@@ -284,8 +289,6 @@ export function OfficeComponent({
               receiveShadow
               geometry={nodes.Cube009_1.geometry}
               material={materials.phonebody}
-              onPointerOver={() => dispatch({ type: "phoneHoverAction" })}
-              onPointerOut={() => dispatch({ type: "phoneNotHoverAction" })}
             >
               {display3DText &&
                 renderTooltip(
@@ -392,7 +395,7 @@ export function OfficeComponent({
           <group>
             {display3DText &&
               renderTooltip(
-                "Click to open and turn on the laptop",
+                "Open/close. Turn on/turn off",
                 "text-md",
                 "raycast",
                 [0.05, 2.1, -2.3],

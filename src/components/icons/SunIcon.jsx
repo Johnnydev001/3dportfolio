@@ -1,6 +1,7 @@
-export const SunIcon = () => {
+export const SunIcon = ({ onClick }) => {
   return (
     <svg
+      onClick={onClick}
       className="h-[1.75rem] w-[1.75rem]  stroke-white hover:stroke-[1.25] hover:animate-pulse "
       version="1.1"
       id="_x32_"

@@ -14,7 +14,7 @@ export const PlayIcon = () => {
         detail: {
           isPlayIconClick,
         },
-      })
+      }),
     );
   };
 
