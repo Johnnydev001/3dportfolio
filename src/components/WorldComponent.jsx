@@ -1,0 +1,100 @@
+import { Canvas } from "@react-three/fiber";
+import { Perf } from "r3f-perf";
+import React, { Suspense } from "react";
+import { EffectsComponent } from "@components/EffectsComponent.jsx";
+import { Stage } from "@react-three/drei";
+import { OfficeComponent } from "@components/models/office/OfficeComponent.jsx";
+import { LoaderIcon } from "@components/icons/LoaderIcon.jsx";
+
+export const WorldComponent = ({
+  state,
+  cameraControlsRef,
+  springs,
+  api,
+  dispatch,
+  setAdjustCamera,
+  maxPolarAngle,
+  setMaxPolarAngle,
+  errors,
+  loaded,
+  progress,
+}) => {
+  const renderCustomLoader = () => {
+    const mappedErrors = errors.map((error) => (
+      <strong className={"font-bold max-w-screen-md"}>{error}</strong>
+    ));
+
+    return (
+      <section
+        className={
+          "flex text-black flex-col gap-y-4 items-center justify-center text-center justify-items-center text-sm"
+        }
+      >
+        <strong>
+          <h1 className={"text-xl"}>Loading experience... </h1>
+        </strong>
+        <article className={"grid text-md mb-1 text-center"}>
+          <span>
+            <strong>{loaded} </strong> objects loaded - {progress.toFixed(0)}%
+            complete.
+          </span>
+          {errors.length > 0 && (
+            <article>
+              <p className={"text-red mt-4 mb-2 "}>Errors found: </p>
+              <div className={"grid"}>{mappedErrors}</div>
+            </article>
+          )}
+        </article>
+        <LoaderIcon />
+      </section>
+    );
+  };
+
+  return (
+    <>
+      {progress === 100 ? (
+        <Canvas
+          dpr={[1, 2]}
+          flat
+          shadows
+          gl={{
+            antialias: true,
+          }}
+          camera={{
+            position: [0, 5, 13],
+            fov: 65,
+          }}
+        >
+          <Perf position={"bottom-left"} />
+
+          <Suspense fallback={null}>
+            <EffectsComponent isNightModeToggled={state.isNightModeToggled} />
+
+            <Stage shadows={false} intensity={0} adjustCamera={false}>
+              <OfficeComponent
+                cameraControlsRef={cameraControlsRef}
+                springs={springs}
+                api={api}
+                state={state}
+                dispatch={dispatch}
+                isNightModeToggled={state.isNightModeToggled}
+                adjustCamera={false}
+                setAdjustCamera={setAdjustCamera}
+                maxPolarAngle={maxPolarAngle}
+                setMaxPolarAngle={setMaxPolarAngle}
+              />
+            </Stage>
+          </Suspense>
+        </Canvas>
+      ) : (
+        <section
+          className={
+            "absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 "
+          }
+        >
+          {renderCustomLoader()}
+        </section>
+      )}
+    </>
+  );
+};

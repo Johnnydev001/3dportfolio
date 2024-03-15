@@ -50,7 +50,11 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
           href="/"
           title="Logo"
         >
-          João Saraiva
+          <img
+            className={"w-[4rem] h-[4rem] rounded-full"}
+            src={"../../public/imgs/logo2.png"}
+            alt={"João Saraiva"}
+          />
         </a>
       </h1>
 
@@ -75,6 +79,20 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
           </a>
         </li>
 
+        <li className=" uppercase font-normal text-center">
+          <select
+            onChange={handleLanguageChange}
+            className="p-2 bg-transparent"
+          >
+            <option className="p-2 " value="pt">
+              PT
+            </option>
+            <option className="p-2  " value="en">
+              EN
+            </option>
+          </select>
+        </li>
+
         <li>
           <a
             title="Download CV PDF"
@@ -83,20 +101,6 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
           >
             <DownloadIcon color={"white"} />
           </a>
-        </li>
-
-        <li className="p-4 " onClick={handleLanguageChange}>
-          <select
-            onChange={handleLanguageChange}
-            className="p-2  border-2 border-solid  text-white"
-          >
-            <option className="p-2" value="pt">
-              PT
-            </option>
-            <option className="p-2 " value="en">
-              EN
-            </option>
-          </select>
         </li>
       </ul>
 
