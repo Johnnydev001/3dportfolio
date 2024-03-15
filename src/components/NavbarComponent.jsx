@@ -85,7 +85,7 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
           </a>
         </li>
 
-        {/* <li className="p-4 " onClick={handleLanguageChange}>
+        <li className="p-4 " onClick={handleLanguageChange}>
           <select
             onChange={handleLanguageChange}
             className="p-2  border-2 border-solid  text-white"
@@ -97,7 +97,7 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
               EN
             </option>
           </select>
-        </li> */}
+        </li>
       </ul>
 
       <div onClick={handleNav} className="block md:hidden ">
