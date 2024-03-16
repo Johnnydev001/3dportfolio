@@ -16,7 +16,7 @@ import { useSpring } from "@react-spring/three";
 import { initialState, reducer } from "../state/reducer.js";
 import { InformationIcon } from "@components/icons/InformationIcon.jsx";
 import { WorldComponent } from "@components/WorldComponent.jsx";
-import logo from "/public/imgs/logo.png";
+import { WebsiteComponent } from "@components/WebsiteComponent.jsx";
 export const CanvasComponent = () => {
   const [startWorldExperience, setStartWorldExperience] = useState(false);
   const [startWebsiteExperience, setStartWebsiteExperience] = useState(false);
@@ -251,11 +251,8 @@ export const CanvasComponent = () => {
 
       {startWorldExperience && !startWebsiteExperience ? (
         <>
+          <HeaderComponent isNightToggleIconClick={state.isNightModeToggled} />
           <main className="relative overflow-hidden xs:w-[844px] xs:h-[844px] md:h-full lg:h-full xl:h-full md:w-full lg:w-full xl:w-full ">
-            <HeaderComponent
-              isNightToggleIconClick={state.isNightModeToggled}
-            />
-
             <WorldComponent
               {...{
                 state,
@@ -272,25 +269,14 @@ export const CanvasComponent = () => {
               }}
             />
           </main>
-          <aside className="flex justify-center px-28 gap-4 items-center  font-normal z-10 fixed -bottom-1 w-full h-10 xs:text-xs sm:text-sm md:text-md lg:text-md ">
+          <footer className="flex justify-center px-28 gap-4 items-center  font-normal z-10 fixed -bottom-1 w-full h-10 xs:text-xs sm:text-sm md:text-md lg:text-md ">
             <FooterComponent
               isNightToggleIconClick={state.isNightModeToggled}
             />
-          </aside>
+          </footer>
         </>
       ) : !startWorldExperience && startWebsiteExperience ? (
-        <>
-          <main className="relative overflow-hidden xs:w-[844px] xs:h-[844px] md:h-full lg:h-full xl:h-full md:w-full lg:w-full xl:w-full ">
-            <HeaderComponent
-              isNightToggleIconClick={state.isNightModeToggled}
-            />
-          </main>
-          <aside className="flex justify-center px-28 gap-4 items-center  font-normal z-10 fixed -bottom-1 w-full h-10 xs:text-xs sm:text-sm md:text-md lg:text-md ">
-            <FooterComponent
-              isNightToggleIconClick={state.isNightModeToggled}
-            />
-          </aside>
-        </>
+        <WebsiteComponent state={state} />
       ) : (
         <section
           className={

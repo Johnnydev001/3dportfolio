@@ -9,6 +9,8 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
   let logoRef = useRef();
   let itemsRef = useRef();
 
+  const [t, i18n] = useTranslation();
+
   const handleNav = () => {
     setNav(!nav);
   };
@@ -28,13 +30,11 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
     }
   };
 
-  const handleLanguageChange = (event) => {
+  const handleLanguageChange = async (event) => {
     event.preventDefault();
 
-    i18n.changeLanguage(event.target.value);
+    await i18n.changeLanguage(event.target.value);
   };
-
-  const [t, i18n] = useTranslation("common");
 
   return (
     <nav
@@ -67,7 +67,7 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
             title="About"
             onClick={(event) => handleClick(event, "toggleAboutClick")}
           >
-            About
+            {t("navbar.about")}
           </a>
         </li>
         <li className="  uppercase hover:border-b-[1px] hover:border-white  font-normal ">
@@ -75,7 +75,7 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
             title="Experience"
             onClick={(event) => handleClick(event, "toggleExperienceClick")}
           >
-            Experience
+            {t("navbar.experience")}
           </a>
         </li>
 
@@ -84,11 +84,11 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
             onChange={handleLanguageChange}
             className="p-2 bg-transparent"
           >
-            <option className="p-2 " value="pt">
-              PT
-            </option>
             <option className="p-2  " value="en">
-              EN
+              {t("navbar.english")}
+            </option>
+            <option className="p-2 " value="pt">
+              {t("navbar.portuguese")}
             </option>
           </select>
         </li>
@@ -128,7 +128,7 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
             title="About"
             onClick={(event) => handleClick(event, "toggleAboutClick")}
           >
-            About
+            {t("navbar.about")}
           </a>
         </li>
         <li className="-rotate-90 uppercase hover:border-b-[1px] hover:border-black  font-normal text-center">
@@ -136,17 +136,17 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
             title="Experience"
             onClick={(event) => handleClick(event, "toggleExperienceClick")}
           >
-            Experience
+            {t("navbar.experience")}
           </a>
         </li>
 
         <li className="-rotate-90 uppercase hover:border-b-[1px] hover:border-black font-normal text-center">
           <select onChange={handleLanguageChange} className="p-2">
-            <option className="p-2 " value="pt">
-              PT
-            </option>
             <option className="p-2  " value="en">
-              EN
+              {t("navbar.english")}
+            </option>
+            <option className="p-2 " value="pt">
+              {t("navbar.portuguese")}
             </option>
           </select>
         </li>

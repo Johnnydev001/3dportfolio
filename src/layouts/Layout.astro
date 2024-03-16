@@ -1,8 +1,10 @@
 ---
 import { CanvasComponent } from "../components/CanvasComponent";
+import i18next from "i18next";
+
 ---
 
-<html lang="en">
+<html lang={i18next.language}>
   <head>
 
     <meta charset="UTF-8" />
@@ -49,10 +51,22 @@ import { CanvasComponent } from "../components/CanvasComponent";
   </head>
   <body>
     <main class="h-screen">
-      <CanvasComponent client:load />
+        <CanvasComponent client:load />
+
+
     </main>
   </body>
 </html>
+
+<script>
+
+  import {gsap} from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  gsap.registerPlugin(ScrollTrigger);
+
+
+
+</script>
 
 <style is:global>
 

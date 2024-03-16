@@ -21,6 +21,7 @@ import { TwitterIcon } from "@components/icons/TwitterIcon.jsx";
 import { GitHubIcon } from "@components/icons/GitHubIcon.jsx";
 import { linkedInUrl, githubUrl, twitterUrl } from "src/constants";
 import { EmailIcon } from "@components/icons/EmailIcon.jsx";
+import { useTranslation } from "react-i18next";
 
 export function OfficeComponent({
   cameraControlsRef,
@@ -37,6 +38,8 @@ export function OfficeComponent({
   const groupRef = useRef();
 
   const [display3DText, setDisplay3DText] = useState(false);
+
+  const { t } = useTranslation();
 
   useEffect(() => {
     if (state.phone.hovered || state.laptop.hovered || state.postit.hovered) {
@@ -56,6 +59,10 @@ export function OfficeComponent({
       toneMapped: false,
     });
   }, [materials.phonescreen, materials.Laptopscreen]);
+
+  useEffect(() => {
+    console.log("springs", springs.rotation, api);
+  }, [springs]);
 
   useEffect(() => {
     let timeout;
@@ -136,13 +143,13 @@ export function OfficeComponent({
 
   const renderPostitContent = () => {
     return (
-      <aside className={"text-xs max-w-24"}>
+      <aside className={"text-xs max-w-28"}>
         <ul className={"grid space-y-2 list-disc"}>
-          <li>Born in Portugal.</li>
-          <li>Traveler.</li>
-          <li>Music lover.</li>
-          <li>Healthy lifestyle and sports enthusiast.</li>
-          <li>Passionate for all technology related things.</li>
+          <li>{t("world.personalDetails.naturality")}.</li>
+          <li>{t("world.personalDetails.traveler")}.</li>
+          <li>{t("world.personalDetails.music")}.</li>
+          <li>{t("world.personalDetails.lifestyle")}.</li>
+          <li>{t("world.personalDetails.technology")}.</li>
         </ul>
       </aside>
     );
@@ -292,7 +299,7 @@ export function OfficeComponent({
             >
               {display3DText &&
                 renderTooltip(
-                  "Social media links",
+                  t("world.socialMedia"),
                   " text-xs",
                   "raycast",
                   [0, -0.7, 1],
@@ -395,7 +402,9 @@ export function OfficeComponent({
           <group>
             {display3DText &&
               renderTooltip(
-                "Open/close. Turn on/turn off",
+                state.laptop.open
+                  ? t("world.closeLaptop")
+                  : t("world.openLaptop"),
                 "text-md",
                 "raycast",
                 [0.05, 2.1, -2.3],
@@ -700,7 +709,7 @@ export function OfficeComponent({
         >
           {display3DText &&
             renderTooltip(
-              "Personal details",
+              t("world.personalDetails.title"),
               " text-xs",
               "raycast",
               [0, 0.23, -1.1],
@@ -713,7 +722,7 @@ export function OfficeComponent({
               onPointerOver={() => dispatch({ type: "postitHoverAction" })}
               onPointerOut={() => dispatch({ type: "postitNotHoverAction" })}
               transform
-              scale={0.4}
+              scale={[0.5, 0.4, 0.4]}
               occlude={"raycast"}
               position={[0, 0.005, 0]}
               rotation={[-Math.PI / 2, 0, 0]}

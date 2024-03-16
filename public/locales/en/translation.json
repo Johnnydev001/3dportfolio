@@ -1,0 +1,27 @@
+{
+  "navbar": {
+    "about": "Home",
+    "experience": "Experience",
+    "english": "EN",
+    "portuguese": "PT"
+  },
+  "footer": {
+    "audio": "Enable audio",
+    "nightMode": "Toggle night mode",
+    "dayMode": "Toggle day mode",
+    "information": "More information"
+  },
+  "world": {
+    "personalDetails": {
+      "title": "Personal details",
+      "naturality": "Born in Portugal",
+      "traveler": "Traveler",
+      "music": "Music lover",
+      "lifestyle": "Healthy lifestyle and sports enthusiast",
+      "technology": "Curious for all technology related things"
+    },
+    "socialMedia": "Social media links",
+    "openLaptop": "Open and turn on the laptop",
+    "closeLaptop": "Close and turn off the laptop"
+  }
+}

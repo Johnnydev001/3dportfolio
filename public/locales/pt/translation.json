@@ -1,0 +1,27 @@
+{
+  "navbar": {
+    "about": "Início",
+    "experience": "Experiência",
+    "english": "EN",
+    "portuguese": "PT"
+  },
+  "footer": {
+    "audio": "Permitir audio",
+    "nightMode": "Ativar modo de noite",
+    "dayMode": "Ativar modo de dia",
+    "information": "Mais informação"
+  },
+  "world": {
+    "personalDetails": {
+      "title": "Detalhes pessoais",
+      "naturality": "Nascido em Portugal",
+      "traveler": "Viajante",
+      "music": "Amante de música",
+      "lifestyle": "Estilo de vida saudável e amante de desporto",
+      "technology": "Curioso por todo o tipo de technologia"
+    },
+    "socialMedia": "Redes sociais",
+    "openLaptop": "Abrir e ligar o portátil",
+    "closeLaptop": "Fechar e desligar o portátil"
+  }
+}
