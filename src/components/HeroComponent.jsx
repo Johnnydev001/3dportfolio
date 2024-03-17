@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
-import profilePicture from "../../public/imgs/logo2.png";
+import profilePicture from "../../public/imgs/logoBlack.svg";
 
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";

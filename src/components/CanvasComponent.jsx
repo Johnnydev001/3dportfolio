@@ -101,83 +101,64 @@ export const CanvasComponent = () => {
     }
   }, []);
 
-  const renderInformationDialog = () => {
-    return (
-      <section
-        className={
-          "flex flex-col gap-y-4 items-center justify-center text-center"
-        }
-      >
-        <strong>
-          <InformationIcon height={"2rem"} width={"2rem"} />
-        </strong>
-        <section className={"text-md "}>
-          <h3 className={"font-thin "}>Information about this website:</h3>
-
-          <button
-            title="Close"
-            onClick={(event) =>
-              setDisplayInformationDialog(!displayInformationDialog)
-            }
-            aria-label={"begin-experience-button-3d-world"}
-            className={
-              "rounded-lg hover:opacity-100 px-4 py-1 animate-pulse hover:animate-none  border-[1px] border-black text-lg shadow-2xl"
-            }
-          >
-            Close
-          </button>
-
-          <h4>Enjoy!</h4>
-        </section>
-      </section>
-    );
-  };
-
   const renderIntroSection = () => {
     return (
       <section
         className={
-          "flex text-black flex-col gap-y-4 items-center justify-center text-center"
+          "grid text-black items-center justify-center text-center justify-items-center"
         }
       >
-        <img
-          className={"w-[4.75rem] h-[4.75rem] rounded-full"}
-          src={"../../public/imgs/logo2.png"}
-          alt={"Logo"}
-        />
+        <section
+          className={
+            "text-md grid grid-rows-[8rem_16rem_0.5rem]  text-center justify-items-center items-center"
+          }
+        >
+          <img
+            className={"w-72"}
+            src={"../../public/imgs/logoBlack.svg"}
+            alt={"João Saraiva"}
+          />
 
-        <section className={"text-md "}>
-          <h3 className={"font-thin "}>Please choose which content to view:</h3>
+          <div
+            className={
+              "grid  items-center justify-center justify-items-center mt-10"
+            }
+          >
+            <div className={"grid"}>
+              <h2 className={"font-bold text-xl mb-4"}>Welcome!</h2>
+              <h3 className={"font-thin "}>
+                Please choose which content to visit:
+              </h3>
+            </div>
+            <div className="flex space-x-6 justify-items-center items-center justify-center my-6">
+              <button
+                title="A 3D world where the user can interact with the elements and know about my professional path as a software engineer in an gamified way (requires some GPU usage)."
+                onClick={(event) =>
+                  handleEventListeners(event, "worldExperienceStart")
+                }
+                aria-label={"begin-experience-button-3d-world"}
+                className={
+                  "rounded-lg hover:opacity-100 px-4 py-1 animate-pulse hover:animate-none  border-[1px] border-black text-lg shadow-2xl mx-auto bg-blue-800 text-white"
+                }
+              >
+                3D World
+              </button>
 
-          <div className="flex space-x-6 my-6 items-center justify-center">
-            <button
-              title="A 3D world where the user can interact with the elements and know about my professional path as a software engineer in an gamified way (requires some GPU usage)."
-              onClick={(event) =>
-                handleEventListeners(event, "worldExperienceStart")
-              }
-              aria-label={"begin-experience-button-3d-world"}
-              className={
-                "rounded-lg hover:opacity-100 px-4 py-1 animate-pulse hover:animate-none  border-[1px] border-black text-lg shadow-2xl"
-              }
-            >
-              3D World
-            </button>
-
-            <button
-              title="A normal website portfolio where the user can navigate and discover more about me in a traditional way (requires no GPU usage)."
-              onClick={(event) =>
-                handleEventListeners(event, "websiteExperienceStart")
-              }
-              aria-label={"begin-experience-button-website"}
-              className={
-                "rounded-lg hover:opacity-100 px-4 py-1 animate-pulse hover:animate-none  border-[1px] border-black text-lg shadow-2xl"
-              }
-            >
-              Website
-            </button>
+              <button
+                title="A normal website portfolio where the user can navigate and discover more about me in a traditional way (requires no GPU usage)."
+                onClick={(event) =>
+                  handleEventListeners(event, "websiteExperienceStart")
+                }
+                aria-label={"begin-experience-button-website"}
+                className={
+                  "rounded-lg hover:opacity-100 px-4 py-1 animate-pulse hover:animate-none  border-[1px] border-black text-lg shadow-2xl mx-auto bg-blue-800 text-white"
+                }
+              >
+                Website
+              </button>
+            </div>
+            <h4 className={"text-lg mt-4"}>Enjoy!</h4>
           </div>
-
-          <h4 className={"mt-6"}>Enjoy!</h4>
         </section>
       </section>
     );
@@ -239,16 +220,6 @@ export const CanvasComponent = () => {
           : "from-[#ffffff] to-[#3b4852]"
       }`}
     >
-      {displayInformationDialog && (
-        <article
-          className={
-            "fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white p-11 rounded-lg z-50 border-[1px]"
-          }
-        >
-          {renderInformationDialog()}
-        </article>
-      )}
-
       {startWorldExperience && !startWebsiteExperience ? (
         <>
           <HeaderComponent isNightToggleIconClick={state.isNightModeToggled} />

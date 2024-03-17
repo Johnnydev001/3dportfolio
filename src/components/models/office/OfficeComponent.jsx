@@ -61,10 +61,6 @@ export function OfficeComponent({
   }, [materials.phonescreen, materials.Laptopscreen]);
 
   useEffect(() => {
-    console.log("springs", springs.rotation, api);
-  }, [springs]);
-
-  useEffect(() => {
     let timeout;
     const handleResize = () => {
       clearTimeout(timeout);
@@ -169,9 +165,9 @@ export function OfficeComponent({
   const renderPhoneContent = () => {
     return (
       <aside
-        className={`bg-opacity-30 ${
+        className={`bg-opacity-30  ${
           state.phone.on ? "brightness-100" : "brightness-0"
-        } p-5  rounded-sm grid space-y-4  text-center justify-center text-white `}
+        } p-5  rounded-sm grid space-y-4  justify-center  bg-cover bg-no-repeat bg-center bg-[url('imgs/phone-background.jpg')] `}
       >
         <article
           className={

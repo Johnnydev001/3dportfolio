@@ -43,7 +43,7 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
     >
       <h1
         ref={(el) => (logoRef = el)}
-        className="w-full xs:text-xl sm:text-2xl md:text-3xl font-bold xs:text-center xs:justify-self-center xs:justify-center"
+        className=" xs:text-xl sm:text-2xl md:text-3xl font-bold xs:text-center xs:justify-self-center xs:justify-center"
       >
         <a
           className="uppercase text-white lg:text-xl xl:text-xl md:text-md sm:text-sm xs:text-xs font-normal text-center col-start-1 col-end-2   p-1"
@@ -51,8 +51,8 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
           title="Logo"
         >
           <img
-            className={"w-[4rem] h-[4rem] rounded-full"}
-            src={"../../public/imgs/logo2.png"}
+            className={"w-36 rounded-full"}
+            src={"../../public/imgs/logoWhite.svg"}
             alt={"João Saraiva"}
           />
         </a>
