@@ -1,8 +1,8 @@
 import { Canvas } from "@react-three/fiber";
 import { Perf } from "r3f-perf";
-import React, { Suspense } from "react";
+import React, { Suspense, useState } from "react";
 import { EffectsComponent } from "@components/EffectsComponent.jsx";
-import { Stage } from "@react-three/drei";
+import { PerformanceMonitor, Stage } from "@react-three/drei";
 import { OfficeComponent } from "@components/models/office/OfficeComponent.jsx";
 import { LoaderIcon } from "@components/icons/LoaderIcon.jsx";
 
@@ -19,6 +19,8 @@ export const WorldComponent = ({
   loaded,
   progress,
 }) => {
+  const [isPerformanceDegraded, setIsPerformanceDegraded] = useState(false);
+
   const renderCustomLoader = () => {
     const mappedErrors = errors.map((error) => (
       <strong className={"font-bold max-w-screen-md"}>{error}</strong>
@@ -30,6 +32,7 @@ export const WorldComponent = ({
           "flex text-black flex-col gap-y-4 items-center justify-center text-center justify-items-center text-sm"
         }
       >
+        <LoaderIcon />
         <strong>
           <h1 className={"text-xl"}>Loading experience... </h1>
         </strong>
@@ -45,7 +48,6 @@ export const WorldComponent = ({
             </article>
           )}
         </article>
-        <LoaderIcon />
       </section>
     );
   };
@@ -54,11 +56,11 @@ export const WorldComponent = ({
     <>
       {progress === 100 ? (
         <Canvas
-          dpr={[1, 2]}
+          dpr={isPerformanceDegraded ? [1, 1] : [1, 2]}
           flat
-          shadows
+          shadows={isPerformanceDegraded ? "basic" : "soft"}
           gl={{
-            antialias: true,
+            antialias: !isPerformanceDegraded,
           }}
           camera={{
             position: [0, 5, 13],
@@ -66,9 +68,16 @@ export const WorldComponent = ({
           }}
         >
           <Perf position={"bottom-left"} />
+          <PerformanceMonitor
+            onIncline={() => setIsPerformanceDegraded(false)}
+            onDecline={() => setIsPerformanceDegraded(true)}
+          />
 
           <Suspense fallback={null}>
-            <EffectsComponent isNightModeToggled={state.isNightModeToggled} />
+            <EffectsComponent
+              isNightModeToggled={state.isNightModeToggled}
+              isPerformanceDegraded={isPerformanceDegraded}
+            />
 
             <Stage shadows={false} intensity={0} adjustCamera={false}>
               <OfficeComponent

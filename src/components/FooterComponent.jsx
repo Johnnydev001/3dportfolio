@@ -43,7 +43,7 @@ export const FooterComponent = ({ isNightToggleIconClick }) => {
       <a
         className="font-thin xs:col-start-1 xs:col-span-1 sm:col-start-3 sm:col-span-1  md:col-start-3 md:col-span-1 lg:col-start-3 lg:col-span-1 xl:col-start-3 xl:col-span-1  justify-self-center xs:text-xs sm:text-sm"
         href={linkedInUrl}
-        title="LinkedIn"
+        title="Open LinkedIn"
       >
         <p>
           João Saraiva <strong>&copy;</strong> 2024{" "}
@@ -90,8 +90,8 @@ export const FooterComponent = ({ isNightToggleIconClick }) => {
               <h3 className={"font-semibold text-lg "}>Information:</h3>
 
               <p className={"font-thin text-sm"}>
-                In this 3D world, the user can interact with several objects to
-                know more about my career as a software developer.
+                In this 3D world, feel free to explore, interact with the
+                objects and know more about my career as a software developer.
               </p>
 
               <p className={" text-sm grid space-y-4"}>

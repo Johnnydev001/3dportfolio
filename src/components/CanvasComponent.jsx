@@ -62,8 +62,7 @@ export const CanvasComponent = () => {
       }
 
       case "toggleNightDayMode": {
-        toggleNightDayMode;
-        dispatch({ type: "" });
+        dispatch({ type: "toggleNightDayMode" });
         break;
       }
 
@@ -113,20 +112,19 @@ export const CanvasComponent = () => {
             "text-md grid grid-rows-[8rem_16rem_0.5rem]  text-center justify-items-center items-center"
           }
         >
-          <img
-            className={"w-72"}
-            src={"../../public/imgs/logoBlack.svg"}
-            alt={"João Saraiva"}
-          />
+          <a href={"/"}>
+            <img
+              className={"w-72"}
+              src={"../../public/imgs/logoBlack.svg"}
+              alt={"João Saraiva"}
+            />
+          </a>
 
           <div
-            className={
-              "grid  items-center justify-center justify-items-center mt-10"
-            }
+            className={"grid  items-center justify-center justify-items-center"}
           >
             <div className={"grid"}>
-              <h2 className={"font-bold text-xl mb-4"}>Welcome!</h2>
-              <h3 className={"font-thin "}>
+              <h3 className={"text-xl "}>
                 Please choose which content to visit:
               </h3>
             </div>
@@ -157,7 +155,7 @@ export const CanvasComponent = () => {
                 Website
               </button>
             </div>
-            <h4 className={"text-lg mt-4"}>Enjoy!</h4>
+            <h4 className={"text-lg"}>Enjoy!</h4>
           </div>
         </section>
       </section>
@@ -225,19 +223,17 @@ export const CanvasComponent = () => {
           <HeaderComponent isNightToggleIconClick={state.isNightModeToggled} />
           <main className="relative overflow-hidden xs:w-[844px] xs:h-[844px] md:h-full lg:h-full xl:h-full md:w-full lg:w-full xl:w-full ">
             <WorldComponent
-              {...{
-                state,
-                cameraControlsRef,
-                springs,
-                api,
-                dispatch,
-                setAdjustCamera,
-                maxPolarAngle,
-                setMaxPolarAngle,
-                errors,
-                loaded,
-                progress,
-              }}
+              state={state}
+              cameraControlsRef={cameraControlsRef}
+              springs={springs}
+              api={api}
+              dispatch={dispatch}
+              setAdjustCamera={setAdjustCamera}
+              maxPolarAngle={maxPolarAngle}
+              setMaxPolarAngle={setMaxPolarAngle}
+              errors={errors}
+              loaded={loaded}
+              progress={progress}
             />
           </main>
           <footer className="flex justify-center px-28 gap-4 items-center  font-normal z-10 fixed -bottom-1 w-full h-10 xs:text-xs sm:text-sm md:text-md lg:text-md ">

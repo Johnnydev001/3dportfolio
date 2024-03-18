@@ -7,7 +7,7 @@ export const InformationIcon = ({ width = "0.75rem", height = "1.5rem" }) => {
       xmlns:xlink="http://www.w3.org/1999/xlink"
       aria-hidden="true"
       role="img"
-      title="Information"
+      title="Display the information dialog"
       preserveAspectRatio="xMidYMid meet"
     >
       <path d="M28 58c0 2.2 1.8 4 4 4s4-1.8 4-4h-8" fill="#616466"></path>

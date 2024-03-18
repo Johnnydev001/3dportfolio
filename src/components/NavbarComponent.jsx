@@ -1,8 +1,8 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { HamburgerIcon } from "@components/icons/HamburgerIcon.jsx";
 import { DownloadIcon } from "@components/icons/DownloadIcon.jsx";
-import cvFile from "../../public/files/cv.pdf";
+import cvFile from "public/files/cv.pdf";
 
 export const NavbarComponent = ({ isNightToggleIconClick }) => {
   const [nav, setNav] = useState(false);
@@ -33,8 +33,16 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
   const handleLanguageChange = async (event) => {
     event.preventDefault();
 
+    window.localStorage.setItem("i18n", event.target.value);
+
     await i18n.changeLanguage(event.target.value);
   };
+
+  useEffect(() => {
+    if (window.localStorage.getItem("i18n")) {
+      i18n.changeLanguage(window.localStorage.getItem("i18n"));
+    }
+  }, [window.localStorage.getItem("i18n")]);
 
   return (
     <nav

@@ -13,7 +13,11 @@ import React, {
   useMemo,
   useLayoutEffect,
 } from "react";
-import { renderOutline, renderTooltip } from "@components/utils/scene-utils";
+import {
+  getModelDimensions,
+  renderOutline,
+  renderTooltip,
+} from "@components/utils/scene-utils";
 import { applyProps, useThree } from "@react-three/fiber";
 
 import { LinkedInIcon } from "@components/icons/LinkedInIcon.jsx";
@@ -22,6 +26,7 @@ import { GitHubIcon } from "@components/icons/GitHubIcon.jsx";
 import { linkedInUrl, githubUrl, twitterUrl } from "src/constants";
 import { EmailIcon } from "@components/icons/EmailIcon.jsx";
 import { useTranslation } from "react-i18next";
+import { Vector3 } from "three";
 
 export function OfficeComponent({
   cameraControlsRef,
@@ -36,10 +41,29 @@ export function OfficeComponent({
 }) {
   const { nodes, materials, scene } = useGLTF("/models/office-transformed.glb");
   const groupRef = useRef();
+  const { viewport } = useThree();
 
   const [display3DText, setDisplay3DText] = useState(false);
+  const [modelScale, setModelScale] = useState([20, 20, 20]);
+  const [targetSize] = useState(viewport.aspect * 10);
 
   const { t } = useTranslation();
+
+  // useEffect(() => {
+  //   let modelDimensions = new Vector3(0, 0, 0);
+  //
+  //   if (groupRef && groupRef.current) {
+  //     modelDimensions = getModelDimensions(groupRef.current);
+  //
+  //     const updatedScale = [
+  //       targetSize / modelDimensions?.x,
+  //       targetSize / modelDimensions?.y,
+  //       targetSize / modelDimensions?.z,
+  //     ];
+  //
+  //     setModelScale(updatedScale);
+  //   }
+  // }, [groupRef.current, viewport.aspect]);
 
   useEffect(() => {
     if (state.phone.hovered || state.laptop.hovered || state.postit.hovered) {
@@ -167,24 +191,27 @@ export function OfficeComponent({
       <aside
         className={`bg-opacity-30  ${
           state.phone.on ? "brightness-100" : "brightness-0"
-        } p-5  rounded-sm grid space-y-4  justify-center  bg-cover bg-no-repeat bg-center bg-[url('imgs/phone-background.jpg')] `}
+        } p-5  rounded-sm grid space-y-4  justify-center  bg-cover bg-no-repeat bg-center bg-[url('public/imgs/phone-background.jpg')] `}
       >
         <article
           className={
             "grid grid-cols-2 grid-rows-2 items-center justify-center justify-items-center gap-1"
           }
         >
-          <a href={linkedInUrl} title="LinkedIn">
+          <a href={linkedInUrl} title="Open LinkedIn">
             <LinkedInIcon />
           </a>
 
-          <a href={twitterUrl} title="LinkedIn">
+          <a href={twitterUrl} title="Open Twitter">
             <TwitterIcon />
           </a>
-          <a href={githubUrl} title="GitHub">
+          <a href={githubUrl} title="Open GitHub">
             <GitHubIcon />
           </a>
-          <a title="Email" href={"mailto:j.pedroabrantessaraiva@gmail.com"}>
+          <a
+            title="Send E-mail"
+            href={"mailto:j.pedroabrantessaraiva@gmail.com"}
+          >
             <EmailIcon />
           </a>
         </article>
@@ -206,9 +233,9 @@ export function OfficeComponent({
         minDistance={5.5}
         maxDistance={16}
       />
-      <group
+      <mesh
         ref={groupRef}
-        scale={20}
+        scale={[modelScale[0], modelScale[1], modelScale[2]]}
         position={[-1, -39, 20]}
         rotation={[0, 0, 0]}
         dispose={null}
@@ -765,7 +792,7 @@ export function OfficeComponent({
             material={materials.bookcolorblue}
           />
         </group>
-      </group>
+      </mesh>
     </>
   );
 }
