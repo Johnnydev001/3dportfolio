@@ -1,4 +1,8 @@
 {
+  "pageNotFound": {
+    "title": "404 - Page not found",
+    "return": "Return to home page"
+  },
   "navbar": {
     "about": "Home",
     "experience": "Experience",

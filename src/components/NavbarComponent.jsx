@@ -125,7 +125,11 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
       >
         <li className="flex justify-items-center justify-center">
           {nav && (
-            <button onClick={handleNav} className=" text-black stroke-black">
+            <button
+              onClick={handleNav}
+              className="text-black stroke-black"
+              aria-label={"menu-icon"}
+            >
               <HamburgerIcon strokeColor={"black"} />
             </button>
           )}
@@ -133,6 +137,7 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
 
         <li className="-rotate-90 uppercase hover:border-b-[1px] hover:border-black font-normal text-center">
           <a
+            aria-label={"about-icon"}
             title="About"
             onClick={(event) => handleClick(event, "toggleAboutClick")}
           >
@@ -141,6 +146,7 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
         </li>
         <li className="-rotate-90 uppercase hover:border-b-[1px] hover:border-black  font-normal text-center">
           <a
+            aria-label={"experience-icon"}
             title="Experience"
             onClick={(event) => handleClick(event, "toggleExperienceClick")}
           >
@@ -149,7 +155,11 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
         </li>
 
         <li className="-rotate-90 uppercase hover:border-b-[1px] hover:border-black font-normal text-center">
-          <select onChange={handleLanguageChange} className="p-2">
+          <select
+            onChange={handleLanguageChange}
+            className="p-2"
+            aria-label={"language-picker"}
+          >
             <option className="p-2  " value="en">
               {t("navbar.english")}
             </option>
@@ -161,6 +171,7 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
 
         <li className={"-rotate-90"}>
           <a
+            aria-label={"download-icon"}
             title="Download CV PDF"
             href={cvFile}
             download={"Joao-Saraiva-CV.pdf"}
@@ -172,74 +183,3 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
     </nav>
   );
 };
-
-/*
-
-   <nav
-      className={
-        "xs:max-w-[1240px] mx-auto text-white lg:text-lg xl:text-xl md:text-md sm:text-sm xs:text-xs font-normal top-0 w-full h-12 flex justify-between gap-4 items-center z-20 absolute backdrop-filter pt-14 px-20"
-      }
-    >
-      <a
-        className="uppercase text-white lg:text-xl xl:text-xl md:text-md sm:text-sm xs:text-xs font-normal text-center col-start-1 col-end-2   p-1"
-        href="/"
-        title="Logo"
-      >
-        João Saraiva
-      </a>
-
-      <ul className="flex gap-10 items-center align-middle  rounded-full p-1 ">
-        <li className=" uppercase hover:border-b-2 hover:border-white hover:font-semibold font-normal">
-          <a
-            title="About"
-            onClick={(event) => handleClick(event, "toggleAboutClick")}
-          >
-            About
-          </a>
-        </li>
-
-        <li className="uppercase hover:border-b-2 hover:border-white hover:font-semibold font-normal">
-          <a
-            title="Experience"
-            onClick={(event) => handleClick(event, "toggleExperienceClick")}
-          >
-            Experience
-          </a>
-        </li>
-
-        <li className="flex gap-x-2 ">
-          <a
-            className=" hover:border-b-2 hover:border-white hover:font-semibold "
-            title="English"
-          >
-            EN
-          </a>
-
-          <a
-            className=" hover:border-b-2 hover:border-white hover:font-semibold"
-            title="Portuguese"
-          >
-            PT
-          </a>
-        </li>
-
-        {isNightToggleIconClick ? (
-          <li>
-            <button
-              onClick={(event) => handleClick(event, "toggleNightDayMode")}
-            >
-              <SunIcon />
-            </button>
-          </li>
-        ) : (
-          <li>
-            <button
-              onClick={(event) => handleClick(event, "toggleNightDayMode")}
-            >
-              <MoonIcon />
-            </button>
-          </li>
-        )}
-      </ul>
-    </nav>
-    */

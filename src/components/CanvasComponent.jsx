@@ -104,60 +104,54 @@ export const CanvasComponent = () => {
     return (
       <section
         className={
-          "grid text-black items-center justify-center text-center justify-items-center"
+          "text-md grid grid-rows-[8rem_16rem]  text-center justify-items-center items-center"
         }
       >
-        <section
-          className={
-            "text-md grid grid-rows-[8rem_16rem_0.5rem]  text-center justify-items-center items-center"
-          }
+        <a href={"/"}>
+          <img
+            className={"w-72"}
+            src={"../../public/imgs/logoBlack.svg"}
+            alt={"João Saraiva"}
+          />
+        </a>
+
+        <div
+          className={"grid  items-center justify-center justify-items-center"}
         >
-          <a href={"/"}>
-            <img
-              className={"w-72"}
-              src={"../../public/imgs/logoBlack.svg"}
-              alt={"João Saraiva"}
-            />
-          </a>
-
-          <div
-            className={"grid  items-center justify-center justify-items-center"}
-          >
-            <div className={"grid"}>
-              <h3 className={"text-xl "}>
-                Please choose which content to visit:
-              </h3>
-            </div>
-            <div className="flex space-x-6 justify-items-center items-center justify-center my-6">
-              <button
-                title="A 3D world where the user can interact with the elements and know about my professional path as a software engineer in an gamified way (requires some GPU usage)."
-                onClick={(event) =>
-                  handleEventListeners(event, "worldExperienceStart")
-                }
-                aria-label={"begin-experience-button-3d-world"}
-                className={
-                  "rounded-lg hover:opacity-100 px-4 py-1 animate-pulse hover:animate-none  border-[1px] border-black text-lg shadow-2xl mx-auto bg-blue-800 text-white"
-                }
-              >
-                3D World
-              </button>
-
-              <button
-                title="A normal website portfolio where the user can navigate and discover more about me in a traditional way (requires no GPU usage)."
-                onClick={(event) =>
-                  handleEventListeners(event, "websiteExperienceStart")
-                }
-                aria-label={"begin-experience-button-website"}
-                className={
-                  "rounded-lg hover:opacity-100 px-4 py-1 animate-pulse hover:animate-none  border-[1px] border-black text-lg shadow-2xl mx-auto bg-blue-800 text-white"
-                }
-              >
-                Website
-              </button>
-            </div>
-            <h4 className={"text-lg"}>Enjoy!</h4>
+          <div className={"grid"}>
+            <h3 className={"text-xl "}>
+              Please choose which content to visit:
+            </h3>
           </div>
-        </section>
+          <div className="flex xs:space-x-2 sm:space-x-2 md:space-x-4 lg:space-x-6 justify-items-center items-center justify-center my-6">
+            <button
+              title="A 3D world where the user can interact with the elements and know about my professional path as a software engineer in an gamified way (requires some GPU usage)."
+              onClick={(event) =>
+                handleEventListeners(event, "worldExperienceStart")
+              }
+              aria-label={"begin-experience-button-3d-world"}
+              className={
+                " rounded-lg hover:opacity-100 px-4 py-1 animate-pulse hover:animate-none  border-[1px] border-black text-lg shadow-2xl mx-auto bg-blue-800 text-white"
+              }
+            >
+              3D World
+            </button>
+
+            <button
+              title="A normal website portfolio where the user can navigate and discover more about me in a traditional way (requires no GPU usage)."
+              onClick={(event) =>
+                handleEventListeners(event, "websiteExperienceStart")
+              }
+              aria-label={"begin-experience-button-website"}
+              className={
+                "rounded-lg hover:opacity-100 px-4 py-1 animate-pulse hover:animate-none  border-[1px] border-black text-lg shadow-2xl mx-auto bg-blue-800 text-white"
+              }
+            >
+              Website
+            </button>
+          </div>
+          <h4 className={"text-lg"}>Enjoy!</h4>
+        </div>
       </section>
     );
   };
