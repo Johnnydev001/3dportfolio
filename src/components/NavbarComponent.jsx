@@ -4,7 +4,10 @@ import { HamburgerIcon } from "@components/icons/HamburgerIcon.jsx";
 import { DownloadIcon } from "@components/icons/DownloadIcon.jsx";
 import cvFile from "public/files/cv.pdf";
 
-export const NavbarComponent = ({ isNightToggleIconClick }) => {
+export const NavbarComponent = ({
+  isNightToggleIconClick = false,
+  isWebsite = false,
+}) => {
   const [nav, setNav] = useState(false);
   let logoRef = useRef();
   let itemsRef = useRef();
@@ -89,8 +92,10 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
 
         <li className=" uppercase font-normal text-center">
           <select
+            title={"language"}
             onChange={handleLanguageChange}
-            className="p-2 bg-transparent"
+            aria-label={"language-picker"}
+            className="p-2 bg-transparent hover:border-b-[1px]"
           >
             <option className="p-2  " value="en">
               {t("navbar.english")}
@@ -156,6 +161,7 @@ export const NavbarComponent = ({ isNightToggleIconClick }) => {
 
         <li className="-rotate-90 uppercase hover:border-b-[1px] hover:border-black font-normal text-center">
           <select
+            title={"language"}
             onChange={handleLanguageChange}
             className="p-2"
             aria-label={"language-picker"}

@@ -26,6 +26,14 @@
     },
     "socialMedia": "Redes sociais",
     "openLaptop": "Abrir e ligar o portátil",
-    "closeLaptop": "Fechar e desligar o portátil"
+    "closeLaptop": "Fechar e desligar o portátil",
+    "informationDialog": {
+      "title": "Informação:",
+      "subTitle": "Neste mundo 3D, sinta-se à vontade de interagir com os objectos e descobrir mais sobre a minha carreira como software developer.",
+      "actionsTitle": "Acões disponíveis",
+      "actions": "Rotação, zoom in / zoom out, clicar com os elementos interativos, tais como (laptop, tooltips, icons, buttons) e navegar pelo website apresentado no ecrã do monitor",
+      "enjoy": "Disfruta e contacte-me caso deseje"
+      "close": "Fechar"
+    }
   }
 }

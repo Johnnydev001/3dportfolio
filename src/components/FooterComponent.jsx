@@ -5,12 +5,14 @@ import { AudioIcon } from "./icons/audio-icon/AudioIcon";
 import React, { useCallback, useState } from "react";
 import { QuestionIcon } from "./icons/QuestionIcon";
 import { InformationIcon } from "@components/icons/InformationIcon.jsx";
+import { useTranslation } from "react-i18next";
 
 export const FooterComponent = ({ isNightToggleIconClick }) => {
   const [isNightDayModeSet, setIsNightDayModeSet] = useState(false);
   const [isAudioSet, setIsAudioSet] = useState(false);
   const [displayInformationDialog, setDisplayInformationDialog] =
     useState(false);
+  const { t } = useTranslation();
 
   const handleClick = useCallback(
     (event, action) => {
@@ -87,24 +89,23 @@ export const FooterComponent = ({ isNightToggleIconClick }) => {
                 " text-center backdrop-blur-md backdrop-brightness-150 fixed right-4 bottom-20 grid gap-y-4 items-center justify-center border-[1px] p-4 rounded-md bg-white text-black max-w-[20rem]"
               }
             >
-              <h3 className={"font-semibold text-lg "}>Information:</h3>
+              <h3 className={"font-semibold text-lg "}>
+                {t("world.informationDialog.title")}
+              </h3>
 
               <p className={"font-thin text-sm"}>
-                In this 3D world, feel free to explore, interact with the
-                objects and know more about my career as a software developer.
+                {t("world.informationDialog.subTitle")}
               </p>
 
               <p className={" text-sm grid space-y-4"}>
-                <span> Actions available: </span>
+                <span> {t("world.informationDialog.actionsTitle")}</span>
                 <strong className={"font-bold"}>
-                  Rotation, zoom in / zoom out, clicking on the interactive
-                  elements (laptop, tooltips, icons, buttons) and navigate the
-                  website displayed in the laptop screen{" "}
+                  {t("world.informationDialog.actions")}
                 </strong>
               </p>
 
               <h4 className={"font-semibold text-sm text-blue-700"}>
-                Enjoy and feel free to contact me.
+                {t("world.informationDialog.enjoy")}
               </h4>
 
               <button
@@ -117,7 +118,7 @@ export const FooterComponent = ({ isNightToggleIconClick }) => {
                   "rounded-lg hover:opacity-100 px-4 py-1 animate-pulse hover:animate-none  border-[1px] border-black text-lg shadow-2xl mx-auto bg-blue-800 text-white"
                 }
               >
-                Close
+                {t("world.informationDialog.close")}
               </button>
             </aside>
           )}

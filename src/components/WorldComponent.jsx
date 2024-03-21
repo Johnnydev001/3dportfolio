@@ -28,9 +28,7 @@ export const WorldComponent = ({
 
     return (
       <section
-        className={
-          "flex text-black flex-col gap-y-4 items-center justify-center text-center justify-items-center text-sm"
-        }
+        className={`flex text-black flex-col gap-y-4 items-center justify-center text-center justify-items-center text-sm`}
       >
         <LoaderIcon />
         <strong>
