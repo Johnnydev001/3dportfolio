@@ -41,9 +41,9 @@ export const FooterComponent = ({ isNightToggleIconClick }) => {
   );
 
   return (
-    <aside className="relative grid grid-cols-5 align-items-center justify-evenly text-white w-full text-center mx-auto font-thin text-md mb-10 items-center rounded-full z-50">
+    <aside className=" relative grid grid-cols-5 align-items-center justify-evenly text-white w-full text-center mx-auto font-thin text-md mb-10 items-center rounded-full z-50">
       <a
-        className="text-white font-thin xs:col-start-0 xs:col-span-2 sm:col-start-1 sm:col-span-1  md:col-start-3 md:col-span-1 lg:col-start-3 lg:col-span-1 xl:col-start-3 xl:col-span-1  justify-self-center text-md"
+        className="text-white items-center font-thin text-xl xs:col-start-0 xs:col-span-2 sm:col-start-1 sm:col-span-1  md:col-start-3 md:col-span-1 lg:col-start-3 lg:col-span-1 xl:col-start-3 xl:col-span-1  justify-self-center "
         href={linkedInUrl}
         title="Open LinkedIn"
       >
@@ -52,7 +52,7 @@ export const FooterComponent = ({ isNightToggleIconClick }) => {
         </p>
       </a>
 
-      <div className="flex justify-self-end space-x-4 col-start-5 col-span-1">
+      <div className="flex justify-self-end space-x-6 col-start-5 col-span-1">
         <button
           title={"Enable/disable sound"}
           onClick={(event) => handleClick(event, "toggleAudio")}
@@ -89,22 +89,15 @@ export const FooterComponent = ({ isNightToggleIconClick }) => {
                 " text-center backdrop-blur-md backdrop-brightness-150 fixed right-4 bottom-20 grid gap-y-4 items-center justify-center border-[1px] p-4 rounded-md bg-white text-black max-w-[20rem]"
               }
             >
-              <h3 className={"font-semibold text-lg "}>
+              <h3 className={" text-lg "}>
                 {t("world.informationDialog.title")}
               </h3>
 
-              <p className={"font-thin text-sm"}>
+              <p className={"text-sm"}>
                 {t("world.informationDialog.subTitle")}
               </p>
 
-              <p className={" text-sm grid space-y-4"}>
-                <span> {t("world.informationDialog.actionsTitle")}</span>
-                <strong className={"font-bold"}>
-                  {t("world.informationDialog.actions")}
-                </strong>
-              </p>
-
-              <h4 className={"font-semibold text-sm text-blue-700"}>
+              <h4 className={"font-semibold text-sm text-[#066ffa]"}>
                 {t("world.informationDialog.enjoy")}
               </h4>
 
@@ -115,7 +108,7 @@ export const FooterComponent = ({ isNightToggleIconClick }) => {
                 }
                 aria-label={"begin-experience-button-3d-world"}
                 className={
-                  "rounded-lg hover:opacity-100 px-4 py-1 animate-pulse hover:animate-none  border-[1px] border-black text-lg shadow-2xl mx-auto bg-blue-800 text-white"
+                  "rounded-lg hover:opacity-100 hover:bg-[#004aad] bg-[#066ffa] px-4 py-1 animate-pulse hover:animate-none  border-[1px] border-black text-lg shadow-2xl mx-auto  text-white"
                 }
               >
                 {t("world.informationDialog.close")}

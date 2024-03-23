@@ -104,7 +104,7 @@ export const CanvasComponent = () => {
     return (
       <section
         className={
-          "text-md grid grid-rows-[8rem_16rem]  text-center justify-items-center items-center"
+          "text-md grid grid-rows-[10rem_16rem]  text-center justify-items-center items-center"
         }
       >
         <a href={"/"}>
@@ -116,41 +116,42 @@ export const CanvasComponent = () => {
         </a>
 
         <div
-          className={"grid  items-center justify-center justify-items-center"}
+          className={"grid items-center justify-center justify-items-center"}
         >
-          <div className={"grid"}>
-            <h3 className={"text-xl "}>
-              Please choose which content to visit:
+          <div className={"grid text-center"}>
+            <h3 className={"text-xl "}>Welcome to my web portfolio.</h3>
+            <h3 className={"text-md text-center font-thin text-gray-500"}>
+              Please choose one option:
             </h3>
           </div>
-          <div className="flex xs:space-x-2 sm:space-x-2 md:space-x-4 lg:space-x-6 justify-items-center items-center justify-center my-6">
+          <div className="mt-8 flex xs:space-x-2 sm:space-x-2 md:space-x-4 lg:space-x-6 justify-items-center items-center justify-center my-6">
             <button
-              title="A 3D world where the user can interact with the elements and know about my professional path as a software engineer in an gamified way (requires some GPU usage)."
+              title="A 3D environment of a small workplace, where the user can interact with several objects (requires some GPU usage and better viewed in a PC)."
               onClick={(event) =>
                 handleEventListeners(event, "worldExperienceStart")
               }
               aria-label={"begin-experience-button-3d-world"}
               className={
-                " rounded-lg hover:opacity-100 px-4 py-1 animate-pulse hover:animate-none  border-[1px] border-black text-lg shadow-2xl mx-auto bg-blue-800 text-white"
+                " rounded-lg hover:opacity-100 hover:bg-[#004aad] bg-[#066ffa] px-4 py-1 animate-pulse hover:animate-none  border-[1px] border-black text-lg shadow-2xl mx-auto text-white"
               }
             >
               3D World
             </button>
 
             <button
-              title="A normal website portfolio where the user can navigate and discover more about me in a traditional way (requires no GPU usage)."
+              title="A regular responsive website portfolio."
               onClick={(event) =>
                 handleEventListeners(event, "websiteExperienceStart")
               }
               aria-label={"begin-experience-button-website"}
               className={
-                "rounded-lg hover:opacity-100 px-4 py-1 animate-pulse hover:animate-none  border-[1px] border-black text-lg shadow-2xl mx-auto bg-blue-800 text-white"
+                "rounded-lg hover:opacity-100 hover:bg-[#004aad] bg-[#066ffa] px-4 py-1 animate-pulse hover:animate-none  border-[1px] border-black text-lg shadow-2xl mx-auto  text-white"
               }
             >
               Website
             </button>
           </div>
-          <h4 className={"text-lg"}>Enjoy!</h4>
+          <h4 className={"text-lg text-gray-600"}>Enjoy!</h4>
         </div>
       </section>
     );
@@ -230,7 +231,7 @@ export const CanvasComponent = () => {
               progress={progress}
             />
           </main>
-          <footer className="flex justify-center px-28 gap-4 items-center  font-normal z-10 fixed -bottom-1 w-full h-10 xs:text-xs sm:text-sm md:text-md lg:text-md ">
+          <footer className="flex justify-center px-28 gap-4 items-center  font-normal z-[100000000] fixed -bottom-1 w-full h-10 xs:text-xs sm:text-sm md:text-md lg:text-md ">
             <FooterComponent
               isNightToggleIconClick={state.isNightModeToggled}
             />

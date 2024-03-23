@@ -29,9 +29,7 @@
     "closeLaptop": "Close and turn off the laptop",
     "informationDialog": {
       "title": "Information:",
-      "subTitle": "In this 3D world, feel free to explore interact with the objects and know more about my career as a software developer.",
-      "actionsTitle": "Actions available",
-      "actions": "Rotation, zoom in / zoom out, clicking on the interactive elements, such as (laptop, tooltips, icons, buttons) and navigate the website displayed in the laptop screen",
+      "subTitle": "In this 3D world, the user can rotate, zoom and interact with environment objects in order to know more about me and my career as a software developer. ",
       "enjoy": "Enjoy and feel free to contact me.",
       "close": "Close"
     }

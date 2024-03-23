@@ -28,11 +28,11 @@ export const WorldComponent = ({
 
     return (
       <section
-        className={`flex text-black flex-col gap-y-4 items-center justify-center text-center justify-items-center text-sm`}
+        className={`flex flex-col gap-y-4 items-center justify-center text-center justify-items-center text-sm text-gray-500`}
       >
         <LoaderIcon />
         <strong>
-          <h1 className={"text-xl"}>Loading experience... </h1>
+          <h1 className={"text-xl"}>Loading environment... </h1>
         </strong>
         <article className={"grid text-md mb-1 text-center"}>
           <span>
