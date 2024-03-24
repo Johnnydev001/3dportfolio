@@ -131,6 +131,7 @@ export const NavbarComponent = ({
         <li className="flex justify-items-center justify-center">
           {nav && (
             <button
+              title={"Menu"}
               onClick={handleNav}
               className="text-black stroke-black"
               aria-label={"menu-icon"}

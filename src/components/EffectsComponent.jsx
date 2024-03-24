@@ -1,4 +1,4 @@
-import { BakeShadows, Environment } from "@react-three/drei";
+import { BakeShadows, ContactShadows, Environment } from "@react-three/drei";
 import { Bloom, EffectComposer } from "@react-three/postprocessing";
 
 export const EffectsComponent = ({

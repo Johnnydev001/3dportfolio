@@ -1,32 +1,19 @@
-import { Canvas } from "@react-three/fiber";
 import { FooterComponent } from "./FooterComponent.jsx";
 
-import React, {
-  Suspense,
-  useCallback,
-  useEffect,
-  useReducer,
-  useRef,
-  useState,
-  lazy,
-} from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useProgress, Stage } from "@react-three/drei";
 import { HeaderComponent } from "./HeaderComponent.jsx";
 import { useSpring } from "@react-spring/three";
-import { initialState, reducer } from "../state/reducer.js";
-import { InformationIcon } from "@components/icons/InformationIcon.jsx";
 import { WorldComponent } from "@components/WorldComponent.jsx";
-import { WebsiteComponent } from "@components/WebsiteComponent.jsx";
-export const CanvasComponent = () => {
-  const [startWorldExperience, setStartWorldExperience] = useState(false);
-  const [startWebsiteExperience, setStartWebsiteExperience] = useState(false);
+import { initialState } from "../state/reducer.js";
+export const CanvasComponent = (props) => {
+  const { state = initialState, dispatch } = props;
   const [displayInformationDialog, setDisplayInformationDialog] =
     useState(false);
 
   const [adjustCamera, setAdjustCamera] = useState(false);
   const [maxPolarAngle, setMaxPolarAngle] = useState(Math.PI / 2.5);
 
-  const [state, dispatch] = useReducer(reducer, initialState);
   const cameraControlsRef = useRef();
   const { progress, errors, loaded } = useProgress();
   const [springs, api] = useSpring(
@@ -71,26 +58,6 @@ export const CanvasComponent = () => {
         break;
       }
 
-      case "worldExperienceStart": {
-        setMaxPolarAngle(Math.PI / 2.5);
-
-        setStartWebsiteExperience(false);
-        setStartWorldExperience(true);
-        break;
-      }
-
-      case "websiteExperienceStart": {
-        if (
-          event.code === "Enter" ||
-          event.code === "NumpadEnter" ||
-          event.type === "click"
-        ) {
-          setStartWorldExperience(false);
-          setStartWebsiteExperience(true);
-        }
-        break;
-      }
-
       case "toggleInformation": {
         setDisplayInformationDialog(!displayInformationDialog);
         break;
@@ -99,63 +66,6 @@ export const CanvasComponent = () => {
         break;
     }
   }, []);
-
-  const renderIntroSection = () => {
-    return (
-      <section
-        className={
-          "text-md grid grid-rows-[10rem_16rem]  text-center justify-items-center items-center"
-        }
-      >
-        <a href={"/"}>
-          <img
-            className={"w-72"}
-            src={"../../public/imgs/logoBlack.svg"}
-            alt={"João Saraiva"}
-          />
-        </a>
-
-        <div
-          className={"grid items-center justify-center justify-items-center"}
-        >
-          <div className={"grid text-center"}>
-            <h3 className={"text-xl "}>Welcome to my web portfolio.</h3>
-            <h3 className={"text-md text-center font-thin text-gray-500"}>
-              Please choose one option:
-            </h3>
-          </div>
-          <div className="mt-8 flex xs:space-x-2 sm:space-x-2 md:space-x-4 lg:space-x-6 justify-items-center items-center justify-center my-6">
-            <button
-              title="A 3D environment of a small workplace, where the user can interact with several objects (requires some GPU usage and better viewed in a PC)."
-              onClick={(event) =>
-                handleEventListeners(event, "worldExperienceStart")
-              }
-              aria-label={"begin-experience-button-3d-world"}
-              className={
-                " rounded-lg hover:opacity-100 hover:bg-[#004aad] bg-[#066ffa] px-4 py-1 animate-pulse hover:animate-none  border-[1px] border-black text-lg shadow-2xl mx-auto text-white"
-              }
-            >
-              3D World
-            </button>
-
-            <button
-              title="A regular responsive website portfolio."
-              onClick={(event) =>
-                handleEventListeners(event, "websiteExperienceStart")
-              }
-              aria-label={"begin-experience-button-website"}
-              className={
-                "rounded-lg hover:opacity-100 hover:bg-[#004aad] bg-[#066ffa] px-4 py-1 animate-pulse hover:animate-none  border-[1px] border-black text-lg shadow-2xl mx-auto  text-white"
-              }
-            >
-              Website
-            </button>
-          </div>
-          <h4 className={"text-lg text-gray-600"}>Enjoy!</h4>
-        </div>
-      </section>
-    );
-  };
 
   useEffect(() => {
     api.start({
@@ -207,47 +117,31 @@ export const CanvasComponent = () => {
   });
   return (
     <section
-      className={`z-10 relative xs:w-screen overflow-hidden w-full h-full bg-gradient-radial ${
+      className={`h-screen z-10 relative xs:w-screen overflow-hidden w-full  ${
         state.isNightModeToggled
-          ? "from-[#517fa4] to-[#243949]"
-          : "from-[#ffffff] to-[#3b4852]"
+          ? " bg-gradient-radial from-[#517fa4] to-[#243949]"
+          : " bg-gradient-radial from-[#ffffff] to-[#3b4852]"
       }`}
     >
-      {startWorldExperience && !startWebsiteExperience ? (
-        <>
-          <HeaderComponent isNightToggleIconClick={state.isNightModeToggled} />
-          <main className="relative overflow-hidden xs:w-[844px] xs:h-[844px] md:h-full lg:h-full xl:h-full md:w-full lg:w-full xl:w-full ">
-            <WorldComponent
-              state={state}
-              cameraControlsRef={cameraControlsRef}
-              springs={springs}
-              api={api}
-              dispatch={dispatch}
-              setAdjustCamera={setAdjustCamera}
-              maxPolarAngle={maxPolarAngle}
-              setMaxPolarAngle={setMaxPolarAngle}
-              errors={errors}
-              loaded={loaded}
-              progress={progress}
-            />
-          </main>
-          <footer className="flex justify-center px-28 gap-4 items-center  font-normal z-[100000000] fixed -bottom-1 w-full h-10 xs:text-xs sm:text-sm md:text-md lg:text-md ">
-            <FooterComponent
-              isNightToggleIconClick={state.isNightModeToggled}
-            />
-          </footer>
-        </>
-      ) : !startWorldExperience && startWebsiteExperience ? (
-        <WebsiteComponent state={state} />
-      ) : (
-        <section
-          className={
-            "absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 "
-          }
-        >
-          {renderIntroSection()}
-        </section>
-      )}
+      <HeaderComponent isNightToggleIconClick={state.isNightModeToggled} />
+      <main className="relative overflow-hidden xs:w-[844px] xs:h-[844px] md:h-full lg:h-full xl:h-full md:w-full lg:w-full xl:w-full ">
+        <WorldComponent
+          state={state}
+          cameraControlsRef={cameraControlsRef}
+          springs={springs}
+          api={api}
+          dispatch={dispatch}
+          setAdjustCamera={setAdjustCamera}
+          maxPolarAngle={maxPolarAngle}
+          setMaxPolarAngle={setMaxPolarAngle}
+          errors={errors}
+          loaded={loaded}
+          progress={progress}
+        />
+      </main>
+      <footer className="flex justify-center px-28 gap-4 items-center  font-normal z-[100000000] fixed -bottom-1 w-full h-10 xs:text-xs sm:text-sm md:text-md lg:text-md ">
+        <FooterComponent isNightToggleIconClick={state.isNightModeToggled} />
+      </footer>
     </section>
   );
 };

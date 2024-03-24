@@ -6,18 +6,18 @@ import { AboutComponent } from "@components/AboutComponent.jsx";
 
 export const WebsiteComponent = ({ state }) => {
   return (
-    <section>
+    <>
       <HeaderComponent
         isNightToggleIconClick={state.isNightModeToggled}
-        isWebsite={true}
+        isWebsite={false}
       />
-      <main className="relative overflow-hidden xs:w-[844px] xs:h-[844px] md:h-full lg:h-full xl:h-full md:w-full lg:w-full xl:w-full bg-slate-800 ">
+      <main className="overflow-x-hidden xs:w-[844px] xs:h-[844px] md:h-full lg:h-full xl:h-full md:w-full lg:w-full xl:w-full bg-slate-900 ">
         <HeroComponent />
         <AboutComponent />
       </main>
-      {/*<aside className="flex justify-center px-28 gap-4 items-center  font-normal z-10 fixed -bottom-1 w-full h-10 xs:text-xs sm:text-sm md:text-md lg:text-md ">*/}
-      {/*  <FooterComponent isNightToggleIconClick={state.isNightModeToggled} />*/}
-      {/*</aside>*/}
-    </section>
+      <div className={"bg-slate-900"}>
+        <FooterComponent isNightToggleIconClick={state.isNightModeToggled} />
+      </div>
+    </>
   );
 };

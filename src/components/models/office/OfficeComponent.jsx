@@ -27,6 +27,9 @@ import { linkedInUrl, githubUrl, twitterUrl } from "src/constants";
 import { EmailIcon } from "@components/icons/EmailIcon.jsx";
 import { useTranslation } from "react-i18next";
 import { Vector3 } from "three";
+import { WebsiteComponent } from "@components/WebsiteComponent.jsx";
+import { AboutComponent } from "@components/AboutComponent.jsx";
+import HeroComponent from "@components/HeroComponent.jsx";
 
 export function OfficeComponent({
   cameraControlsRef,
@@ -43,6 +46,7 @@ export function OfficeComponent({
   const groupRef = useRef();
   const { viewport } = useThree();
 
+  const [isCameraControlsEnabled, setIsCameraControlsEnabled] = useState(true);
   const [display3DText, setDisplay3DText] = useState(false);
   const [modelScale, setModelScale] = useState([20, 20, 20]);
   const [targetSize] = useState(viewport.aspect * 10);
@@ -177,12 +181,40 @@ export function OfficeComponent({
 
   const renderLaptopContent = () => {
     return (
-      <aside className={`p-4 grid space-y-4 text-center justify-center`}>
-        <p className={"text-md font-thin mx-auto"}>asdas</p>
-        <article className={"flex items-center justify-center pb-2 space-x-1"}>
-          adasdasdad
-        </article>
-      </aside>
+      <div
+        className={"rounded-xl  select-text max-h-[1200px] overflow-y-auto"}
+        onScrollCapture={(e) => {
+          setIsCameraControlsEnabled(false);
+        }}
+        onScroll={(e) => {
+          setIsCameraControlsEnabled(false);
+        }}
+        onPointerOver={() => {
+          setIsCameraControlsEnabled(false);
+          dispatch({ type: "laptopHoverAction" });
+        }}
+        onPointerOut={() => {
+          setIsCameraControlsEnabled(true);
+          dispatch({ type: "laptopNotHoverAction" });
+        }}
+        onPointerUp={(e) => {
+          e.stopPropagation();
+          setIsCameraControlsEnabled(true);
+        }}
+        onPointerDown={(e) => {
+          e.stopPropagation();
+          setIsCameraControlsEnabled(false);
+        }}
+        onPointerEnter={(e) => {
+          e.stopPropagation();
+          setIsCameraControlsEnabled(false);
+        }}
+      >
+        <HeroComponent />
+        <AboutComponent />
+        <HeroComponent />
+        <AboutComponent />
+      </div>
     );
   };
 
@@ -225,7 +257,7 @@ export function OfficeComponent({
         ref={cameraControlsRef}
         polarRotateSpeed={0.5}
         azimuthRotateSpeed={0.5}
-        enabled={true}
+        enabled={isCameraControlsEnabled}
         maxPolarAngle={maxPolarAngle}
         minPolarAngle={0.5}
         dollySpeed={0.5}
@@ -616,43 +648,35 @@ export function OfficeComponent({
               geometry={nodes.Cube002.geometry}
               material={materials.Laptopscreen}
             >
-              {state.laptop.open ? (
-                <>
-                  <rectAreaLight
-                    color={"white"}
-                    intensity={state.isNightModeToggled ? 70 : 25}
-                    position={[0, 0, 0]}
-                    rotation={[0.5, 0, 0]}
-                    width={10}
-                    height={3.5}
-                  />
-                  <Html
-                    center
-                    position={[-0.0425, 2, -1]}
-                    scale={[0.5, 0.5, 0.1]}
-                    transform
-                    occlude="raycast"
-                    rotation={[1.5, 3.14, 3.14]}
-                    onPointerOver={() =>
-                      dispatch({ type: "laptopHoverAction" })
-                    }
-                    onPointerOut={() =>
-                      dispatch({ type: "laptopNotHoverAction" })
-                    }
-                  >
-                    {renderLaptopContent()}
-                  </Html>
-                </>
-              ) : (
-                <meshBasicMaterial color={"black"} />
-              )}
+              <>
+                <rectAreaLight
+                  color={"white"}
+                  intensity={state.isNightModeToggled ? 70 : 25}
+                  position={[0, 0, 0]}
+                  rotation={[0.5, 0, 0]}
+                  width={10}
+                  height={3.5}
+                />
+                <Html
+                  className={"border-none overflow-y-auto"}
+                  position={[-0.0425, 2, -0.95]}
+                  scale={[0.062, 0.063, 0.1]}
+                  transform
+                  occlude={"raycast"}
+                  rotation={[1.5, 3.14, 3.14]}
+                  as={"section"}
+                >
+                  {renderLaptopContent()}
+                </Html>
+              </>
+              )
             </mesh>
             <mesh
               castShadow
               receiveShadow
               geometry={nodes.Cube002_1.geometry}
               material={materials.laptopbody}
-            ></mesh>
+            />
           </a.group>
         </group>
 
