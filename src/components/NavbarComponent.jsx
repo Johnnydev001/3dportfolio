@@ -52,22 +52,18 @@ export const NavbarComponent = ({
       className="xs:max-w-[1240px] mx-auto text-white lg:text-lg xl:text-xl md:text-md sm:text-sm xs:text-xs font-normal top-0 w-full h-12 flex justify-between gap-4 items-center z-50 absolute backdrop-filter pt-14 px-20"
       id="navbar"
     >
-      <h1
+      <a
         ref={(el) => (logoRef = el)}
-        className=" xs:text-xl sm:text-2xl md:text-3xl font-bold xs:text-center xs:justify-self-center xs:justify-center"
+        className="xs:hidden xs:invisible uppercase col-start-1 col-end-2   p-1"
+        href="/"
+        title="Logo"
       >
-        <a
-          className="uppercase text-white lg:text-xl xl:text-xl md:text-md sm:text-sm xs:text-xs font-normal text-center col-start-1 col-end-2   p-1"
-          href="/"
-          title="Logo"
-        >
-          <img
-            className={"w-36 rounded-full"}
-            src={"../../public/imgs/logoWhite.svg"}
-            alt={"João Saraiva"}
-          />
-        </a>
-      </h1>
+        <img
+          className={"w-36 rounded-full"}
+          src={"../../public/imgs/logoWhite.svg"}
+          alt={"João Saraiva"}
+        />
+      </a>
 
       <ul
         ref={(el) => (itemsRef = el)}

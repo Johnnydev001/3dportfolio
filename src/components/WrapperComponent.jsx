@@ -77,7 +77,7 @@ export const WrapperComponent = () => {
                 " text-white hover:bg-[#066ffa] bg-[#004aad] transition duration-700 ease-in-out hover:scale-[1.05] hover:shadow-xl  rounded-md font-medium  text-lg px-4 py-1 animate-pulse hover:animate-none"
               }
             >
-              Website
+              Web page
             </button>
           </div>
           <h4 className={"text-lg text-gray-600"}>Enjoy!</h4>

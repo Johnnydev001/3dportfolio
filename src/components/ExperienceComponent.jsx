@@ -1,24 +1,6 @@
 import { useState } from "react";
 
 export const ExperienceComponent = () => {
-  const [displayOption, setDisplayOption] = useState("companies");
-  const handleOptionClick = (event, actionName) => {
-    event.preventDefault();
-    switch (actionName) {
-      case "companies": {
-        setDisplayOption("companies");
-        break;
-      }
-      case "skills": {
-        setDisplayOption("skills");
-        break;
-      }
-      default: {
-        setDisplayOption("companies");
-        break;
-      }
-    }
-  };
   return (
     <section
       id="experience"
@@ -28,177 +10,169 @@ export const ExperienceComponent = () => {
     >
       <section className="max-w-[1240px] mx-auto px-4 md:grid  sm:grid  xs:gap-y-2 sm:gap-y-5 md:gap-y-10 lg:gap-y-10 ">
         <div className="flex flex-col justify-start  xs:text-center sm:text-center md:text-center lg:text-center mx-auto  ">
-          <h3 className=" lg:text-4xl md:text-3xl sm:text-2xl text-xl uppercase text-white py-2 border-b-2 border-b-[#ffbd59] pb-2">
+          <h3 className=" lg:text-4xl md:text-3xl sm:text-2xl text-xl uppercase text-white py-2 border-b-2 border-b-[#ffbd59] mb-2">
             Experience
           </h3>
         </div>
 
-        <ul
+        <section
           className={
-            "flex gap-x-28 text-gray-300 justify-evenly mx-auto space-x-[10rem] text-xl mb-20"
+            "grid grid-rows-4  gap-10 xs:grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2"
           }
         >
-          <li
-            className={`${displayOption === "companies" ? "border-b-2 border-b-[#ffbd59] pb-2" : ""}`}
-            onClick={(e) => handleOptionClick(e, "companies")}
-          >
-            <button>Companies & Projects </button>
-          </li>
-          <li
-            className={`${displayOption === "skills" ? "border-b-2 border-b-[#ffbd59]" : ""}`}
-            onClick={(e) => handleOptionClick(e, "skills")}
-          >
-            <button>Skills</button>
-          </li>
-        </ul>
-
-        {displayOption === "companies" ? (
-          <>
-            <ul className="max-w-[1240px] mx-auto px-4 md:grid md:grid-cols-2 sm:grid sm:grid-cols-2 xs:gap-x-0 sm:gap-x-0 ">
-              <div className="grid space-y-2 xs:text-center sm:text-center md:text-left lg:text-left mx-auto items-center content-center ">
-                <div>
-                  <h4 className="lg:text-2xl md:text-xl sm:text-lg text-lg text-[#ffbd59] py-2 uppercase">
-                    Diconium Digital Solutions
-                  </h4>
-                  <h5 className="lg:text-2xl md:text-xl sm:text-lg text-lg text-white py-2 ">
-                    Frontend developer
-                  </h5>
-                </div>
-                <span className="text-gray-400 font-thin md:text-xl sm:text-xl xs:text-md  text-md grid gap-2 items-left xs:text-center sm:text-center md:text-left lg:text-left ">
-                  Working in both internal and client projects.
-                </span>
+          <ul className="max-w-lg  p-4 grid bg-gray-800/60 rounded-lg  transition duration-700 ease-in-out hover:scale-[1.05]">
+            <div className="grid space-y-2 xs:text-center sm:text-center md:text-left lg:text-left mx-auto items-center content-center ">
+              <div>
+                <h4 className="lg:text-2xl md:text-xl sm:text-lg text-lg text-[#ffbd59] py-2 uppercase">
+                  Diconium Digital Solutions
+                </h4>
+                <h5 className="lg:text-2xl md:text-xl sm:text-lg text-lg text-white py-2 ">
+                  Frontend developer
+                </h5>
               </div>
 
-              <ul className="flex gap-3 my-8 md:my-12 flex-wrap justify-center px-4 md:px-8 max-w-lg ">
-                <li className="px-2 py-1 md:text-4xl text-[#ffbd59] rounded-lg   ">
+              <div className="text-gray-400 font-thin md:text-lg sm:text-md xs:text-sm  text-sm grid gap-2 items-left xs:text-center sm:text-center md:text-left lg:text-left ">
+                Working in both internal and client projects. Developing good
+                quality code, unit testing, version control, handling
+                deployments. Following the best practices and guidelines for
+                code creation.
+              </div>
+
+              <ul className="flex gap-3 flex-wrap justify-left items-center text-xs max-w-md pt-4">
+                <li className="px-2 py-1 rounded-lg bg-gray-200 text-gray-700   ">
                   React Typescript
                 </li>
-                <li className="px-2 py-1 md:text-md text-[#066ffa] content-center  ">
+                <li className="px-2 py-1 rounded-lg bg-gray-200 text-gray-700 content-center  ">
                   Angular / SAP Spartacus
                 </li>
-                <li className="px-2 py-1 md:text-3xl text-[#ffbd59]  ">
+                <li className="px-2 py-1  rounded-lg bg-gray-200 text-gray-700  ">
                   Three JS
                 </li>
 
-                <li className="px-2 py-1 md:text-lg text-[#066ffa]  ">AEM</li>
+                <li className="px-2 py-1 rounded-lg bg-gray-200 text-gray-700  ">
+                  AEM
+                </li>
 
-                <li className="px-2 py-1 md:text-lg  text-white  ">Blender</li>
+                <li className="px-2 py-1 rounded-lg bg-gray-200 text-gray-700  ">
+                  Blender
+                </li>
 
-                <li className="px-2 py-1 md:text-2xl text-[#ffbd59]  ">SCSS</li>
+                <li className="px-2 py-1 rounded-lg  bg-gray-200 text-gray-700  ">
+                  SCSS
+                </li>
 
-                <li className="px-2 py-1 md:text-2xl text-blue-500  ">
+                <li className="px-2 py-1 rounded-lg  bg-gray-200 text-gray-700 ">
                   Scrum & Kanban
                 </li>
-                <li className="px-2 py-1 md:text-lg  text-[#066ffa]  ">
+                <li className="px-2 py-1 rounded-lg bg-gray-200 text-gray-700  ">
                   Kotlin
                 </li>
-                <li className="px-2 py-1 md:text-lg  text-[#004aad]  ">
+                <li className="px-2 py-1 rounded-lg bg-gray-200 text-gray-700 ">
                   Docker
                 </li>
-                <li className="px-2 py-1 md:text-2xl  text-white  ">Redux</li>
-              </ul>
-            </ul>
-
-            <ul className="max-w-[1240px] mx-auto px-4 md:grid md:grid-cols-2 sm:grid sm:grid-cols-2 xs:gap-x-0 sm:gap-x-0 ">
-              <div className="grid space-y-2 xs:text-center sm:text-center md:text-left lg:text-left mx-auto items-center content-center ">
-                <div>
-                  <h4 className="lg:text-2xl md:text-xl sm:text-lg text-lg text-[#ffbd59] py-2 uppercase">
-                    Capgemini Engineering
-                  </h4>
-                  <h5 className="lg:text-2xl md:text-xl sm:text-lg text-lg text-white py-2 ">
-                    Full-stack developer
-                  </h5>
-                </div>
-                <span className="text-gray-400 font-thin md:text-xl sm:text-xl xs:text-md  text-md grid gap-2 items-left xs:text-center sm:text-center md:text-left lg:text-left ">
-                  - Working in both internal and client projects.
-                </span>
-              </div>
-
-              <ul className="flex gap-3 my-8 md:my-12 flex-wrap justify-center px-4 md:px-8 max-w-lg ">
-                <li className="px-2 py-1 md:text-md text-[#066ffa] content-center  select-none ">
-                  iOS Swift
-                </li>
-                <li className="px-2 py-1 md:text-lg text-[#004aad] select-none ">
+                <li className="px-2 py-1 rounded-lg bg-gray-200 text-gray-700 ">
                   Redux
                 </li>
-                <li className="px-2 py-1 md:text-4xl text-[#ffbd59] rounded-lg   select-none ">
+              </ul>
+            </div>
+          </ul>
+
+          <ul className="max-w-lg  p-4 grid bg-gray-800/60 rounded-lg transition duration-700 ease-in-out hover:scale-[1.05]">
+            <div className="grid space-y-4 xs:text-center sm:text-center md:text-left lg:text-left mx-auto items-center content-center ">
+              <div>
+                <h4 className="lg:text-2xl md:text-xl sm:text-lg text-lg text-[#ffbd59] py-2 uppercase">
+                  Capgemini Engineering
+                </h4>
+                <h5 className="lg:text-2xl md:text-xl sm:text-lg text-lg text-white py-2 ">
+                  Full-stack developer
+                </h5>
+              </div>
+              <div className="text-gray-400 font-thin md:text-xl sm:text-xl xs:text-md  text-md grid gap-2 items-left xs:text-center sm:text-center md:text-left lg:text-left ">
+                Working in several projects with state of the art technologies.
+              </div>
+
+              <ul className="flex gap-3 flex-wrap justify-left items-center text-xs max-w-xs pt-4">
+                <li className="px-2 py-1 rounded-lg bg-gray-200 text-gray-700   ">
+                  iOS Swift
+                </li>
+                <li className="px-2 py-1 rounded-lg bg-gray-200 text-gray-700 content-center  ">
+                  Redux
+                </li>
+                <li className="px-2 py-1  rounded-lg bg-gray-200 text-gray-700  ">
                   Angular
                 </li>
 
-                <li className="px-2 py-1 md:text-3xl text-[#ffbd59]   select-none">
+                <li className="px-2 py-1 rounded-lg bg-gray-200 text-gray-700  ">
                   Node JS
                 </li>
               </ul>
-            </ul>
+            </div>
+          </ul>
 
-            <ul className="max-w-[1240px] mx-auto px-4 md:grid md:grid-cols-2 sm:grid sm:grid-cols-2 xs:gap-x-0 sm:gap-x-0 ">
-              <div className="grid space-y-2 xs:text-center sm:text-center md:text-left lg:text-left mx-auto items-center content-center ">
-                <div>
-                  <h4 className="lg:text-2xl md:text-xl sm:text-lg text-lg text-[#ffbd59] py-2 uppercase">
-                    Client Web Portfolio
-                  </h4>
-                  <h5 className="lg:text-2xl md:text-xl sm:text-lg text-lg text-white py-2 ">
-                    Frontend developer
-                  </h5>
-                </div>
-                <span className="text-gray-400 font-thin md:text-xl sm:text-xl xs:text-md  text-md grid gap-2 items-left xs:text-center sm:text-center md:text-left lg:text-left ">
-                  - Analysed/Estimated, designed, developed and deployed the
-                  whole website.
-                </span>
+          <ul className="max-w-lg  p-4 grid bg-gray-800/60 rounded-lg transition duration-700 ease-in-out hover:scale-[1.05]">
+            <div className="grid space-y-4 xs:text-center sm:text-center md:text-left lg:text-left mx-auto items-center content-center ">
+              <div>
+                <h4 className="lg:text-2xl md:text-xl sm:text-lg text-lg text-[#ffbd59] py-2 uppercase">
+                  Client Web Portfolio
+                </h4>
+                <h5 className="lg:text-2xl md:text-xl sm:text-lg text-lg text-white py-2 ">
+                  Frontend developer
+                </h5>
+              </div>
+              <div className="text-gray-400 font-thin md:text-xl sm:text-xl xs:text-md  text-md grid gap-2 items-left xs:text-center sm:text-center md:text-left lg:text-left ">
+                Analysed the requirements, estimated the core functionalities,
+                designed the layout, developed and deployed the whole website.
               </div>
 
-              <ul className="flex gap-3 my-8 md:my-12 flex-wrap justify-center px-4 md:px-8 max-w-lg ">
-                <li className="px-2 py-1 md:text-md text-[#066ffa] content-center  select-none ">
+              <ul className="flex gap-3 flex-wrap justify-left items-center text-xs max-w-sm pt-4">
+                <li className="px-2 py-1 rounded-lg bg-gray-200 text-gray-700   ">
                   Vite JS
                 </li>
-                <li className="px-2 py-1 md:text-4xl text-[#ffbd59] rounded-lg   select-none ">
+                <li className="px-2 py-1 rounded-lg bg-gray-200 text-gray-700 content-center  ">
                   React
                 </li>
-
-                <li className="px-2 py-1 md:text-3xl text-[#ffbd59]   select-none">
+                <li className="px-2 py-1  rounded-lg bg-gray-200 text-gray-700  ">
                   Tailwind CSS
                 </li>
               </ul>
-            </ul>
+            </div>
+          </ul>
 
-            <ul className="max-w-[1240px] mx-auto px-4 md:grid md:grid-cols-2 sm:grid sm:grid-cols-2 xs:gap-x-0 sm:gap-x-0 ">
-              <div className="grid space-y-2 xs:text-center sm:text-center md:text-left lg:text-left mx-auto items-center content-center ">
-                <div>
-                  <h4 className="lg:text-2xl md:text-xl sm:text-lg text-lg text-[#ffbd59] py-2 uppercase">
-                    Client Internal Management Web Application
-                  </h4>
-                  <h5 className="lg:text-2xl md:text-xl sm:text-lg text-lg text-white py-2 ">
-                    Full-stack developer
-                  </h5>
-                </div>
-                <span className="text-gray-400 font-thin md:text-xl sm:text-xl xs:text-md  text-md grid gap-2 items-left xs:text-center sm:text-center md:text-left lg:text-left ">
-                  - Analysed/Estimated, designed, developed and deployed the
-                  whole website.
-                </span>
+          <ul className="max-w-lg  p-4 grid bg-gray-800/60 rounded-lg transition duration-700 ease-in-out hover:scale-[1.05]">
+            <div className="grid space-y-4 xs:text-center sm:text-center md:text-left lg:text-left mx-auto items-center content-center ">
+              <div>
+                <h4 className="lg:text-2xl md:text-xl sm:text-lg text-lg text-[#ffbd59] py-2 uppercase">
+                  Client Web Application
+                </h4>
+                <h5 className="lg:text-2xl md:text-xl sm:text-lg text-lg text-white py-2 ">
+                  Frontend developer
+                </h5>
+              </div>
+              <div className="text-gray-400 font-thin md:text-xl sm:text-xl xs:text-md  text-md grid gap-2 items-left xs:text-center sm:text-center md:text-left lg:text-left ">
+                Analysed the client's needs and developed a well structured and
+                efficient solution.
               </div>
 
-              <ul className="flex gap-3 my-8 md:my-12 flex-wrap justify-center px-4 md:px-8 max-w-lg ">
-                <li className="px-2 py-1 md:text-4xl text-[#ffbd59] rounded-lg   select-none ">
+              <ul className="flex gap-3 flex-wrap justify-left items-center text-xs max-w-md pt-4">
+                <li className="px-2 py-1 rounded-lg bg-gray-200 text-gray-700   ">
                   React / Next JS
                 </li>
-                <li className="px-2 py-1 md:text-md text-[#066ffa] content-center  select-none ">
+                <li className="px-2 py-1 rounded-lg bg-gray-200 text-gray-700 content-center  ">
                   Material UI & Tailwind CSS
                 </li>
-                <li className="px-2 py-1 md:text-3xl text-[#ffbd59]   select-none">
+                <li className="px-2 py-1  rounded-lg bg-gray-200 text-gray-700  ">
                   Mongo DB
                 </li>
-                <li className="px-2 py-1 md:text-3xl text-[#ffbd59]   select-none">
+                <li className="px-2 py-1  rounded-lg bg-gray-200 text-gray-700  ">
                   Typescript
                 </li>
-                <li className="px-2 py-1 md:text-3xl text-[#ffbd59]   select-none">
+                <li className="px-2 py-1  rounded-lg bg-gray-200 text-gray-700  ">
                   AWS
                 </li>
               </ul>
-            </ul>
-          </>
-        ) : (
-          <section></section>
-        )}
+            </div>
+          </ul>
+        </section>
       </section>
     </section>
   );
