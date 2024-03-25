@@ -63,7 +63,7 @@ export const WrapperComponent = () => {
               onClick={(event) => handleClick(event, "worldExperienceStart")}
               aria-label={"begin-experience-button-3d-world"}
               className={
-                " rounded-md hover:opacity-100 hover:bg-[#004aad] bg-[#066ffa] px-4 py-1 animate-pulse hover:animate-none  border-[1px] border-black text-lg shadow-2xl mx-auto text-white"
+                " text-white hover:bg-[#066ffa] bg-[#004aad] transition duration-700 ease-in-out hover:scale-[1.05] hover:shadow-xl  rounded-md font-medium  text-lg px-4 py-1 animate-pulse hover:animate-none"
               }
             >
               3D World
@@ -74,7 +74,7 @@ export const WrapperComponent = () => {
               onClick={(event) => handleClick(event, "websiteExperienceStart")}
               aria-label={"begin-experience-button-website"}
               className={
-                "rounded-md hover:opacity-100 hover:bg-[#004aad] bg-[#066ffa] px-4 py-1 animate-pulse hover:animate-none  border-[1px] border-black text-lg shadow-2xl mx-auto  text-white"
+                " text-white hover:bg-[#066ffa] bg-[#004aad] transition duration-700 ease-in-out hover:scale-[1.05] hover:shadow-xl  rounded-md font-medium  text-lg px-4 py-1 animate-pulse hover:animate-none"
               }
             >
               Website

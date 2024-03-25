@@ -73,7 +73,7 @@ export const NavbarComponent = ({
         ref={(el) => (itemsRef = el)}
         className="hidden md:flex items-center text-lg gap-10  align-middle  rounded-full p-1 "
       >
-        <li className=" uppercase hover:border-b-[1px] hover:border-white  font-normal ">
+        <li className=" uppercase hover:border-b-2 hover:border-[#ffbd59] font-normal ">
           <a
             title="About"
             onClick={(event) => handleClick(event, "toggleAboutClick")}
@@ -81,7 +81,7 @@ export const NavbarComponent = ({
             {t("navbar.about")}
           </a>
         </li>
-        <li className="  uppercase hover:border-b-[1px] hover:border-white  font-normal ">
+        <li className="  uppercase hover:border-b-2 hover:border-[#ffbd59]  font-normal ">
           <a
             title="Experience"
             onClick={(event) => handleClick(event, "toggleExperienceClick")}
@@ -95,7 +95,7 @@ export const NavbarComponent = ({
             title={"language"}
             onChange={handleLanguageChange}
             aria-label={"language-picker"}
-            className="p-2 bg-transparent hover:border-b-[1px]"
+            className="p-2 bg-transparent hover:border-b-2 hover:border-[#ffbd59]"
           >
             <option className="p-2  " value="en">
               {t("navbar.english")}
@@ -141,7 +141,7 @@ export const NavbarComponent = ({
           )}
         </li>
 
-        <li className="-rotate-90 uppercase hover:border-b-[1px] hover:border-black font-normal text-center">
+        <li className="-rotate-90 uppercase hover:border-b-2 hover:border-[#ffbd59] font-normal text-center">
           <a
             aria-label={"about-icon"}
             title="About"
@@ -150,7 +150,7 @@ export const NavbarComponent = ({
             {t("navbar.about")}
           </a>
         </li>
-        <li className="-rotate-90 uppercase hover:border-b-[1px] hover:border-black  font-normal text-center">
+        <li className="-rotate-90 uppercase hover:border-b-2 hover:border-[#ffbd59]  font-normal text-center">
           <a
             aria-label={"experience-icon"}
             title="Experience"
@@ -160,7 +160,7 @@ export const NavbarComponent = ({
           </a>
         </li>
 
-        <li className="-rotate-90 uppercase hover:border-b-[1px] hover:border-black font-normal text-center">
+        <li className="-rotate-90 uppercase hover:border-b-2 hover:border-[#ffbd59] font-normal text-center">
           <select
             title={"language"}
             onChange={handleLanguageChange}

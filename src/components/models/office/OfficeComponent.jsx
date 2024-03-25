@@ -648,28 +648,31 @@ export function OfficeComponent({
               geometry={nodes.Cube002.geometry}
               material={materials.Laptopscreen}
             >
-              <>
-                <rectAreaLight
-                  color={"white"}
-                  intensity={state.isNightModeToggled ? 70 : 25}
-                  position={[0, 0, 0]}
-                  rotation={[0.5, 0, 0]}
-                  width={10}
-                  height={3.5}
-                />
-                <Html
-                  className={"border-none overflow-y-auto"}
-                  position={[-0.0425, 2, -0.95]}
-                  scale={[0.062, 0.063, 0.1]}
-                  transform
-                  occlude={"raycast"}
-                  rotation={[1.5, 3.14, 3.14]}
-                  as={"section"}
-                >
-                  {renderLaptopContent()}
-                </Html>
-              </>
-              )
+              {state.laptop.open ? (
+                <>
+                  <rectAreaLight
+                    color={"white"}
+                    intensity={state.isNightModeToggled ? 70 : 25}
+                    position={[0, 0, 0]}
+                    rotation={[0.5, 0, 0]}
+                    width={10}
+                    height={3.5}
+                  />
+                  <Html
+                    className={"border-none overflow-y-auto"}
+                    position={[-0.0425, 2, -0.95]}
+                    scale={[0.062, 0.063, 0.1]}
+                    transform
+                    occlude={"raycast"}
+                    rotation={[1.5, 3.14, 3.14]}
+                    as={"section"}
+                  >
+                    {renderLaptopContent()}
+                  </Html>
+                </>
+              ) : (
+                <meshBasicMaterial color={"black"} />
+              )}
             </mesh>
             <mesh
               castShadow

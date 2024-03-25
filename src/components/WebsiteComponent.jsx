@@ -3,6 +3,7 @@ import { FooterComponent } from "@components/FooterComponent.jsx";
 import React from "react";
 import HeroComponent from "@components/HeroComponent.jsx";
 import { AboutComponent } from "@components/AboutComponent.jsx";
+import { ExperienceComponent } from "@components/ExperienceComponent.jsx";
 
 export const WebsiteComponent = ({ state }) => {
   return (
@@ -14,6 +15,7 @@ export const WebsiteComponent = ({ state }) => {
       <main className="overflow-x-hidden xs:w-[844px] xs:h-[844px] md:h-full lg:h-full xl:h-full md:w-full lg:w-full xl:w-full bg-slate-900 ">
         <HeroComponent />
         <AboutComponent />
+        <ExperienceComponent />
       </main>
       <div className={"bg-slate-900"}>
         <FooterComponent isNightToggleIconClick={state.isNightModeToggled} />
