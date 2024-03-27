@@ -26,8 +26,6 @@ import { GitHubIcon } from "@components/icons/GitHubIcon.jsx";
 import { linkedInUrl, githubUrl, twitterUrl } from "src/constants";
 import { EmailIcon } from "@components/icons/EmailIcon.jsx";
 import { useTranslation } from "react-i18next";
-import { Vector3 } from "three";
-import { WebsiteComponent } from "@components/WebsiteComponent.jsx";
 import { AboutComponent } from "@components/AboutComponent.jsx";
 import HeroComponent from "@components/HeroComponent.jsx";
 
@@ -223,7 +221,7 @@ export function OfficeComponent({
       <aside
         className={`bg-opacity-30  ${
           state.phone.on ? "brightness-100" : "brightness-0"
-        } p-5  rounded-sm grid space-y-4  justify-center  bg-cover bg-no-repeat bg-center bg-[url('public/imgs/phone-background.jpg')] `}
+        } p-5  rounded-sm grid space-y-4  justify-center  bg-cover bg-no-repeat bg-center bg-[url('public/imgs/blues.jpg')] `}
       >
         <article
           className={
@@ -663,6 +661,7 @@ export function OfficeComponent({
                     position={[-0.0425, 2, -0.95]}
                     scale={[0.062, 0.063, 0.1]}
                     transform
+                    center
                     occlude={"raycast"}
                     rotation={[1.5, 3.14, 3.14]}
                     as={"section"}

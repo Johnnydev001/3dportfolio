@@ -119,7 +119,7 @@ export const CanvasComponent = (props) => {
     <section
       className={`h-screen z-10 relative xs:w-screen overflow-hidden w-full  ${
         state.isNightModeToggled
-          ? " bg-gradient-radial from-[#517fa4] to-[#243949]"
+          ? " bg-gradient-radial from-[#517fa4] to-slate-900"
           : " bg-gradient-radial from-[#ffffff] to-[#3b4852]"
       }`}
     >
@@ -140,7 +140,10 @@ export const CanvasComponent = (props) => {
         />
       </main>
       <footer className="flex justify-center px-28 gap-4 items-center  font-normal z-[100000000] fixed -bottom-1 w-full h-10 xs:text-xs sm:text-sm md:text-md lg:text-md ">
-        <FooterComponent isNightToggleIconClick={state.isNightModeToggled} />
+        <FooterComponent
+          isNightToggleIconClick={state.isNightModeToggled}
+          isWebsite={false}
+        />
       </footer>
     </section>
   );

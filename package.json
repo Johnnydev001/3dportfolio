@@ -26,6 +26,7 @@
     "astro": "^3.3.0",
     "astro-i18next": "^1.0.0-beta.13",
     "ecctrl": "1.0.40",
+    "flowbite-react": "^0.7.5",
     "maath": "^0.10.4",
     "r3f-perf": "^7.1.2",
     "react": "^18.2.0",

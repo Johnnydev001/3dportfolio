@@ -1,4 +1,11 @@
-import { BakeShadows, ContactShadows, Environment } from "@react-three/drei";
+import {
+  AccumulativeShadows,
+  BakeShadows,
+  ContactShadows,
+  Environment,
+  RandomizedLight,
+  SoftShadows,
+} from "@react-three/drei";
 import { Bloom, EffectComposer } from "@react-three/postprocessing";
 
 export const EffectsComponent = ({
@@ -30,16 +37,18 @@ export const EffectsComponent = ({
 
       {!isPerformanceDegraded && (
         <>
+          <SoftShadows samples={20} />
+
           <directionalLight
-            shadow-normalBias={0.1}
+            shadow-normalBias={0.5}
             castShadow
-            position={isNightModeToggled ? [4, 30, 10] : [2, 10, 3]}
+            position={[0, 10, 5]}
             intensity={2}
             shadow-mapSize={1024}
           >
             <orthographicCamera
               attach="shadow-camera"
-              args={[-20, 30, -20, 20, 0.1, 50]}
+              args={[-20, 30, -20, 20, 0.1, 30]}
             />
           </directionalLight>
           <mesh

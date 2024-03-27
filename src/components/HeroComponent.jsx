@@ -25,12 +25,15 @@ export default function HeroComponent() {
 
   return (
     <article
+      title={
+        "Background made by Vackground - https://vackground.com/product/abstract-blues?ref=free-attribute"
+      }
       id="hero"
-      className={`overflow-y-scroll  w-full md:py-[10rem]  grid gap-y-5 justify-center text-center bg-[url('imgs/svg1.png')] bg-cover bg-no-repeat bg-center
+      className={`mt-4 overflow-y-scroll  w-full md:py-[10rem]  grid gap-y-5 justify-center text-center bg-[url('imgs/svg1.png')] bg-cover bg-no-repeat bg-center 
           } `}
       ref={(el) => (aboutRef = el)}
     >
-      <article className="max-w-[1240px] mx-auto px-4 md:grid md:grid-cols-2 sm:grid sm:grid-cols-2 xs:gap-x-0 sm:gap-x-0 md:gap-x-10 lg:gap-x-10">
+      <article className="max-w-[1240px] mx-auto px-4 flex">
         <aside className="flex flex-col justify-start  xs:text-center sm:text-center md:text-left lg:text-left mx-auto  ">
           <h1 className="text-gray-400 max-w-[500px] xs:text-md  sm:text-xl md:text-xl  text-md  font-bold py-2">
             Hey! I'm João,
@@ -51,7 +54,7 @@ export default function HeroComponent() {
         </aside>
         <div
           className={
-            "bg-slate-800 rounded-full relative border-2 border-gray-300"
+            "bg-gray-300 rounded-full relative border-2 border-gray-300"
           }
         >
           <img

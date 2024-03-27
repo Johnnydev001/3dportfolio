@@ -15,10 +15,16 @@ export const WebsiteComponent = ({ state }) => {
       <main className="pt-24 overflow-x-hidden xs:w-[844px] xs:h-[844px] md:h-full lg:h-full xl:h-full md:w-full lg:w-full xl:w-full bg-slate-900 ">
         <HeroComponent />
         <AboutComponent />
+        <hr
+          className={"max-w-lg h-1 mx-auto  bg-gray-100 border-0 rounded  "}
+        />
         <ExperienceComponent />
       </main>
       <div className={"bg-slate-900"}>
-        <FooterComponent isNightToggleIconClick={state.isNightModeToggled} />
+        <FooterComponent
+          isNightToggleIconClick={state.isNightModeToggled}
+          isWebsite={true}
+        />
       </div>
     </>
   );

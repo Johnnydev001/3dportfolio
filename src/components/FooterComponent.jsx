@@ -6,8 +6,12 @@ import React, { useCallback, useState } from "react";
 import { QuestionIcon } from "./icons/QuestionIcon";
 import { InformationIcon } from "@components/icons/InformationIcon.jsx";
 import { useTranslation } from "react-i18next";
+import { Button, Footer, Popover } from "flowbite-react";
 
-export const FooterComponent = ({ isNightToggleIconClick, isWebsite }) => {
+export const FooterComponent = ({
+  isNightToggleIconClick,
+  isWebsite = false,
+}) => {
   const [isNightDayModeSet, setIsNightDayModeSet] = useState(false);
   const [isAudioSet, setIsAudioSet] = useState(false);
   const [displayInformationDialog, setDisplayInformationDialog] =
@@ -40,15 +44,27 @@ export const FooterComponent = ({ isNightToggleIconClick, isWebsite }) => {
     [isAudioSet, isNightToggleIconClick],
   );
 
-  return (
-    <aside className="  grid grid-cols-5 align-items-center justify-evenly text-white w-full text-center mx-auto font-thin text-md mb-10 items-center rounded-full">
+  return isWebsite ? (
+    <aside className="flex align-items-center justify-center text-center mx-auto font-thin text-md pb-10 mb-0 items-center">
       <a
-        className="text-white items-center font-thin text-xl xs:col-start-0 xs:col-span-2 sm:col-start-1 sm:col-span-1  md:col-start-3 md:col-span-1 lg:col-start-3 lg:col-span-1 xl:col-start-3 xl:col-span-1  justify-self-center "
+        className="text-white items-center font-thin text-lg"
         href={linkedInUrl}
         title="Open LinkedIn"
       >
         <p>
-          João Saraiva <strong>&copy;</strong> 2024{" "}
+          João Saraiva <strong>&copy;</strong> 2024 - All Rights Reserved.
+        </p>
+      </a>
+    </aside>
+  ) : (
+    <aside className="  grid grid-cols-5 align-items-center justify-evenly text-white w-full text-center mx-auto font-thin text-md mb-10 items-center rounded-full">
+      <a
+        className="text-white items-center font-thin text-lg xs:col-start-0 xs:col-span-2 sm:col-start-1 sm:col-span-1  md:col-start-3 md:col-span-1 lg:col-start-3 lg:col-span-1 xl:col-start-3 xl:col-span-1  justify-self-center "
+        href={linkedInUrl}
+        title="Open LinkedIn"
+      >
+        <p>
+          João Saraiva <strong>&copy;</strong> 2024
         </p>
       </a>
 

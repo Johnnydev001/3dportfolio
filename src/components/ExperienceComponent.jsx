@@ -23,27 +23,27 @@ export const ExperienceComponent = () => {
           <ul className="max-w-lg  p-4 grid bg-gray-800/60 rounded-lg  transition duration-700 ease-in-out hover:scale-[1.05]">
             <div className="grid space-y-2 xs:text-center sm:text-center md:text-left lg:text-left mx-auto items-center content-center ">
               <div>
-                <h4 className="lg:text-2xl md:text-xl sm:text-lg text-lg text-[#ffbd59] py-2 uppercase">
+                <h4 className="lg:text-2xl md:text-xl sm:text-lg text-lg text-[#ffbd59] py-2 uppercase text-center">
                   Diconium Digital Solutions
                 </h4>
-                <h5 className="lg:text-2xl md:text-xl sm:text-lg text-lg text-white py-2 ">
+                <h5 className="lg:text-2xl md:text-xl sm:text-lg text-lg text-white py-2 text-center ">
                   Frontend developer
                 </h5>
               </div>
 
-              <div className="text-gray-400 font-thin md:text-lg sm:text-md xs:text-sm  text-sm grid gap-2 items-left xs:text-center sm:text-center md:text-left lg:text-left ">
+              <div className=" text-gray-400 font-thin md:text-lg sm:text-md xs:text-sm  text-sm grid gap-2 items-left text-center ">
                 Working in both internal and client projects. Developing good
                 quality code, unit testing, version control, handling
                 deployments. Following the best practices and guidelines for
                 code creation.
               </div>
 
-              <ul className="flex gap-3 flex-wrap justify-left items-center text-xs max-w-md pt-4">
+              <ul className="grid grid-cols-4 grid-rows-2 gap-3 items-center text-xs justify-center pt-4 ">
                 <li className="px-2 py-1 rounded-lg bg-gray-200 text-gray-700   ">
-                  React Typescript
+                  React
                 </li>
                 <li className="px-2 py-1 rounded-lg bg-gray-200 text-gray-700 content-center  ">
-                  Angular / SAP Spartacus
+                  Angular
                 </li>
                 <li className="px-2 py-1  rounded-lg bg-gray-200 text-gray-700  ">
                   Three JS
@@ -78,7 +78,7 @@ export const ExperienceComponent = () => {
           </ul>
 
           <ul className="max-w-lg  p-4 grid bg-gray-800/60 rounded-lg transition duration-700 ease-in-out hover:scale-[1.05]">
-            <div className="grid space-y-4 xs:text-center sm:text-center md:text-left lg:text-left mx-auto items-center content-center ">
+            <div className="grid space-y-4 text-center mx-auto items-center content-center ">
               <div>
                 <h4 className="lg:text-2xl md:text-xl sm:text-lg text-lg text-[#ffbd59] py-2 uppercase">
                   Capgemini Engineering
@@ -87,11 +87,11 @@ export const ExperienceComponent = () => {
                   Full-stack developer
                 </h5>
               </div>
-              <div className="text-gray-400 font-thin md:text-xl sm:text-xl xs:text-md  text-md grid gap-2 items-left xs:text-center sm:text-center md:text-left lg:text-left ">
+              <div className="text-gray-400 font-thin md:text-xl sm:text-xl xs:text-md  text-md grid gap-2 items-left text-center ">
                 Working in several projects with state of the art technologies.
               </div>
 
-              <ul className="flex gap-3 flex-wrap justify-left items-center text-xs max-w-xs pt-4">
+              <ul className="flex gap-3 items-center text-xs justify-center pt-4 content-center">
                 <li className="px-2 py-1 rounded-lg bg-gray-200 text-gray-700   ">
                   iOS Swift
                 </li>
@@ -112,19 +112,19 @@ export const ExperienceComponent = () => {
           <ul className="max-w-lg  p-4 grid bg-gray-800/60 rounded-lg transition duration-700 ease-in-out hover:scale-[1.05]">
             <div className="grid space-y-4 xs:text-center sm:text-center md:text-left lg:text-left mx-auto items-center content-center ">
               <div>
-                <h4 className="lg:text-2xl md:text-xl sm:text-lg text-lg text-[#ffbd59] py-2 uppercase">
+                <h4 className="lg:text-2xl md:text-xl sm:text-lg text-lg text-[#ffbd59] py-2 uppercase text-center">
                   Client Web Portfolio
                 </h4>
-                <h5 className="lg:text-2xl md:text-xl sm:text-lg text-lg text-white py-2 ">
+                <h5 className="lg:text-2xl md:text-xl sm:text-lg text-lg text-white py-2 text-center">
                   Frontend developer
                 </h5>
               </div>
-              <div className="text-gray-400 font-thin md:text-xl sm:text-xl xs:text-md  text-md grid gap-2 items-left xs:text-center sm:text-center md:text-left lg:text-left ">
+              <div className="text-center text-gray-400 font-thin md:text-xl sm:text-xl xs:text-md  text-md grid gap-2 items-left ">
                 Analysed the requirements, estimated the core functionalities,
                 designed the layout, developed and deployed the whole website.
               </div>
 
-              <ul className="flex gap-3 flex-wrap justify-left items-center text-xs max-w-sm pt-4">
+              <ul className="flex gap-3 items-center text-xs justify-center pt-4 content-center">
                 <li className="px-2 py-1 rounded-lg bg-gray-200 text-gray-700   ">
                   Vite JS
                 </li>
@@ -141,19 +141,19 @@ export const ExperienceComponent = () => {
           <ul className="max-w-lg  p-4 grid bg-gray-800/60 rounded-lg transition duration-700 ease-in-out hover:scale-[1.05]">
             <div className="grid space-y-4 xs:text-center sm:text-center md:text-left lg:text-left mx-auto items-center content-center ">
               <div>
-                <h4 className="lg:text-2xl md:text-xl sm:text-lg text-lg text-[#ffbd59] py-2 uppercase">
+                <h4 className="lg:text-2xl md:text-xl sm:text-lg text-lg text-[#ffbd59] py-2 uppercase text-center">
                   Client Web Application
                 </h4>
-                <h5 className="lg:text-2xl md:text-xl sm:text-lg text-lg text-white py-2 ">
+                <h5 className="lg:text-2xl md:text-xl sm:text-lg text-lg text-white py-2 text-center">
                   Frontend developer
                 </h5>
               </div>
-              <div className="text-gray-400 font-thin md:text-xl sm:text-xl xs:text-md  text-md grid gap-2 items-left xs:text-center sm:text-center md:text-left lg:text-left ">
+              <div className="text-center text-gray-400 font-thin md:text-xl sm:text-xl xs:text-md  text-md grid gap-2 items-left  ">
                 Analysed the client's needs and developed a well structured and
                 efficient solution.
               </div>
 
-              <ul className="flex gap-3 flex-wrap justify-left items-center text-xs max-w-md pt-4">
+              <ul className="flex gap-3 items-center text-xs justify-center pt-4 content-center">
                 <li className="px-2 py-1 rounded-lg bg-gray-200 text-gray-700   ">
                   React / Next JS
                 </li>

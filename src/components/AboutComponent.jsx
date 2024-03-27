@@ -2,7 +2,7 @@ export const AboutComponent = () => {
   return (
     <section
       id="about"
-      className={`w-full md:pt-[10rem] grid gap-y-5 justify-center text-left bg-slate-900
+      className={`w-full md:py-[10rem] grid gap-y-5 justify-center text-left bg-slate-900 
           } `}
       //ref={(el) => (aboutRef = el)}
     >

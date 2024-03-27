@@ -37,13 +37,13 @@ export const WrapperComponent = () => {
     return (
       <section
         className={
-          "text-md grid grid-rows-[10rem_16rem]  text-center justify-items-center items-center"
+          "text-md grid grid-rows-[10rem_16rem]  text-center justify-items-center items-center text-white"
         }
       >
         <a href={"/"}>
           <img
             className={"w-72"}
-            src={"../../public/imgs/logoBlack.svg"}
+            src={"../../public/imgs/logoWhite.svg"}
             alt={"João Saraiva"}
           />
         </a>
@@ -52,14 +52,24 @@ export const WrapperComponent = () => {
           className={"grid items-center justify-center justify-items-center"}
         >
           <div className={"grid text-center"}>
-            <h3 className={"text-xl "}>Welcome to my web portfolio.</h3>
-            <h3 className={"text-md text-center font-thin text-gray-500"}>
+            <h3
+              className={
+                "text-2xl xs:text-sm sm:text-md md:text-xl lg:text-2xl"
+              }
+            >
+              Welcome to my web portfolio.
+            </h3>
+            <h3
+              className={
+                "text-xl xs:text-xs sm:text-sm md:text-md lg:text-xl text-center font-thin text-gray-400"
+              }
+            >
               Please choose one option:
             </h3>
           </div>
           <div className="mt-8 flex xs:space-x-2 sm:space-x-2 md:space-x-4 lg:space-x-6 justify-items-center items-center justify-center my-6">
             <button
-              title="A 3D environment of a small workplace, where the user can interact with several objects (requires some GPU usage and better viewed in a PC)."
+              title="A 3D environment of a small workplace, where the user can interact with several objects. Requires some GPU usage and better viewed in a PC"
               onClick={(event) => handleClick(event, "worldExperienceStart")}
               aria-label={"begin-experience-button-3d-world"}
               className={
@@ -80,7 +90,7 @@ export const WrapperComponent = () => {
               Web page
             </button>
           </div>
-          <h4 className={"text-lg text-gray-600"}>Enjoy!</h4>
+          <h4 className={"text-lg text-gray-300"}>Enjoy!</h4>
         </div>
       </section>
     );
@@ -92,7 +102,9 @@ export const WrapperComponent = () => {
     //           ? " bg-gradient-radial from-[#517fa4] to-[#243949]"
     //           : " bg-gradient-radial from-[#ffffff] to-[#3b4852]"
     //       }
-    <>
+    <div
+      className={"bg-[url('imgs/blues.jpg')] bg-cover bg-no-repeat bg-center"}
+    >
       {startWorldExperience && !startWebsiteExperience ? (
         <CanvasComponent state={state} dispatch={dispatch} />
       ) : !startWorldExperience && startWebsiteExperience ? (
@@ -106,6 +118,6 @@ export const WrapperComponent = () => {
           {renderIntroSection()}
         </section>
       )}
-    </>
+    </div>
   );
 };
