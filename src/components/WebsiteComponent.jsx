@@ -16,7 +16,9 @@ export const WebsiteComponent = ({ state }) => {
         <HeroComponent />
         <AboutComponent />
         <hr
-          className={"max-w-lg h-1 mx-auto  bg-gray-100 border-0 rounded  "}
+          className={
+            "sm:max-w-lg md:max-w-2xl h-[0.5px] mx-auto  bg-gray-100 border-0 rounded "
+          }
         />
         <ExperienceComponent />
       </main>
