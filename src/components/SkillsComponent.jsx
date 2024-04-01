@@ -77,7 +77,7 @@ export function MyComponent() {
         ))}
       </section>
 
-      <section className="flex gap-5 justify-between  self-center mt-24 w-full text-4xl text-white max-w-[1297px] max-md:flex-wrap max-md:mt-10 max-md:max-w-full">
+      <section className="flex gap-5 justify-between  self-center mt-24 w-full text-4xl text-white max-w-[700px] max-md:flex-wrap max-md:mt-10 max-md:max-w-full">
         <h2 className="mt-36 w-full text-5xl  text-white max-md:mt-10 max-md:max-w-full max-md:text-4xl">
           Soft skills
         </h2>

@@ -1,12 +1,12 @@
 export const TwitterIcon = () => {
   return (
     <svg
-      className="h-4 w-4"
+      className="h-4 w-4 rounded-full"
       viewBox="0 0 48 48"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <circle cx="24" cy="24" r="20" fill="#1DA1F2" />
+      <circle cx="24" cy="24" r="20" fill="rgb(15,23,42)" />
       <path
         fillRule="evenodd"
         clipRule="evenodd"

@@ -26,12 +26,12 @@ export default function HeroComponent() {
   return (
     <article
       id="hero"
-      className={`mt-4 overflow-y-scroll  w-full md:py-[10rem]  grid gap-y-5 justify-center text-center bg-[url('imgs/svg1.png')] bg-cover bg-no-repeat bg-center
+      className={`mt-4 overflow-y-scroll py-10 w-full grid gap-y-5 justify-center text-center bg-[url('imgs/test.svg')] bg-cover bg-no-repeat bg-center
           } `}
       ref={(el) => (aboutRef = el)}
     >
-      <article className="max-w-[1240px] mx-auto px-4 flex">
-        <aside className="flex flex-col justify-start  xs:text-center sm:text-center md:text-left lg:text-left mx-auto  ">
+      <article className="max-w-[1240px] mx-auto px-4 flex  justify-items-center items-center">
+        <aside className="flex flex-col md:justify-start lg:justify-start md:text-left lg:text-left text-center mx-auto  ">
           <h1 className="text-gray-400 max-w-[500px] xs:text-md  sm:text-xl md:text-xl  text-md  font-bold py-2">
             Hey! I'm João,
           </h1>
@@ -39,7 +39,7 @@ export default function HeroComponent() {
             Creative web developer
           </h2>
 
-          <article className="xs:grid sm:grid md:flex lg:flex md:space-x-4 lg:space-x-2 lg:justify-start items-baseline justify-center mx-0 px-0 justify-items-center">
+          <article className="xs:grid sm:grid md:flex lg:flex md:space-x-4 lg:space-x-2 lg:justify-start items-baseline justify-center mx-0 px-0 justify-items-center xs:self-center sm:self-center md:self-start lg:self-start">
             <a
               title="Send E-mail"
               href={"mailto:j.pedroabrantessaraiva@gmail.com"}
@@ -49,16 +49,12 @@ export default function HeroComponent() {
             </a>
           </article>
         </aside>
-        <div
-          className={"bg-gray-300 rounded-md relative border-2 border-gray-300"}
-        >
-          <img
-            loading="lazy"
-            src={"/imgs/pic.png"}
-            className="   p-4 border-2 border-transparent aspect-auto mx-auto transition duration-300 ease-in-out scale-110 transform-gpu xs:max-w-[15em] sm:max-w-[25em] md:max-w-[35em] lg:max-w-[45em]"
-            alt="Profile picture"
-          />
-        </div>
+        <img
+          loading="lazy"
+          src={"/imgs/profile.png"}
+          className="xs:hidden sm:hidden md:block lg:block   p-4 border-2 border-transparent aspect-auto mx-auto transition duration-300 ease-in-out  transform-gpu xs:max-w-[10em] sm:max-w-[20em] md:max-w-[35em] lg:max-w-[55em]"
+          alt="Profile picture"
+        />
       </article>
     </article>
   );

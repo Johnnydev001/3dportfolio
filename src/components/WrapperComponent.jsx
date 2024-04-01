@@ -37,7 +37,7 @@ export const WrapperComponent = () => {
     return (
       <section
         className={
-          "text-md grid grid-rows-[10rem_16rem]  text-center justify-items-center items-center text-white"
+          "text-md grid grid-rows-[0.25fr_0.75fr]  text-center justify-items-center items-center text-white"
         }
       >
         <a href={"/"}>
@@ -51,30 +51,32 @@ export const WrapperComponent = () => {
         <div
           className={"grid items-center justify-center justify-items-center"}
         >
-          <div className={"grid text-center"}>
+          <div
+            className={
+              "grid xs:space-y-1 sm:space-y-1 md:space-y-2 lg:space-y-3 text-center"
+            }
+          >
             <h3
               className={
-                "text-2xl xs:text-sm sm:text-md md:text-xl lg:text-2xl"
+                "xs:text-sm sm:text-2xl md:text-4xl lg:text-5xl text-lg"
               }
             >
               Welcome to my web portfolio.
             </h3>
             <h3
               className={
-                "text-xl xs:text-xs sm:text-sm md:text-md lg:text-xl text-center font-thin text-gray-400"
+                "xs:text-sm sm:text-md md:text-lg lg:text-2xl text-2xl mt-2 text-center font-thin text-gray-400"
               }
             >
-              Please choose one option:
+              Please pick one option:
             </h3>
           </div>
-          <div className="mt-8 flex xs:space-x-2 sm:space-x-2 md:space-x-4 lg:space-x-6 justify-items-center items-center justify-center my-6">
+          <div className="mt-8 flex xs:space-x-1 sm:space-x-2 md:space-x-4 lg:space-x-6 justify-items-center items-center justify-center mb-2">
             <button
               title="A 3D environment of a small workplace, where the user can interact with several objects. Requires some GPU usage and better viewed in a PC"
               onClick={(event) => handleClick(event, "worldExperienceStart")}
               aria-label={"begin-experience-button-3d-world"}
-              className={
-                " text-white hover:bg-[#066ffa] bg-[#004aad] transition duration-700 ease-in-out hover:scale-[1.05] hover:shadow-xl  rounded-md font-medium  text-lg px-4 py-1 animate-pulse hover:animate-none"
-              }
+              className="xs:text-xs sm:text-sm md:text-md lg:text-xl text-lg text-center justify-center self-center xs:px-2 sm:px-3 md:px-5 lg:px-8 xs:py-1 sm:py-1 md:py-2 lg:py-3 mt-5 text-white rounded-lg  hover:bg-[#066ffa] bg-[#004aad] transition duration-700 ease-in-out hover:scale-[1.05] hover:shadow-2xl  font-medium my-6 "
             >
               3D World
             </button>
@@ -83,9 +85,7 @@ export const WrapperComponent = () => {
               title="A regular responsive website portfolio."
               onClick={(event) => handleClick(event, "websiteExperienceStart")}
               aria-label={"begin-experience-button-website"}
-              className={
-                " text-white hover:bg-[#066ffa] bg-[#004aad] transition duration-700 ease-in-out hover:scale-[1.05] hover:shadow-xl  rounded-md font-medium  text-lg px-4 py-1 animate-pulse hover:animate-none"
-              }
+              className="xs:text-xs sm:text-sm md:text-md lg:text-xl text-lg text-center justify-center self-center xs:px-2 sm:px-3 md:px-5 lg:px-8 xs:py-1 sm:py-1 md:py-2 lg:py-3 mt-5 text-white rounded-lg  hover:bg-[#066ffa] bg-[#004aad] transition duration-700 ease-in-out hover:scale-[1.05] hover:shadow-2xl  font-medium my-6 "
             >
               Web page
             </button>
@@ -103,7 +103,7 @@ export const WrapperComponent = () => {
     //           : " bg-gradient-radial from-[#ffffff] to-[#3b4852]"
     //       }
     <div
-      className={"bg-[url('imgs/blues.jpg')] bg-cover bg-no-repeat bg-center"}
+      className={"bg-[url('imgs/test.svg')] bg-cover bg-no-repeat bg-center"}
     >
       {startWorldExperience && !startWebsiteExperience ? (
         <CanvasComponent state={state} dispatch={dispatch} />

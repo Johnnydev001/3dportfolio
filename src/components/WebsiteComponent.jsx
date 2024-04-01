@@ -14,9 +14,7 @@ export const WebsiteComponent = ({ state }) => {
       />
       <main className="pt-24 overflow-x-hidden xs:w-[844px] xs:h-[844px] md:h-full lg:h-full xl:h-full md:w-full lg:w-full xl:w-full bg-slate-900 ">
         <HeroComponent />
-        <hr
-          className={"w-full h-[0.5px] mx-auto  bg-gray-100 border-0 rounded "}
-        />
+
         <AboutComponent />
         <hr
           className={

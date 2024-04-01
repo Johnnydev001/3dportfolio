@@ -221,7 +221,7 @@ export function OfficeComponent({
       <aside
         className={`bg-opacity-30  ${
           state.phone.on ? "brightness-100" : "brightness-0"
-        } p-5  rounded-sm grid space-y-4  justify-center  bg-cover bg-no-repeat bg-center bg-[url('public/imgs/blues.jpg')] `}
+        } p-5  rounded-sm grid space-y-4  justify-center  bg-cover bg-no-repeat bg-center bg-[url('public/imgs/background.svg')] `}
       >
         <article
           className={
