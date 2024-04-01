@@ -1,6 +1,7 @@
 {
   "pageNotFound": {
-    "title": "404 - Page not found",
+    "title": "Something went wrong",
+    "description": "The page you are looking for does not exist.",
     "return": "Return to home page"
   },
   "navbar": {

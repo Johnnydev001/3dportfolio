@@ -6,7 +6,6 @@ import React, { useCallback, useState } from "react";
 import { QuestionIcon } from "./icons/QuestionIcon";
 import { InformationIcon } from "@components/icons/InformationIcon.jsx";
 import { useTranslation } from "react-i18next";
-import { Button, Footer, Popover } from "flowbite-react";
 
 export const FooterComponent = ({
   isNightToggleIconClick,

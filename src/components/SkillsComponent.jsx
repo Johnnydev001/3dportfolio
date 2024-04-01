@@ -44,7 +44,7 @@ export function MyComponent() {
     { skill: "Adobe Experience Manager", level: "Intermediate" },
     { skill: "CSS/SASS", level: "Advanced" },
     { skill: "TypeScript", level: "Advanced" },
-    { skill: "DevOps", level: "Intermediate" },
+    { skill: "DevOps", level: "Beginner" },
   ];
 
   const additionalSkills = [

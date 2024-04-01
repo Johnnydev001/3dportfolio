@@ -25,11 +25,8 @@ export default function HeroComponent() {
 
   return (
     <article
-      title={
-        "Background made by Vackground - https://vackground.com/product/abstract-blues?ref=free-attribute"
-      }
       id="hero"
-      className={`mt-4 overflow-y-scroll  w-full md:py-[10rem]  grid gap-y-5 justify-center text-center bg-[url('imgs/svg1.png')] bg-cover bg-no-repeat bg-center 
+      className={`mt-4 overflow-y-scroll  w-full md:py-[10rem]  grid gap-y-5 justify-center text-center bg-[url('imgs/svg1.png')] bg-cover bg-no-repeat bg-center
           } `}
       ref={(el) => (aboutRef = el)}
     >
@@ -53,9 +50,7 @@ export default function HeroComponent() {
           </article>
         </aside>
         <div
-          className={
-            "bg-gray-300 rounded-full relative border-2 border-gray-300"
-          }
+          className={"bg-gray-300 rounded-md relative border-2 border-gray-300"}
         >
           <img
             loading="lazy"

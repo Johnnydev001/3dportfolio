@@ -19,7 +19,7 @@ export const ExperienceComponent = () => {
             "grid grid-rows-2 gap-10 xs:grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2"
           }
         >
-          <ul className="max-w-lg  p-4 grid bg-gray-800/60 rounded-lg  transition duration-700 ease-in-out hover:scale-[1.05]">
+          <ul className="max-w-lg  p-4 grid bg-gray-800/60 rounded-lg  transition duration-700 ease-in-out hover:scale-[1.05] hover:bg-gray-800/90">
             <div className="grid space-y-2 xs:text-center sm:text-center md:text-left lg:text-left mx-auto items-center content-center ">
               <div>
                 <p className="lg:text-2xl md:text-xl sm:text-lg text-lg text-[#ffbd59] py-2 uppercase text-center">
@@ -37,46 +37,49 @@ export const ExperienceComponent = () => {
                 technical articles.
               </div>
 
-              {/*<ul className="grid grid-cols-4 grid-rows-2 gap-3 items-center text-xs justify-center pt-4 ">*/}
-              {/*  <li className="px-2 py-1 rounded-lg bg-gray-200 text-gray-700   ">*/}
-              {/*    React*/}
-              {/*  </li>*/}
-              {/*  <li className="px-2 py-1 rounded-lg bg-gray-200 text-gray-700 content-center  ">*/}
-              {/*    Angular*/}
-              {/*  </li>*/}
-              {/*  <li className="px-2 py-1  rounded-lg bg-gray-200 text-gray-700  ">*/}
-              {/*    Three JS*/}
-              {/*  </li>*/}
+              <ul className="grid grid-cols-4 grid-rows-2 gap-3 sm:gap-1 xs:gap-1 md:gap-1 lg:gap-2 items-center xs:text-[0.45rem] sm:text-[0.6rem] md:text-xs lg:text-sm justify-between pt-4 ">
+                <li className="p-1 rounded-lg bg-gray-200 text-gray-700 text-center">
+                  React
+                </li>
+                <li className="p-1 rounded-lg bg-gray-200 text-gray-700  text-center  ">
+                  Angular
+                </li>
+                <li className="p-1  rounded-lg bg-gray-200 text-gray-700  text-center ">
+                  ThreeJS
+                </li>
 
-              {/*  <li className="px-2 py-1 rounded-lg bg-gray-200 text-gray-700  ">*/}
-              {/*    AEM*/}
-              {/*  </li>*/}
+                <li className="p-1 rounded-lg bg-gray-200 text-gray-700  text-center ">
+                  AEM
+                </li>
 
-              {/*  <li className="px-2 py-1 rounded-lg bg-gray-200 text-gray-700  ">*/}
-              {/*    Blender*/}
-              {/*  </li>*/}
+                <li className="p-1 rounded-lg  bg-gray-200 text-gray-700 text-center  ">
+                  SCSS
+                </li>
 
-              {/*  <li className="px-2 py-1 rounded-lg  bg-gray-200 text-gray-700  ">*/}
-              {/*    SCSS*/}
-              {/*  </li>*/}
+                <li className="p-1 rounded-lg  bg-gray-200 text-gray-700 text-center ">
+                  Scrum
+                </li>
 
-              {/*  <li className="px-2 py-1 rounded-lg  bg-gray-200 text-gray-700 ">*/}
-              {/*    Scrum & Kanban*/}
-              {/*  </li>*/}
-              {/*  <li className="px-2 py-1 rounded-lg bg-gray-200 text-gray-700  ">*/}
-              {/*    Kotlin*/}
-              {/*  </li>*/}
-              {/*  <li className="px-2 py-1 rounded-lg bg-gray-200 text-gray-700 ">*/}
-              {/*    Docker*/}
-              {/*  </li>*/}
-              {/*  <li className="px-2 py-1 rounded-lg bg-gray-200 text-gray-700 ">*/}
-              {/*    Redux*/}
-              {/*  </li>*/}
-              {/*</ul>*/}
+                <li className="p-1 rounded-lg  bg-gray-200 text-gray-700  text-center">
+                  Kanban
+                </li>
+                <li className="px-2 py-1 rounded-lg bg-gray-200 text-gray-700  text-center ">
+                  Kotlin
+                </li>
+                <li className="p-1 rounded-lg bg-gray-200 text-gray-700  text-center">
+                  Azure DevOps
+                </li>
+                <li className="p-1 rounded-lg bg-gray-200 text-gray-700  text-center">
+                  Docker
+                </li>
+                <li className="p-1 rounded-lg bg-gray-200 text-gray-700  text-center">
+                  Redux
+                </li>
+              </ul>
             </div>
           </ul>
 
-          <ul className="max-w-lg  p-4 grid bg-gray-800/60 rounded-lg transition duration-700 ease-in-out hover:scale-[1.05]">
+          <ul className="max-w-lg  p-4 grid bg-gray-800/60 rounded-lg  transition duration-700 ease-in-out hover:scale-[1.05] hover:bg-gray-800/90">
             <div className="grid space-y-4 text-center mx-auto items-center content-center ">
               <div>
                 <p className="lg:text-2xl md:text-xl sm:text-lg text-lg text-[#ffbd59] py-2 uppercase">
@@ -92,25 +95,25 @@ export const ExperienceComponent = () => {
                 French course classes.
               </div>
 
-              {/*<ul className="flex gap-3 items-center text-xs justify-center pt-4 content-center">*/}
-              {/*  <li className="px-2 py-1 rounded-lg bg-gray-200 text-gray-700   ">*/}
-              {/*    iOS Swift*/}
-              {/*  </li>*/}
-              {/*  <li className="px-2 py-1 rounded-lg bg-gray-200 text-gray-700 content-center  ">*/}
-              {/*    Redux*/}
-              {/*  </li>*/}
-              {/*  <li className="px-2 py-1  rounded-lg bg-gray-200 text-gray-700  ">*/}
-              {/*    Angular*/}
-              {/*  </li>*/}
+              <ul className="grid grid-cols-4 grid-rows-2 gap-3 sm:gap-1 xs:gap-1 md:gap-1 lg:gap-2 items-center xs:text-[0.45rem] sm:text-[0.6rem] md:text-xs lg:text-sm justify-between pt-4 ">
+                <li className="p-1 rounded-lg bg-gray-200 text-gray-700 text-center  ">
+                  Swift
+                </li>
+                <li className="p-1 rounded-lg bg-gray-200 text-gray-700  text-center">
+                  Redux
+                </li>
+                <li className="p-1  rounded-lg bg-gray-200 text-gray-700  text-center ">
+                  Angular
+                </li>
 
-              {/*  <li className="px-2 py-1 rounded-lg bg-gray-200 text-gray-700  ">*/}
-              {/*    Node JS*/}
-              {/*  </li>*/}
-              {/*</ul>*/}
+                <li className="p-1 rounded-lg bg-gray-200 text-gray-700  text-center ">
+                  NodeJS
+                </li>
+              </ul>
             </div>
           </ul>
 
-          <ul className="max-w-lg  p-4 grid bg-gray-800/60 rounded-lg transition duration-700 ease-in-out hover:scale-[1.05]">
+          <ul className="max-w-lg  p-4 grid bg-gray-800/60 rounded-lg  transition duration-700 ease-in-out hover:scale-[1.05] hover:bg-gray-800/90">
             <div className="grid space-y-4 xs:text-center sm:text-center md:text-left lg:text-left mx-auto items-center content-center ">
               <div>
                 <p className="lg:text-2xl md:text-xl sm:text-lg text-lg text-[#ffbd59] py-2 uppercase text-center">
@@ -139,7 +142,7 @@ export const ExperienceComponent = () => {
             </div>
           </ul>
 
-          <ul className="max-w-lg  p-4 grid bg-gray-800/60 rounded-lg transition duration-700 ease-in-out hover:scale-[1.05]">
+          <ul className="max-w-lg  p-4 grid bg-gray-800/60 rounded-lg  transition duration-700 ease-in-out hover:scale-[1.05] hover:bg-gray-800/90">
             <div className="grid space-y-4 xs:text-center sm:text-center md:text-left lg:text-left mx-auto items-center content-center ">
               <div>
                 <p className="lg:text-2xl md:text-xl sm:text-lg text-lg text-[#ffbd59] py-2 uppercase text-center">

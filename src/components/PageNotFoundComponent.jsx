@@ -8,43 +8,38 @@ export const PageNotFoundComponent = () => {
     <aside
       role={"alert"}
       className={
-        "h-full w-full flex text-black flex-col gap-y-4 items-center justify-center text-center bg-gradient-radial from-[#ffffff] to-[#3b4852] absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 "
+        "h-full w-full flex  flex-col gap-y-4 items-center justify-center text-center text-white absolute bg-slate-900 "
       }
     >
-      <section
-        role={"alert"}
-        className={
-          "text-md grid grid-rows-[8rem_16rem]  text-center justify-items-center items-center"
-        }
-      >
-        <a href={"/"}>
+      <main className="h-full w-full flex flex-col justify-center text-base font-bold leading-5 text-center">
+        <section className="flex overflow-hidden relative flex-col justify-center py-16 min-h-[323px]">
           <img
-            className={"w-72"}
-            src={"../../public/imgs/logoBlack.svg"}
-            alt={"João Saraiva"}
+            loading="lazy"
+            src="/imgs/404.svg"
+            alt="404 Page not found"
+            className="absolute size-full object-center self-center w-"
           />
-        </a>
-
-        <div
-          className={"grid  items-center justify-center justify-items-center"}
-        >
-          <div className={"grid"}>
-            <h3 className={"text-xl text-red-500 font-semibold "}>
-              {t("pageNotFound.title")}
-            </h3>
+          <div className="flex relative justify-center items-center px-16 max-md:px-5 max-md:max-w-full">
+            <div className="flex flex-col max-w-full ">
+              <div className={"grid space-y-6 mb-2"}>
+                <h1 className="text-5xl tracking-wide text-white text-opacity-90 max-md:text-4xl text-center justify-center self-center ">
+                  {t("pageNotFound.title")}
+                </h1>
+                <p className="mt-2 leading-6 text-gray-200 text-opacity-80 text-center justify-center self-center font-thin">
+                  {t("pageNotFound.description")}
+                </p>
+              </div>
+              <a
+                href={"./"}
+                title={"Click to return to the home page"}
+                className="text-center justify-center self-center px-8 py-3 mt-5 text-white rounded-lg max-md:px-5 hover:bg-[#066ffa] bg-[#004aad] transition duration-700 ease-in-out hover:scale-[1.05] hover:shadow-2xl  font-medium my-6 "
+              >
+                {t("pageNotFound.return")}
+              </a>
+            </div>
           </div>
-          <a
-            title={"Return to home page"}
-            href={"/"}
-            aria-label={"return-to-home-page"}
-            className={
-              "my-6 rounded-lg hover:opacity-100 px-4 py-1 animate-pulse hover:animate-none  border-[1px] border-black  text-lg shadow-2xl mx-auto bg-blue-800 text-white"
-            }
-          >
-            {t("pageNotFound.return")}
-          </a>
-        </div>
-      </section>
+        </section>
+      </main>
     </aside>
   );
 };

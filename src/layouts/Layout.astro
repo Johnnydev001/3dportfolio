@@ -48,10 +48,7 @@ import i18next from "i18next";
     <title>João Saraiva</title>
   </head>
   <body>
-
         <WrapperComponent client:load />
-        <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/1.8.0/flowbite.min.js"></script>
-
   </body>
 </html>
 
@@ -62,6 +59,12 @@ import i18next from "i18next";
 </script>
 
 <style is:global>
+
+  * {
+    @apply ring-offset-0 ring-0;
+    --tw-ring-shadow: 0 0 #000 !important;
+  }
+
 
   button:hover,
   svg:hover,
@@ -81,6 +84,7 @@ import i18next from "i18next";
     auto;
 
     background: url("/imgs/blues.jpg") no-repeat center center fixed;
+
   }
 
   @font-face {

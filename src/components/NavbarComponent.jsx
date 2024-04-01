@@ -91,7 +91,7 @@ export const NavbarComponent = ({
             title={"language"}
             onChange={handleLanguageChange}
             aria-label={"language-picker"}
-            className="p-2 bg-transparent hover:border-b-2 hover:border-[#ffbd59]"
+            className="p-2 bg-transparent  border-y-0 border-x-0 hover:border-b-2 hover:border-b-[#ffbd59] focus:border-[#ffbd59]"
           >
             <option className="p-2  " value="en">
               {t("navbar.english")}
@@ -160,7 +160,7 @@ export const NavbarComponent = ({
           <select
             title={"language"}
             onChange={handleLanguageChange}
-            className="p-2"
+            className="p-2 bg-transparent hover:border-b-2 hover:border-[#ffbd59] focus:border-[#ffbd59] hover:outline-[#ffbd59] focus:outline-[#ffbd59]"
             aria-label={"language-picker"}
           >
             <option className="p-2  " value="en">
