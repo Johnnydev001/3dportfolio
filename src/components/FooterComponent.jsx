@@ -101,18 +101,30 @@ export const FooterComponent = ({
           {displayInformationDialog && (
             <aside
               className={
-                " text-center backdrop-blur-md backdrop-brightness-150 fixed right-4 bottom-20 grid gap-y-4 items-center justify-center border-[1px] p-4 rounded-md bg-white text-black max-w-[20rem]"
+                " text-center backdrop-blur-md backdrop-brightness-150 fixed right-4 bottom-20 grid gap-y-4 items-center justify-center border-[1px] xs:p-1 sm:p-1 md:p-2 lg:p-2 rounded-md bg-white text-black max-w-[20rem]"
               }
             >
-              <h3 className={" text-lg "}>
+              <h3
+                className={
+                  "xs:text-xs sm:text-sm md:text-md lg:text-lg font-medium"
+                }
+              >
                 {t("world.informationDialog.title")}
               </h3>
 
-              <p className={"text-sm"}>
+              <p
+                className={
+                  "xs:text-xs sm:text-sm md:text-md lg:text-md font-thin"
+                }
+              >
                 {t("world.informationDialog.subTitle")}
               </p>
 
-              <h4 className={"font-semibold text-sm text-[#066ffa]"}>
+              <h4
+                className={
+                  "font-thin xs:text-xs sm:text-sm md:text-sm lg:text-sm text-[#066ffa]"
+                }
+              >
                 {t("world.informationDialog.enjoy")}
               </h4>
 
@@ -122,9 +134,7 @@ export const FooterComponent = ({
                   setDisplayInformationDialog(!displayInformationDialog)
                 }
                 aria-label={"begin-experience-button-3d-world"}
-                className={
-                  "rounded-lg hover:opacity-100 hover:bg-[#004aad] bg-[#066ffa] px-4 py-1 animate-pulse hover:animate-none  border-[1px] border-black text-lg shadow-2xl mx-auto  text-white"
-                }
+                className=" xs:text-xs sm:text-sm md:text-md lg:text-md mx-auto text-center justify-center self-center xs:px-1 sm:px-2 md:px-3 lg:px-4 xs:py-1 sm:py-1 md:py-2 lg:py-2  text-white rounded-lg  hover:bg-[#066ffa] bg-[#004aad] transition duration-700 ease-in-out hover:scale-[1.05] hover:shadow-2xl  font-normal  "
               >
                 {t("world.informationDialog.close")}
               </button>

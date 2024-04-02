@@ -26,7 +26,7 @@ export default function HeroComponent() {
   return (
     <article
       id="hero"
-      className={`mt-4 overflow-y-scroll py-10 w-full grid gap-y-5 justify-center text-center bg-[url('imgs/test.svg')] bg-cover bg-no-repeat bg-center
+      className={`mt-4 overflow-y-scroll py-10 w-full grid gap-y-5 justify-center text-center bg-[url('/imgs/background.svg')] bg-cover bg-no-repeat bg-center
           } `}
       ref={(el) => (aboutRef = el)}
     >

@@ -28,6 +28,7 @@ import { EmailIcon } from "@components/icons/EmailIcon.jsx";
 import { useTranslation } from "react-i18next";
 import { AboutComponent } from "@components/AboutComponent.jsx";
 import HeroComponent from "@components/HeroComponent.jsx";
+import { Vector3 } from "three";
 
 export function OfficeComponent({
   cameraControlsRef,
@@ -42,30 +43,26 @@ export function OfficeComponent({
 }) {
   const { nodes, materials, scene } = useGLTF("/models/office-transformed.glb");
   const groupRef = useRef();
-  const { viewport } = useThree();
+  const { viewport, camera, gl } = useThree();
+
+  useEffect(() => {
+    const handleResize = () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      gl.setSize(window.innerWidth, window.innerHeight);
+    };
+
+    window.addEventListener("resize", handleResize);
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [camera, gl]);
 
   const [isCameraControlsEnabled, setIsCameraControlsEnabled] = useState(true);
   const [display3DText, setDisplay3DText] = useState(false);
-  const [modelScale, setModelScale] = useState([20, 20, 20]);
-  const [targetSize] = useState(viewport.aspect * 10);
+  const [modelScale] = useState([20, 20, 20]);
 
   const { t } = useTranslation();
-
-  // useEffect(() => {
-  //   let modelDimensions = new Vector3(0, 0, 0);
-  //
-  //   if (groupRef && groupRef.current) {
-  //     modelDimensions = getModelDimensions(groupRef.current);
-  //
-  //     const updatedScale = [
-  //       targetSize / modelDimensions?.x,
-  //       targetSize / modelDimensions?.y,
-  //       targetSize / modelDimensions?.z,
-  //     ];
-  //
-  //     setModelScale(updatedScale);
-  //   }
-  // }, [groupRef.current, viewport.aspect]);
 
   useEffect(() => {
     if (state.phone.hovered || state.laptop.hovered || state.postit.hovered) {
@@ -85,22 +82,6 @@ export function OfficeComponent({
       toneMapped: false,
     });
   }, [materials.phonescreen, materials.Laptopscreen]);
-
-  useEffect(() => {
-    let timeout;
-    const handleResize = () => {
-      clearTimeout(timeout);
-
-      setAdjustCamera(true);
-
-      timeout = setTimeout(() => {
-        setAdjustCamera(false);
-      }, 100);
-    };
-    window.addEventListener("resize", handleResize);
-
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
 
   useEffect(() => {
     setTimeout(() => {
@@ -265,7 +246,7 @@ export function OfficeComponent({
       />
       <mesh
         ref={groupRef}
-        scale={[modelScale[0], modelScale[1], modelScale[2]]}
+        scale={20}
         position={[-1, -39, 20]}
         rotation={[0, 0, 0]}
         dispose={null}

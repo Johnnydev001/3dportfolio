@@ -2,7 +2,7 @@ import { Canvas } from "@react-three/fiber";
 import { Perf } from "r3f-perf";
 import React, { Suspense, useState } from "react";
 import { EffectsComponent } from "@components/EffectsComponent.jsx";
-import { PerformanceMonitor, Stage } from "@react-three/drei";
+import { Center, PerformanceMonitor, Stage } from "@react-three/drei";
 import { OfficeComponent } from "@components/models/office/OfficeComponent.jsx";
 import { LoaderIcon } from "@components/icons/LoaderIcon.jsx";
 
@@ -77,7 +77,7 @@ export const WorldComponent = ({
               isPerformanceDegraded={isPerformanceDegraded}
             />
 
-            <Stage shadows={false} intensity={0} adjustCamera={false}>
+            <Center disableX={true}>
               <OfficeComponent
                 cameraControlsRef={cameraControlsRef}
                 springs={springs}
@@ -90,7 +90,7 @@ export const WorldComponent = ({
                 maxPolarAngle={maxPolarAngle}
                 setMaxPolarAngle={setMaxPolarAngle}
               />
-            </Stage>
+            </Center>
           </Suspense>
         </Canvas>
       ) : (

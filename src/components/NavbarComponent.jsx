@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { HamburgerIcon } from "@components/icons/HamburgerIcon.jsx";
 import { DownloadIcon } from "@components/icons/DownloadIcon.jsx";
-import cvFile from "public/files/cv.pdf";
+import cvFile from "/files/cv.pdf";
 
 export const NavbarComponent = ({
   isNightToggleIconClick = false,
@@ -60,7 +60,7 @@ export const NavbarComponent = ({
       >
         <img
           className={"w-36 rounded-full"}
-          src={"../../public/imgs/logoWhite.svg"}
+          src={"/imgs/logoWhite.svg"}
           alt={"João Saraiva"}
         />
       </a>
@@ -156,11 +156,11 @@ export const NavbarComponent = ({
           </a>
         </li>
 
-        <li className="-rotate-90 uppercase hover:border-b-2 hover:border-[#ffbd59] font-normal text-center">
+        <li className="-rotate-90 uppercase  font-normal text-center">
           <select
             title={"language"}
             onChange={handleLanguageChange}
-            className="p-2 bg-transparent hover:border-b-2 hover:border-[#ffbd59] focus:border-[#ffbd59] hover:outline-[#ffbd59] focus:outline-[#ffbd59]"
+            className="p-2 bg-transparent  border-y-0 border-x-0 hover:border-b-2 hover:border-b-[#ffbd59] focus:border-[#ffbd59]"
             aria-label={"language-picker"}
           >
             <option className="p-2  " value="en">
