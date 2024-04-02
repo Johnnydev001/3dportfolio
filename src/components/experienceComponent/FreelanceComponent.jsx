@@ -17,7 +17,8 @@ export const FreelanceComponent = () => {
           </div>
           <div className="text-center text-gray-400 font-thin md:text-xl sm:text-xl xs:text-md  text-md grid gap-2 items-left ">
             Analysed the requirements, estimated the core functionalities,
-            designed the layout, developed and deployed the whole website.
+            designed the layout, developed and deployed the whole single page
+            application.
           </div>
           <ul className="flex gap-3 items-center text-xs justify-center pt-4 content-center">
             <li className="px-2 py-1 rounded-lg bg-gray-200 text-gray-700   ">

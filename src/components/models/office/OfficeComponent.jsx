@@ -18,7 +18,7 @@ import {
   renderOutline,
   renderTooltip,
 } from "@components/utils/scene-utils";
-import { applyProps, useThree } from "@react-three/fiber";
+import { applyProps, useFrame, useThree } from "@react-three/fiber";
 
 import { LinkedInIcon } from "@components/icons/LinkedInIcon.jsx";
 import { TwitterIcon } from "@components/icons/TwitterIcon.jsx";
@@ -29,6 +29,9 @@ import { useTranslation } from "react-i18next";
 import { AboutComponent } from "@components/AboutComponent.jsx";
 import HeroComponent from "@components/HeroComponent.jsx";
 import { Vector3 } from "three";
+import { ExperienceComponent } from "@components/experienceComponent/ExperienceComponent.jsx";
+import { FooterComponent } from "@components/FooterComponent.jsx";
+import { HeaderComponent } from "@components/HeaderComponent.jsx";
 
 export function OfficeComponent({
   cameraControlsRef,
@@ -82,6 +85,22 @@ export function OfficeComponent({
       toneMapped: false,
     });
   }, [materials.phonescreen, materials.Laptopscreen]);
+
+  useEffect(() => {
+    let timeout;
+    const handleResize = () => {
+      clearTimeout(timeout);
+
+      setAdjustCamera(true);
+
+      timeout = setTimeout(() => {
+        setAdjustCamera(false);
+      }, 100);
+    };
+    window.addEventListener("resize", handleResize);
+
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   useEffect(() => {
     setTimeout(() => {
@@ -161,7 +180,9 @@ export function OfficeComponent({
   const renderLaptopContent = () => {
     return (
       <div
-        className={"rounded-xl  select-text max-h-[1200px] overflow-y-auto"}
+        className={
+          "rounded-xl  select-text max-h-[1200px] overflow-y-auto w-full min-w-full"
+        }
         onScrollCapture={(e) => {
           setIsCameraControlsEnabled(false);
         }}
@@ -189,10 +210,23 @@ export function OfficeComponent({
           setIsCameraControlsEnabled(false);
         }}
       >
-        <HeroComponent />
-        <AboutComponent />
-        <HeroComponent />
-        <AboutComponent />
+        <main className="overflow-x-hidden xs:w-[844px] xs:h-[844px] md:h-full lg:h-full xl:h-full md:w-full lg:w-full xl:w-full bg-slate-900 ">
+          <HeroComponent />
+
+          <AboutComponent />
+          <hr
+            className={
+              "sm:max-w-lg md:max-w-2xl h-[0.5px] mx-auto  bg-gray-100 border-0 rounded "
+            }
+          />
+          <ExperienceComponent />
+        </main>
+        <div className={"bg-slate-900"}>
+          <FooterComponent
+            isNightToggleIconClick={state.isNightModeToggled}
+            isWebsite={true}
+          />
+        </div>
       </div>
     );
   };
@@ -202,7 +236,7 @@ export function OfficeComponent({
       <aside
         className={`bg-opacity-30  ${
           state.phone.on ? "brightness-100" : "brightness-0"
-        } p-5  rounded-sm grid space-y-4  justify-center  bg-cover bg-no-repeat bg-center bg-[url('public/imgs/background.svg')] `}
+        } p-5  rounded-sm grid space-y-4  justify-center  bg-cover bg-no-repeat bg-center bg-[url('public/imgs/blues.jpg')] `}
       >
         <article
           className={
@@ -638,14 +672,19 @@ export function OfficeComponent({
                     height={3.5}
                   />
                   <Html
+                    wrapperClass={"w-screen min-w-full"}
                     className={"border-none overflow-y-auto"}
                     position={[-0.0425, 2, -0.95]}
-                    scale={[0.062, 0.063, 0.1]}
+                    scale={[
+                      viewport.width * 0.0023,
+                      viewport.height * 0.00352,
+                      0.1,
+                    ]}
                     transform
-                    center
                     occlude={"raycast"}
-                    rotation={[1.5, 3.14, 3.14]}
+                    rotation={[1.6, 3.14, 3.14]}
                     as={"section"}
+                    fullscreen={true}
                   >
                     {renderLaptopContent()}
                   </Html>

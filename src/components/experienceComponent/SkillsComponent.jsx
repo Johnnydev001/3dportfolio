@@ -8,7 +8,7 @@ const SkillText = ({ skill, level }) => {
     <div
       className={`flex gap-5 text-white  max-w-full items-center align-middle ${progressWidth[level]}`}
     >
-      <div className="lg:text-xl md:text-lg sm:text-md text-xl text-white py-2 pl-1 text-left  flex-auto  max-md:max-w-full">
+      <div className="lg:text-lg md:text-md sm:text-sm text-lg text-white py-2 pl-1 text-left  flex-auto  max-md:max-w-full">
         {skill}
       </div>
       <div className="lg:text-lg md:text-md sm:text-sm text-md text-white py-2 pr-1 text-right justify-self-end flex self-center mt-3.5 ">
@@ -20,9 +20,14 @@ const SkillText = ({ skill, level }) => {
 const SkillBar = ({ level }) => {
   return (
     <div
-      className={`bg-[rgba(84,212,228,1)] flex flex-col justify-center items-start  rounded-full ${progressWidth[level]}`}
+      className={`flex flex-col justify-center items-start bg-slate-800/80 rounded-lg w-full`}
     >
-      <div className={`shrink-0 ${progressWidth[level]} h-2 rounded-full `} />
+      <div
+        style={{
+          backgroundImage: "linear-gradient(270deg, #ffbd59 0%, #066ffa 100%)",
+        }}
+        className={` shrink-0 ${progressWidth[level]} h-2 rounded-lg `}
+      />
     </div>
   );
 };
@@ -59,13 +64,13 @@ export const SkillsComponent = () => {
   }
 
   return (
-    <div className="max-w-[1240px] mx-auto px-4 md:grid  sm:grid  xs:gap-y-2 sm:gap-y-5 md:gap-y-10 lg:gap-y-10">
+    <div className=" mx-auto px-4 md:grid  sm:grid  xs:gap-y-2 sm:gap-y-5 md:gap-y-10 lg:gap-y-10 justify-center">
       <h4 className="flex flex-col justify-center text-center mx-auto  lg:text-4xl md:text-3xl sm:text-2xl text-xl uppercase text-white py-2 border-b-2 border-b-[#ffbd59] mb-2">
         Expertise
       </h4>
 
-      <section className="flex flex-col self-center w-full max-w-[1500px] max-md:mt-10 max-md:max-w-full">
-        <p className="w-full  max-md:max-w-full lg:text-2xl md:text-xl sm:text-lg text-lg text-white py-2 text-left mb-4">
+      <section className="flex flex-col self-center max-md:mt-10 w-full ">
+        <p className="w-full max-md:max-w-full lg:text-xl md:text-lg sm:text-md text-xl text-white py-2 text-left mb-4">
           Technical skills:
         </p>
         <div className={"p-4"}>
@@ -78,8 +83,8 @@ export const SkillsComponent = () => {
         </div>
       </section>
 
-      <section className="grid space-y-5 justify-between  self-center mt-12 w-full text-4xl text-white max-w-[700px] max-md:flex-wrap  max-md:max-w-full">
-        <p className="w-full  max-md:max-w-full lg:text-2xl md:text-xl sm:text-lg text-lg text-white py-2 uppercase text-left mb-4">
+      <section className="grid space-y-5 justify-between  self-center mt-12 w-full text-4xl text-white max-md:flex-wrap max-w-full">
+        <p className="w-full  max-md:max-w-full lg:text-xl md:text-lg sm:text-md text-xl text-white py-2 text-left mb-4">
           Soft skills:
         </p>
 
