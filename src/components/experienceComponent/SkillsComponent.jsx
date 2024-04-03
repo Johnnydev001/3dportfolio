@@ -53,7 +53,6 @@ export const SkillsComponent = () => {
     },
     { name: "Git", url: "/icons/git.svg" },
   ];
-
   const languages = [
     { language: "Portuguese", level: "Native" },
     { language: "English", level: "Advanced" },
