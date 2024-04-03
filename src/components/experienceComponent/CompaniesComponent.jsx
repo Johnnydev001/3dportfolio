@@ -39,7 +39,7 @@ export const CompaniesComponent = () => {
   ];
 
   return (
-    <article className="flex gap-5 text-3xl font-bold text-blue-700 max-md:flex-wrap">
+    <article className="flex gap-5 text-3xl font-bold text-blue-700 max-md:flex-wrap px-5">
       <img
         loading="lazy"
         src={"/imgs/companiesDots.svg"}

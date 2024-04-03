@@ -1,7 +1,7 @@
-export const LinkedInIcon = () => {
+export const LinkedInIcon = ({ height = "h-4", width = "w-4" }) => {
   return (
     <svg
-      className="h-4 w-4  rounded-full"
+      className={`${height} ${width} rounded-full`}
       viewBox="0 0 32 32"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

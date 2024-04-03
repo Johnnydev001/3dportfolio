@@ -43,7 +43,7 @@ export default function HeroComponent() {
             <a
               title="Send E-mail"
               href={"mailto:j.pedroabrantessaraiva@gmail.com"}
-              className="text-lg text-center text-white hover:bg-[#066ffa] bg-[#004aad] transition duration-700 ease-in-out hover:scale-[1.05] hover:shadow-2xl w-[200px] rounded-md font-medium my-6  py-3 "
+              className="animate-pulse text-lg text-center text-white hover:bg-[#ffbd59] bg-[#a67c3c] transition duration-700 ease-in-out hover:scale-[1.05] shadow-2xl w-[200px] rounded-md font-medium my-6  py-3 "
             >
               Contact me
             </a>

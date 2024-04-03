@@ -1,12 +1,11 @@
 import { CompaniesComponent } from "@components/experienceComponent/CompaniesComponent.jsx";
-import { SkillsComponent } from "@components/experienceComponent/SkillsComponent.jsx";
 import { FreelanceComponent } from "@components/experienceComponent/FreelanceComponent.jsx";
 
 export const ExperienceComponent = () => {
   return (
     <section
       id="experience"
-      className={`w-full  sm:py-[5rem] md:py-[10rem] grid gap-y-5 justify-center text-left bg-slate-900
+      className={`w-full sm:py-[5rem] md:py-[10rem] grid gap-y-5 justify-center text-left bg-slate-900
           } `}
       //ref={(el) => (aboutRef = el)}
     >
@@ -15,14 +14,6 @@ export const ExperienceComponent = () => {
           Experience
         </h3>
         <CompaniesComponent />
-      </section>
-
-      <section
-        className={
-          "max-w-[1240px] mx-auto px-4 md:grid  sm:grid  xs:gap-y-2 sm:gap-y-5 md:gap-y-10 lg:gap-y-10"
-        }
-      >
-        <SkillsComponent />
         <FreelanceComponent />
       </section>
     </section>

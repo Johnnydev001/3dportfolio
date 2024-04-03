@@ -1,7 +1,7 @@
-export const EmailIcon = () => {
+export const EmailIcon = ({ height = "h-4", width = "w-3.5" }) => {
   return (
     <svg
-      className={"h-4 w-3.5 rounded-full"}
+      className={`${height} ${width} rounded-full`}
       viewBox="0 0 32 32"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

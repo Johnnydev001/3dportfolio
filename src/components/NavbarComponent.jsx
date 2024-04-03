@@ -121,7 +121,7 @@ export const NavbarComponent = ({
         className={
           nav
             ? "text-black items-center fixed left-0 top-0  xs:w-[12%] sm:w-[14%] md:w-[14%] h-full border-r border-r-gray-900 bg-white ease-in-out duration-500 z-10 grid grid-rows-[0.15fr_0.2fr_0.2fr_0.2fr_0.1fr] text-center justify-center justify-items-center"
-            : "items-center ease-in-out duration-500 fixed left-[-100%]"
+            : "items-center ease-in-out duration-500 fixed left-[-100%] "
         }
       >
         <li className="flex justify-items-center justify-center">

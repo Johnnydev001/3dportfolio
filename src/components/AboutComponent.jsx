@@ -2,7 +2,7 @@ export const AboutComponent = () => {
   return (
     <section
       id="about"
-      className={`w-full sm:py-[5rem] md:py-[10rem] grid gap-y-5 justify-center text-left 
+      className={`w-full sm:py-[5rem] md:py-[10rem] grid gap-y-5 justify-center text-left px-5
           } `}
       //ref={(el) => (aboutRef = el)}
     >
@@ -12,11 +12,20 @@ export const AboutComponent = () => {
             About me
           </h3>
         </aside>
-        <blockquote className="max-w-[700px] font-thin md:text-xl sm:text-md xs:text-sm  text-md grid gap-2 items-left xs:text-center sm:text-center md:text-center lg:text-center text-white">
-          I'm a software developer from Portugal, with a strong affinity for 3D
-          modeling and natural language processing. Beyond coding, I'm a music
-          enthusiast and advocate for a balanced, healthy lifestyle. I love to
-          travel and meet new cultures.
+        <blockquote className="max-w-[700px] font-thin md:text-xl sm:text-md xs:text-sm  text-md grid gap-4 items-left xs:text-center sm:text-center md:text-center lg:text-center text-white">
+          I'm a software developer, currently living in the beautiful country
+          side of Portugal.
+          <p>
+            I've started my career as a full-stack developer, but I've been
+            specializing in front-end development. Currently i'm becoming an
+            affiliate of 3D on the web.
+          </p>
+          <p>
+            Beyond work, I'm a music enthusiast and advocate for a balanced,
+            healthy lifestyle. I love to travel and meet new cultures. I'm very
+            curious about new things and i try to enjoy life as much as
+            possible.
+          </p>
         </blockquote>
       </section>
     </section>

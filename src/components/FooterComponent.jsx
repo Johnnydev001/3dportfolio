@@ -1,4 +1,4 @@
-import { linkedInUrl } from "src/constants";
+import { githubUrl, linkedInUrl, twitterUrl } from "src/constants";
 import { SunIcon } from "./icons/SunIcon";
 import { MoonIcon } from "./icons/MoonIcon";
 import { AudioIcon } from "./icons/audio-icon/AudioIcon";
@@ -6,6 +6,10 @@ import React, { useCallback, useState } from "react";
 import { QuestionIcon } from "./icons/QuestionIcon";
 import { InformationIcon } from "@components/icons/InformationIcon.jsx";
 import { useTranslation } from "react-i18next";
+import { LinkedInIcon } from "@components/icons/LinkedInIcon.jsx";
+import { TwitterIcon } from "@components/icons/TwitterIcon.jsx";
+import { GitHubIcon } from "@components/icons/GitHubIcon.jsx";
+import { EmailIcon } from "@components/icons/EmailIcon.jsx";
 
 export const FooterComponent = ({
   isNightToggleIconClick,
@@ -44,9 +48,9 @@ export const FooterComponent = ({
   );
 
   return isWebsite ? (
-    <aside className="flex align-items-center justify-center text-center mx-auto font-thin text-md pb-10 mb-0 items-center">
+    <aside className="flex align-items-center  justify-evenly text-center mx-auto font-thin text-md pb-10 mb-0 items-center">
       <a
-        className="text-white items-center font-thin text-lg"
+        className="text-white sm:max-w-[8rem] md:max-w-full lg:max-w-full items-center font-thin lg:text-lg md:text-md sm:text-sm xs:text-xs justify-self-center "
         href={linkedInUrl}
         title="Open LinkedIn"
       >
@@ -54,11 +58,47 @@ export const FooterComponent = ({
           João Saraiva <strong>&copy;</strong> 2024 - All Rights Reserved.
         </p>
       </a>
+      <div className="flex sm:grid sm:grid-cols-2 sm:grid-rows-2 sm:gap-2 md:flex-row lg:flex-row  justify-center items-center gap-6">
+        <a
+          href={linkedInUrl}
+          title={"Open LinkedIn"}
+          onClick={(event) => handleClick(event, "toggleAudio")}
+          aria-label={"Open LinkedIn"}
+        >
+          <LinkedInIcon height={"h-[2rem]"} width={"w-[2rem]"} />
+        </a>
+        <a
+          href={twitterUrl}
+          title={"Open Twitter"}
+          aria-label={"Open Twitter"}
+          onClick={(event) => handleClick(event, "toggleNightDayMode")}
+        >
+          <TwitterIcon height={"h-[2rem]"} width={"w-[2rem]"} />
+        </a>
+
+        <a
+          href={githubUrl}
+          title={"Open GitHub"}
+          aria-label={"Open GitHub"}
+          onClick={(event) => handleClick(event, "toggleNightDayMode")}
+        >
+          <GitHubIcon height={"h-[1.75rem]"} width={"w-[2rem]"} />
+        </a>
+
+        <a
+          href={"mailto:j.pedroabrantessaraiva@gmail.com"}
+          title={"Send E-mail"}
+          aria-label={"send email"}
+          onClick={(event) => handleClick(event, "toggleNightDayMode")}
+        >
+          <EmailIcon height={"h-[1.75rem]"} width={"w-[2rem]"} />
+        </a>
+      </div>
     </aside>
   ) : (
     <aside className="  grid grid-cols-5 align-items-center justify-evenly text-white w-full text-center mx-auto font-thin text-md mb-10 items-center rounded-full">
       <a
-        className="text-white items-center font-thin text-lg xs:col-start-0 xs:col-span-2 sm:col-start-1 sm:col-span-1  md:col-start-3 md:col-span-1 lg:col-start-3 lg:col-span-1 xl:col-start-3 xl:col-span-1  justify-self-center "
+        className="text-white items-center font-thin lg:text-lg md:text-md sm:text-sm xs:text-xs xs:col-start-0 xs:col-span-2 sm:col-start-1 sm:col-span-1  md:col-start-3 md:col-span-1 lg:col-start-3 lg:col-span-1 xl:col-start-3 xl:col-span-1  justify-self-center "
         href={linkedInUrl}
         title="Open LinkedIn"
       >
