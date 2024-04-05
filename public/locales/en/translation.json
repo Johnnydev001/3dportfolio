@@ -5,7 +5,7 @@
     "return": "Return to home page"
   },
   "navbar": {
-    "about": "Home",
+    "about": "About",
     "experience": "Experience",
     "english": "EN",
     "portuguese": "PT"
@@ -31,7 +31,8 @@
     "informationDialog": {
       "title": "Information:",
       "subTitle": "In this 3D world, the user can rotate, zoom and interact with environment objects in order to know more about me and my career as a software developer. ",
-      "enjoy": "Enjoy and feel free to contact me.",
+      "madeWith": "Made with Astro JS, React, Three JS, Blender and Tailwind CSS",
+
       "close": "Close"
     }
   }

@@ -32,8 +32,8 @@ export default function HeroComponent() {
     >
       <article className="max-w-[1240px] mx-auto px-4 flex  justify-items-center items-center">
         <aside className="flex flex-col md:justify-start lg:justify-start md:text-left lg:text-left text-center mx-auto  ">
-          <h1 className="text-gray-400 max-w-[500px] xs:text-md  sm:text-xl md:text-xl  text-md  font-bold py-2">
-            Hey! I'm João,
+          <h1 className="text-gray-200 max-w-[500px] xs:text-xl sm:text-xl md:text-2xl lg:text-3xl  text-2xl font-bold py-2">
+            Hi! I'm João,
           </h1>
           <h2 className=" max-w-[500px] lg:text-6xl md:text-5xl sm:text-4xl text-2xl  uppercase text-white py-2">
             Creative web developer
@@ -43,7 +43,7 @@ export default function HeroComponent() {
             <a
               title="Send E-mail"
               href={"mailto:j.pedroabrantessaraiva@gmail.com"}
-              className="animate-pulse text-lg text-center text-white hover:bg-[#ffbd59] bg-[#a67c3c] transition duration-700 ease-in-out hover:scale-[1.05] shadow-2xl w-[200px] rounded-md font-medium my-6  py-3 "
+              className="hover:animate-pulse text-lg text-center text-white hover:bg-[#ffbd59] bg-[#a67c3c] transition duration-700 ease-in-out hover:scale-[1.05] shadow-2xl w-[200px] rounded-md font-medium my-6  py-3 "
             >
               Contact me
             </a>

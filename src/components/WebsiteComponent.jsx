@@ -10,7 +10,7 @@ export const WebsiteComponent = ({ state }) => {
   return (
     <>
       <HeaderComponent
-        isNightToggleIconClick={state.isNightModeToggled}
+        isNightModeToggled={state.isNightModeToggled}
         isWebsite={false}
       />
       <main className="pt-24 overflow-x-hidden xs:w-[844px] xs:h-[844px] md:h-full lg:h-full xl:h-full md:w-full lg:w-full xl:w-full bg-slate-900 ">

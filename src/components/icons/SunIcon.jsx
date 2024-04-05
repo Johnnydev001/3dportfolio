@@ -1,14 +1,12 @@
-export const SunIcon = ({ onClick }) => {
+export const SunIcon = ({ color = "stroke-white" }) => {
   return (
     <svg
-      onClick={onClick}
-      className="h-[1.75rem] w-[1.75rem] xs:w-[1rem] sm:w-[1.25rem] md:w-[1.5rem] lg:w-[1.5rem] stroke-white hover:stroke-[1.25] hover:animate-pulse "
+      className={`h-[1.75rem] w-[1.75rem] xs:w-[1rem] sm:w-[1.25rem] md:w-[1.5rem] lg:w-[1.5rem] ${color} hover:stroke-[1.25] hover:animate-pulse`}
       version="1.1"
       id="_x32_"
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 512 512"
-      fill="#ffffff"
-      stroke="#ffffff"
+      fill={`${color.split("-")[1]}`}
     >
       <g>
         <path d="M202.946,92.729h-0.008c-0.008,0-0.008,0.008-0.016,0.008L202.946,92.729z" />

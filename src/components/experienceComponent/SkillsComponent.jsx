@@ -56,8 +56,8 @@ export const SkillsComponent = () => {
   const languages = [
     { language: "Portuguese", level: "Native" },
     { language: "English", level: "Advanced" },
+    { language: "Spanish", level: "Advanced" },
     { language: "German", level: "Intermediate" },
-    { language: "Spanish", level: "Intermediate" },
     { language: "French", level: "Intermediate" },
   ];
 
@@ -138,6 +138,29 @@ export const SkillsComponent = () => {
               <LanguageBar level={skill.level} />
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="flex flex-col self-center max-md:mt-10 w-full ">
+        <p className="w-full underline max-md:max-w-full lg:text-xl md:text-lg sm:text-md text-xl text-white py-2 text-left mb-4">
+          Education
+        </p>
+        <div className={"p-4"}>
+          <div
+            className={`flex gap-5 text-white  max-w-full items-center align-middle`}
+          >
+            <div className="lg:text-xl md:text-lg sm:text-md text-xl text-white py-2 pl-1 text-left  flex-auto  max-md:max-w-full">
+              Bachelor/Master in Computer Science at:
+            </div>
+
+            <a
+              href="https://www.ubi.pt/"
+              title={"Open website"}
+              className="rounded-lg p-2 border-[1px] lg:text-lg md:text-sm sm:text-xs text-md  py-2 pl-1 text-center text-gray-300 flex-auto  max-md:max-w-full"
+            >
+              Universidade da Beira Interior
+            </a>
+          </div>
         </div>
       </section>
     </div>

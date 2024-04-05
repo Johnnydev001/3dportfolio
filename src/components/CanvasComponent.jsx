@@ -11,7 +11,6 @@ export const CanvasComponent = (props) => {
   const [displayInformationDialog, setDisplayInformationDialog] =
     useState(false);
 
-  const [adjustCamera, setAdjustCamera] = useState(false);
   const [maxPolarAngle, setMaxPolarAngle] = useState(Math.PI / 2.5);
 
   const cameraControlsRef = useRef();
@@ -48,8 +47,13 @@ export const CanvasComponent = (props) => {
         break;
       }
 
-      case "toggleNightDayMode": {
-        dispatch({ type: "toggleNightDayMode" });
+      case "toggleNightMode": {
+        dispatch({ type: "toggleNightMode" });
+        break;
+      }
+
+      case "toggleDayMode": {
+        dispatch({ type: "toggleDayMode" });
         break;
       }
 
@@ -80,8 +84,12 @@ export const CanvasComponent = (props) => {
     document.addEventListener("toggleExperienceClick", (event) =>
       handleEventListeners(event, "navbarClick"),
     );
-    document.addEventListener("toggleNightDayMode", (event) =>
-      handleEventListeners(event, "toggleNightDayMode"),
+    document.addEventListener("toggleNightMode", (event) =>
+      handleEventListeners(event, "toggleNightMode"),
+    );
+
+    document.addEventListener("toggleDayMode", (event) =>
+      handleEventListeners(event, "toggleDayMode"),
     );
     // to be used when the ragdoll is implemented
     document.addEventListener("toggleGameMode", (event) =>
@@ -123,7 +131,7 @@ export const CanvasComponent = (props) => {
           : " bg-gradient-radial from-[#ffffff] to-[#3b4852]"
       }`}
     >
-      <HeaderComponent isNightToggleIconClick={state.isNightModeToggled} />
+      <HeaderComponent isNightModeToggled={state.isNightModeToggled} />
       <main className="relative overflow-hidden xs:w-[844px] xs:h-[844px] md:h-full lg:h-full xl:h-full md:w-full lg:w-full xl:w-full ">
         <WorldComponent
           state={state}
@@ -131,7 +139,6 @@ export const CanvasComponent = (props) => {
           springs={springs}
           api={api}
           dispatch={dispatch}
-          setAdjustCamera={setAdjustCamera}
           maxPolarAngle={maxPolarAngle}
           setMaxPolarAngle={setMaxPolarAngle}
           errors={errors}

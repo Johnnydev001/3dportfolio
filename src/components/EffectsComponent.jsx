@@ -6,7 +6,12 @@ import {
   RandomizedLight,
   SoftShadows,
 } from "@react-three/drei";
-import { Bloom, EffectComposer } from "@react-three/postprocessing";
+import {
+  Autofocus,
+  Bloom,
+  DepthOfField,
+  EffectComposer,
+} from "@react-three/postprocessing";
 
 export const EffectsComponent = ({
   isNightModeToggled = false,
@@ -59,7 +64,7 @@ export const EffectsComponent = ({
             <planeGeometry args={[1000, 1000]} />
             <shadowMaterial
               transparent
-              opacity={isNightModeToggled ? 0.25 : 0.7}
+              opacity={isNightModeToggled ? 0.7 : 0.45}
             />
           </mesh>
         </>

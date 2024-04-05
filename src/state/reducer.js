@@ -106,10 +106,16 @@ export const reducer = (state, action) => {
       };
 
     // General stuff
-    case "toggleNightDayMode":
+    case "toggleNightMode":
       return {
         ...state,
-        isNightModeToggled: !state.isNightModeToggled,
+        isNightModeToggled: true,
+      };
+
+    case "toggleDayMode":
+      return {
+        ...state,
+        isNightModeToggled: false,
       };
 
     case "toggleGameMode":

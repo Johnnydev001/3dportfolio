@@ -12,7 +12,6 @@ export const WorldComponent = ({
   springs,
   api,
   dispatch,
-  setAdjustCamera,
   maxPolarAngle,
   setMaxPolarAngle,
   errors,
@@ -77,7 +76,7 @@ export const WorldComponent = ({
               isPerformanceDegraded={isPerformanceDegraded}
             />
 
-            <Center disableX={true}>
+            <Stage>
               <OfficeComponent
                 cameraControlsRef={cameraControlsRef}
                 springs={springs}
@@ -85,12 +84,10 @@ export const WorldComponent = ({
                 state={state}
                 dispatch={dispatch}
                 isNightModeToggled={state.isNightModeToggled}
-                adjustCamera={false}
-                setAdjustCamera={setAdjustCamera}
                 maxPolarAngle={maxPolarAngle}
                 setMaxPolarAngle={setMaxPolarAngle}
               />
-            </Center>
+            </Stage>
           </Suspense>
         </Canvas>
       ) : (

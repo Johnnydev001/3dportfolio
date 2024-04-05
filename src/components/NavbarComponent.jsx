@@ -1,14 +1,19 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, useReducer } from "react";
 import { useTranslation } from "react-i18next";
 import { HamburgerIcon } from "@components/icons/HamburgerIcon.jsx";
 import { DownloadIcon } from "@components/icons/DownloadIcon.jsx";
 import cvFile from "/files/cv.pdf";
+import { SunIcon } from "@components/icons/SunIcon.jsx";
+import { MoonIcon } from "@components/icons/MoonIcon.jsx";
 
 export const NavbarComponent = ({
-  isNightToggleIconClick = false,
+  isNightModeToggled = false,
   isWebsite = false,
 }) => {
   const [nav, setNav] = useState(false);
+
+  const [displayMoonIcon, setDisplayMoonIcon] = useState(false);
+
   let logoRef = useRef();
   let itemsRef = useRef();
 
@@ -17,6 +22,7 @@ export const NavbarComponent = ({
   const handleNav = () => {
     setNav(!nav);
   };
+
   const handleClick = (event, action) => {
     event.stopPropagation();
     event.preventDefault();
@@ -28,6 +34,16 @@ export const NavbarComponent = ({
       }
       case "toggleExperienceClick": {
         document.dispatchEvent(new CustomEvent("toggleExperienceClick"));
+        break;
+      }
+
+      case "toggleNightMode": {
+        document.dispatchEvent(new CustomEvent("toggleNightMode"));
+        break;
+      }
+
+      case "toggleDayMode": {
+        document.dispatchEvent(new CustomEvent("toggleDayMode"));
         break;
       }
     }
@@ -52,12 +68,7 @@ export const NavbarComponent = ({
       className="xs:max-w-[1240px] mx-auto text-white lg:text-lg xl:text-xl md:text-md sm:text-sm xs:text-xs font-normal top-0 w-full h-12 flex justify-between gap-4 items-center z-50 absolute backdrop-filter pt-14 px-20"
       id="navbar"
     >
-      <a
-        ref={(el) => (logoRef = el)}
-        className="xs:hidden xs:invisible uppercase col-start-1 col-end-2   p-1"
-        href="/"
-        title="Logo"
-      >
+      <a ref={(el) => (logoRef = el)} className="p-1" href="/" title="Logo">
         <img
           className={"w-36 rounded-full"}
           src={"/imgs/logoWhite.svg"}
@@ -102,7 +113,28 @@ export const NavbarComponent = ({
           </select>
         </li>
 
-        <li>
+        <li
+          className={"flex space-x-4 items-center justify-center leading-[1px]"}
+        >
+          <div>
+            {isNightModeToggled ? (
+              <button
+                title={"Enable day mode"}
+                aria-label={"enable day mode"}
+                onClick={(event) => handleClick(event, "toggleDayMode")}
+              >
+                <SunIcon />
+              </button>
+            ) : (
+              <button
+                title={"Enable night mode"}
+                aria-label={"enable night mode"}
+                onClick={(event) => handleClick(event, "toggleNightMode")}
+              >
+                <MoonIcon />
+              </button>
+            )}
+          </div>
           <a
             title="Download CV PDF"
             href={cvFile}
@@ -172,7 +204,31 @@ export const NavbarComponent = ({
           </select>
         </li>
 
-        <li className={"-rotate-90"}>
+        <li
+          className={
+            "flex space-x-4 items-center justify-center leading-[1px] -rotate-90"
+          }
+        >
+          <div>
+            {isNightModeToggled ? (
+              <button
+                title={"Enable day mode"}
+                aria-label={"enable day mode"}
+                onClick={(event) => handleClick(event, "toggleDayMode")}
+              >
+                <SunIcon color={"stroke-black"} />
+              </button>
+            ) : (
+              <button
+                title={"Enable night mode"}
+                aria-label={"enable night mode"}
+                onClick={(event) => handleClick(event, "toggleNightMode")}
+              >
+                <MoonIcon color={"stroke-black"} />
+              </button>
+            )}
+          </div>
+
           <a
             aria-label={"download-icon"}
             title="Download CV PDF"
