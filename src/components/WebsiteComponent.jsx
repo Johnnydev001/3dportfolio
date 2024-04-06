@@ -5,6 +5,7 @@ import HeroComponent from "@components/HeroComponent.jsx";
 import { AboutComponent } from "@components/AboutComponent.jsx";
 import { ExperienceComponent } from "@components/experienceComponent/ExperienceComponent.jsx";
 import { ExpertiseComponent } from "@components/ExpertiseComponent.jsx";
+import { ProjectsComponent } from "@components/experienceComponent/ProjectsComponent.jsx";
 
 export const WebsiteComponent = ({ state }) => {
   return (
@@ -17,17 +18,12 @@ export const WebsiteComponent = ({ state }) => {
         <HeroComponent />
 
         <AboutComponent />
-        <hr
-          className={
-            "sm:max-w-lg md:max-w-2xl h-[0.5px] mx-auto  bg-gray-100 border-0 rounded "
-          }
-        />
+        <hr className={" h-[0.5px] mx-auto  bg-gray-100 border-0 rounded "} />
         <ExperienceComponent />
-        <hr
-          className={
-            "sm:max-w-lg md:max-w-2xl h-[0.5px] mx-auto  bg-gray-100 border-0 rounded "
-          }
-        />
+
+        <ProjectsComponent />
+        <hr className={" h-[0.5px] mx-auto  bg-gray-100 border-0 rounded "} />
+
         <ExpertiseComponent />
       </main>
       <footer className={"bg-slate-900 border-t-[0.25px] pt-8"}>

@@ -30,21 +30,15 @@ export const CompaniesComponent = () => {
         "Worked in several client projects, from backend to frontend and mobile development. Worked in an internal project. Attended French course classes.",
       date: "2019 - 2022",
     },
-    {
-      title: "Worten Covilhã",
-      description:
-        "Worked as a sales person in the technology/home appliance area. Dealt directly with customers, helping them with their needs and problems. Handled product replacement",
-      date: "2017 - 2018",
-    },
   ];
 
   return (
-    <article className="flex gap-5 text-3xl font-bold text-blue-700 max-md:flex-wrap px-5">
+    <article className="flex gap-5 text-3xl font-bold text-blue-700 max-md:flex-wrap px-5 items-center align-middle">
       <img
         loading="lazy"
         src={"/imgs/companiesDots.svg"}
         alt="Dots"
-        className="shrink-0 my-auto aspect-[0.08] w-[35px] max-md:hidden"
+        className=" align-top aspect-auto w-[35px] max-md:hidden"
       />
       <div className="flex flex-col flex-1 px-5 pb-2 max-md:max-w-full">
         {sections.map((section, index) => (

@@ -65,7 +65,7 @@ export const WrapperComponent = () => {
                 "xs:text-sm sm:text-md md:text-lg lg:text-xl mt-2 text-center font-thin text-gray-300"
               }
             >
-              Please pick one option:
+              Pick one option:
             </h3>
           </div>
           <div className="mt-4 flex xs:space-x-1 sm:space-x-2 md:space-x-4 lg:space-x-6 justify-items-center items-center justify-center mb-2">

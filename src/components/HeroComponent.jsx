@@ -24,7 +24,7 @@ export default function HeroComponent() {
   // }, []);
 
   return (
-    <article
+    <section
       id="hero"
       className={`mt-4 overflow-y-scroll py-10 w-full grid gap-y-5 justify-center text-center bg-[url('/imgs/background.svg')] bg-cover bg-no-repeat bg-center
           } `}
@@ -32,10 +32,14 @@ export default function HeroComponent() {
     >
       <article className="max-w-[1240px] mx-auto px-4 flex  justify-items-center items-center">
         <aside className="flex flex-col md:justify-start lg:justify-start md:text-left lg:text-left text-center mx-auto  ">
-          <h1 className="text-gray-200 max-w-[500px] xs:text-xl sm:text-xl md:text-2xl lg:text-3xl  text-2xl font-bold py-2">
-            Hi! I'm João,
+          <h1 className="text-gray-200 max-w-[700px] xs:text-xl sm:text-xl md:text-2xl lg:text-3xl  text-2xl py-2">
+            Hi! I am
           </h1>
-          <h2 className=" max-w-[500px] lg:text-6xl md:text-5xl sm:text-4xl text-2xl  uppercase text-white py-2">
+          <h2 className=" max-w-[700px] lg:text-6xl md:text-5xl sm:text-4xl text-2xl text-white py-2">
+            João Saraiva
+          </h2>
+
+          <h2 className=" max-w-[700px] lg:text-5xl md:text-4xl sm:text-3xl text-3xl  text-[#ffbd59] py-2">
             Creative web developer
           </h2>
 
@@ -56,6 +60,6 @@ export default function HeroComponent() {
           alt="Profile picture"
         />
       </article>
-    </article>
+    </section>
   );
 }

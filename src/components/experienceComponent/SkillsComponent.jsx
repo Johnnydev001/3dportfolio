@@ -42,16 +42,17 @@ export const SkillsComponent = () => {
     { name: "React", url: "/icons/react.svg" },
     { name: "Angular", url: "/icons/angular.svg" },
     { name: "Typescript", url: "/icons/typescript.svg" },
+    { name: "AEM", url: "/icons/adobe.svg" },
+    { name: "ThreeJS", url: "/icons/threejs.svg" },
+    { name: "AstroJS", url: "/icons/astro.svg" },
+    { name: "Git", url: "/icons/git.svg" },
     { name: "Kotlin", url: "/icons/kotlin.svg" },
     { name: "Java", url: "/icons/java.svg" },
     { name: "Python", url: "/icons/python.svg" },
-    { name: "AEM", url: "/icons/adobe.svg" },
-    { name: "ThreeJS", url: "/icons/threejs.svg" },
     {
       name: "ML / NLP",
       url: "/icons/ai.svg",
     },
-    { name: "Git", url: "/icons/git.svg" },
   ];
   const languages = [
     { language: "Portuguese", level: "Native" },
@@ -150,7 +151,7 @@ export const SkillsComponent = () => {
             className={`flex gap-5 text-white  max-w-full items-center align-middle`}
           >
             <div className="lg:text-xl md:text-lg sm:text-md text-xl text-white py-2 pl-1 text-left  flex-auto  max-md:max-w-full">
-              Bachelor/Master in Computer Science at:
+              Bachelor/Master's degree in Computer Science at:
             </div>
 
             <a
