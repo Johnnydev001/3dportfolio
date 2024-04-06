@@ -40,7 +40,7 @@ export const FooterComponent = ({
   );
 
   return isWebsite ? (
-    <aside className="flex align-items-center  justify-evenly text-center mx-auto font-thin text-md pb-10 mb-0 items-center">
+    <div className="flex align-items-center  justify-evenly text-center mx-auto font-thin text-md pb-10 mb-0 items-center">
       <a
         className="text-white sm:max-w-[8rem] md:max-w-full lg:max-w-full items-center font-thin lg:text-lg md:text-md sm:text-sm xs:text-xs justify-self-center "
         href={linkedInUrl}
@@ -86,7 +86,7 @@ export const FooterComponent = ({
           <EmailIcon height={"h-[1.75rem]"} width={"w-[2rem]"} />
         </a>
       </div>
-    </aside>
+    </div>
   ) : (
     <aside className="  grid grid-cols-5 align-items-center justify-evenly text-white w-full text-center mx-auto font-thin text-md mb-10 items-center rounded-full">
       <a

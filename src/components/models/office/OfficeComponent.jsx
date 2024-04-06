@@ -30,6 +30,8 @@ import { AboutComponent } from "@components/AboutComponent.jsx";
 import HeroComponent from "@components/HeroComponent.jsx";
 import { ExperienceComponent } from "@components/experienceComponent/ExperienceComponent.jsx";
 import { FooterComponent } from "@components/FooterComponent.jsx";
+import { ProjectsComponent } from "@components/experienceComponent/ProjectsComponent.jsx";
+import { ExpertiseComponent } from "@components/ExpertiseComponent.jsx";
 
 export function OfficeComponent({
   cameraControlsRef,
@@ -206,19 +208,21 @@ export function OfficeComponent({
           <HeroComponent />
 
           <AboutComponent />
-          <hr
-            className={
-              "sm:max-w-lg md:max-w-2xl h-[0.5px] mx-auto  bg-gray-100 border-0 rounded "
-            }
-          />
+          <hr className={" h-[0.5px] mx-auto  bg-gray-100 border-0 rounded "} />
           <ExperienceComponent />
+
+          <ProjectsComponent />
+          <hr className={" h-[0.5px] mx-auto  bg-gray-100 border-0 rounded "} />
+
+          <ExpertiseComponent />
         </main>
-        <div className={"bg-slate-900"}>
+
+        <footer className={"bg-slate-900 border-t-[0.25px] pt-8"}>
           <FooterComponent
             isNightToggleIconClick={state.isNightModeToggled}
             isWebsite={true}
           />
-        </div>
+        </footer>
       </div>
     );
   };
@@ -262,7 +266,7 @@ export function OfficeComponent({
         ref={cameraControlsRef}
         polarRotateSpeed={0.5}
         azimuthRotateSpeed={0.5}
-        enabled={isCameraControlsEnabled && adjustCamera}
+        enabled={isCameraControlsEnabled}
         maxPolarAngle={maxPolarAngle}
         minPolarAngle={0.5}
         dollySpeed={0.5}

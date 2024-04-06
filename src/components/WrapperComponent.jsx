@@ -47,6 +47,7 @@ export const WrapperComponent = () => {
         >
           <a className={"max-w-72"} href={"/"}>
             <img
+              loading={"lazy"}
               className={""}
               src={"/imgs/logoWhite.svg"}
               alt={"João Saraiva"}

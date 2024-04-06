@@ -8,7 +8,7 @@ export const PageNotFoundComponent = () => {
     <aside
       role={"alert"}
       className={
-        "h-full w-full flex  flex-col gap-y-4 items-center justify-center text-center text-white absolute bg-slate-900 "
+        "h-full w-full flex  flex-col gap-y-4 items-center justify-center text-center text-white absolute bg-[url('/imgs/companyBg.png')] bg-cover bg-no-repeat bg-center "
       }
     >
       <main className="h-full w-full flex flex-col justify-center text-base font-bold leading-5 text-center">
@@ -33,7 +33,7 @@ export const PageNotFoundComponent = () => {
               <a
                 href={"./"}
                 title={"Click to return to the home page"}
-                className="xs:text-sm sm:text-md md:text-md lg:text-xl text-lg text-center justify-center self-center xs:px-2 sm:px-3 md:px-5 lg:px-8 xs:py-1 sm:py-1 md:py-2 lg:py-3 mt-5 text-white rounded-lg  hover:bg-[#066ffa] bg-[#004aad] transition duration-700 ease-in-out hover:scale-[1.05] hover:shadow-2xl  font-medium my-6 "
+                className="xs:text-sm sm:text-md md:text-md lg:text-xl text-lg text-center justify-center self-center xs:px-2 sm:px-3 md:px-5 lg:px-8 xs:py-1 sm:py-1 md:py-2 lg:py-3 mt-5 text-white rounded-lg hover:bg-[#ffbd59] bg-[#a67c3c] transition duration-700 ease-in-out hover:scale-[1.05] shadow-2xl  font-medium my-6 "
               >
                 {t("pageNotFound.return")}
               </a>

@@ -70,6 +70,7 @@ export const NavbarComponent = ({
     >
       <a ref={(el) => (logoRef = el)} className="p-1" href="/" title="Logo">
         <img
+          loading={"lazy"}
           className={"w-36 rounded-full"}
           src={"/imgs/logoWhite.svg"}
           alt={"João Saraiva"}

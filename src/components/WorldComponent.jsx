@@ -76,7 +76,7 @@ export const WorldComponent = ({
               isPerformanceDegraded={isPerformanceDegraded}
             />
 
-            <Stage>
+            <Stage shadows={false} environment={null}>
               <OfficeComponent
                 cameraControlsRef={cameraControlsRef}
                 springs={springs}
