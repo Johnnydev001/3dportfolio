@@ -8,6 +8,8 @@ import { WorldComponent } from "@components/WorldComponent.jsx";
 import { initialState } from "../state/reducer.js";
 export const CanvasComponent = (props) => {
   const { state = initialState, dispatch } = props;
+  const [isCameraControlsEnabled, setIsCameraControlsEnabled] = useState(true);
+
   const [displayInformationDialog, setDisplayInformationDialog] =
     useState(false);
 
@@ -39,6 +41,8 @@ export const CanvasComponent = (props) => {
 
     switch (actionName) {
       case "navbarClick": {
+        setIsCameraControlsEnabled(true);
+
         setMaxPolarAngle(Math.PI / 2.5);
         api.start({
           rotation: [Math.PI / 2, 0, 0],
@@ -144,6 +148,8 @@ export const CanvasComponent = (props) => {
           errors={errors}
           loaded={loaded}
           progress={progress}
+          isCameraControlsEnabled={isCameraControlsEnabled}
+          setIsCameraControlsEnabled={setIsCameraControlsEnabled}
         />
       </main>
       <footer className="flex justify-center px-28 gap-4 items-center  font-normal z-[100000000] fixed -bottom-1 w-full h-10 xs:text-xs sm:text-sm md:text-md lg:text-md ">

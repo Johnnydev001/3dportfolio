@@ -44,11 +44,13 @@ export function OfficeComponent({
   setMaxPolarAngle,
   isCameraControlsEnabled,
   setIsCameraControlsEnabled,
+  adjustCamera,
+  setAdjustCamera,
 }) {
   const { nodes, materials, scene } = useGLTF("/models/office-transformed.glb");
   const groupRef = useRef();
   const { viewport, camera, gl } = useThree();
-  const [laptopContentWidth, setLaptopContentWidth] = useState("w-screen");
+  const [laptopContentWidth, setLaptopContentWidth] = useState("w-[100vw]");
 
   const [display3DText, setDisplay3DText] = useState(false);
   const [isResizing, setIsResizing] = useState(false);
@@ -81,13 +83,12 @@ export function OfficeComponent({
 
       setIsResizing(true);
       setIsCameraControlsEnabled(false);
-      setLaptopContentWidth(`w-[100vw]`);
+      setLaptopContentWidth(`w-[${viewport.width}rem]`);
 
       timeout = setTimeout(() => {
         setIsCameraControlsEnabled(true);
 
         setIsResizing(false);
-        setLaptopContentWidth(`w-[100vw]`);
       }, 250);
     };
     window.addEventListener("resize", handleResize);
@@ -121,6 +122,8 @@ export function OfficeComponent({
       case "laptopScreenClick": {
         setMaxPolarAngle(Math.PI / 2.5);
         dispatch({ type: "laptopOpenAction" });
+        setIsCameraControlsEnabled(true);
+
         cameraControlsRef.current.setLookAt(0, 3, 10, 0, -2, -5, true);
 
         break;
@@ -129,6 +132,7 @@ export function OfficeComponent({
       case "phoneClick": {
         setMaxPolarAngle(Math.PI / 3.3);
 
+        setIsCameraControlsEnabled(true);
         dispatch({ type: "phoneOnAction" });
         cameraControlsRef?.current?.setLookAt(
           6.25,
@@ -146,6 +150,7 @@ export function OfficeComponent({
         setMaxPolarAngle(Math.PI / 3.3);
 
         dispatch({ type: "postitAction" });
+        setIsCameraControlsEnabled(true);
 
         cameraControlsRef?.current?.setLookAt(-7, 1.4, 2, -7, -4, 0, true);
         break;
@@ -176,31 +181,44 @@ export function OfficeComponent({
         className={
           "rounded-xl select-text max-h-[1200px] overflow-y-auto w-full min-w-full"
         }
+        onClick={(e) => {
+          e.stopPropagation();
+
+          setAdjustCamera(false);
+        }}
         onScrollCapture={(e) => {
-          setIsCameraControlsEnabled(false);
+          e.stopPropagation();
+
+          setAdjustCamera(false);
         }}
         onScroll={(e) => {
-          setIsCameraControlsEnabled(false);
+          e.stopPropagation();
+
+          setAdjustCamera(false);
         }}
-        onPointerOver={() => {
-          setIsCameraControlsEnabled(false);
+        onPointerOver={(e) => {
+          e.stopPropagation();
+
+          setAdjustCamera(false);
           dispatch({ type: "laptopHoverAction" });
         }}
-        onPointerOut={() => {
-          setIsCameraControlsEnabled(true);
+        onPointerOut={(e) => {
+          e.stopPropagation();
+
+          setAdjustCamera(false);
           dispatch({ type: "laptopNotHoverAction" });
         }}
         onPointerUp={(e) => {
           e.stopPropagation();
-          setIsCameraControlsEnabled(true);
+          setAdjustCamera(false);
         }}
         onPointerDown={(e) => {
           e.stopPropagation();
-          setIsCameraControlsEnabled(false);
+          setAdjustCamera(false);
         }}
         onPointerEnter={(e) => {
           e.stopPropagation();
-          setIsCameraControlsEnabled(false);
+          setAdjustCamera(false);
         }}
       >
         <main className="overflow-x-hidden xs:w-[844px] xs:h-[844px] md:h-full lg:h-full xl:h-full md:w-full lg:w-full xl:w-full bg-slate-900 ">
@@ -261,7 +279,7 @@ export function OfficeComponent({
 
   return (
     <>
-      {isCameraControlsEnabled ? (
+      {!adjustCamera && isCameraControlsEnabled && (
         <CameraControls
           ref={cameraControlsRef}
           polarRotateSpeed={0.5}
@@ -274,7 +292,8 @@ export function OfficeComponent({
           minDistance={5.5}
           maxDistance={16}
         />
-      ) : (
+      )}
+      {!adjustCamera && !isCameraControlsEnabled && (
         <OrbitControls
           makeDefault
           enabled={!isCameraControlsEnabled}
@@ -282,7 +301,7 @@ export function OfficeComponent({
           minPolarAngle={0.5}
           zoomSpeed={0.5}
           minDistance={5.5}
-          maxDistance={16}
+          dragSpeed={0}
         />
       )}
 
@@ -682,10 +701,9 @@ export function OfficeComponent({
                     height={3.5}
                   />
                   <Html
-                    wrapperClass={"w-screen min-w-full"}
-                    className={`border-none overflow-y-auto  min-w-screen`}
-                    position={[-0.0425, 2, -0.95]}
-                    scale={[0.062, 0.063, 0.1]}
+                    className={`border-none overflow-y-auto w-[78rem]`}
+                    position={[-0.0425, 2, -1.01]}
+                    scale={[0.062, 0.06, 0.1]}
                     transform
                     occlude={"raycast"}
                     rotation={[1.6, 3.14, 3.14]}

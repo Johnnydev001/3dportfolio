@@ -17,10 +17,11 @@ export const WorldComponent = ({
   errors,
   loaded,
   progress,
+  isCameraControlsEnabled,
+  setIsCameraControlsEnabled,
 }) => {
   const [isPerformanceDegraded, setIsPerformanceDegraded] = useState(false);
   const [adjustCamera, setAdjustCamera] = useState(true);
-  const [isCameraControlsEnabled, setIsCameraControlsEnabled] = useState(true);
 
   const renderCustomLoader = () => {
     const mappedErrors = errors.map((error) => (
@@ -98,6 +99,8 @@ export const WorldComponent = ({
                 setMaxPolarAngle={setMaxPolarAngle}
                 isCameraControlsEnabled={isCameraControlsEnabled}
                 setIsCameraControlsEnabled={setIsCameraControlsEnabled}
+                adjustCamera={adjustCamera}
+                setAdjustCamera={setAdjustCamera}
               />
             </Stage>
           </Suspense>
