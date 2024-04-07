@@ -4,6 +4,7 @@ import {
   Html,
   useCursor,
   CameraControls,
+  OrbitControls,
 } from "@react-three/drei";
 import { a } from "@react-spring/three";
 import React, {
@@ -41,18 +42,16 @@ export function OfficeComponent({
   dispatch,
   maxPolarAngle = Math.PI / 2.5,
   setMaxPolarAngle,
+  isCameraControlsEnabled,
+  setIsCameraControlsEnabled,
 }) {
   const { nodes, materials, scene } = useGLTF("/models/office-transformed.glb");
   const groupRef = useRef();
   const { viewport, camera, gl } = useThree();
   const [laptopContentWidth, setLaptopContentWidth] = useState("w-screen");
 
-  const [isCameraControlsEnabled, setIsCameraControlsEnabled] = useState(true);
   const [display3DText, setDisplay3DText] = useState(false);
   const [isResizing, setIsResizing] = useState(false);
-  const [adjustCamera, setAdjustCamera] = useState(true);
-
-  const [modelScale] = useState([20, 20, 20]);
 
   const { t } = useTranslation();
 
@@ -81,15 +80,15 @@ export function OfficeComponent({
       clearTimeout(timeout);
 
       setIsResizing(true);
-      setIsCameraControlsEnabled(!isCameraControlsEnabled);
+      setIsCameraControlsEnabled(false);
       setLaptopContentWidth(`w-[100vw]`);
 
       timeout = setTimeout(() => {
-        setIsCameraControlsEnabled(!isCameraControlsEnabled);
+        setIsCameraControlsEnabled(true);
 
         setIsResizing(false);
         setLaptopContentWidth(`w-[100vw]`);
-      }, 50);
+      }, 250);
     };
     window.addEventListener("resize", handleResize);
 
@@ -262,18 +261,31 @@ export function OfficeComponent({
 
   return (
     <>
-      <CameraControls
-        ref={cameraControlsRef}
-        polarRotateSpeed={0.5}
-        azimuthRotateSpeed={0.5}
-        enabled={isCameraControlsEnabled}
-        maxPolarAngle={maxPolarAngle}
-        minPolarAngle={0.5}
-        dollySpeed={0.5}
-        truckSpeed={0}
-        minDistance={5.5}
-        maxDistance={16}
-      />
+      {isCameraControlsEnabled ? (
+        <CameraControls
+          ref={cameraControlsRef}
+          polarRotateSpeed={0.5}
+          azimuthRotateSpeed={0.5}
+          enabled={isCameraControlsEnabled}
+          maxPolarAngle={maxPolarAngle}
+          minPolarAngle={0.5}
+          dollySpeed={0.5}
+          truckSpeed={0}
+          minDistance={5.5}
+          maxDistance={16}
+        />
+      ) : (
+        <OrbitControls
+          makeDefault
+          enabled={!isCameraControlsEnabled}
+          maxPolarAngle={maxPolarAngle}
+          minPolarAngle={0.5}
+          zoomSpeed={0.5}
+          minDistance={5.5}
+          maxDistance={16}
+        />
+      )}
+
       <mesh
         ref={groupRef}
         scale={20}

@@ -1,6 +1,6 @@
 import { Canvas } from "@react-three/fiber";
 import { Perf } from "r3f-perf";
-import React, { Suspense, useState } from "react";
+import React, { Suspense, useEffect, useState } from "react";
 import { EffectsComponent } from "@components/EffectsComponent.jsx";
 import { Center, PerformanceMonitor, Stage } from "@react-three/drei";
 import { OfficeComponent } from "@components/models/office/OfficeComponent.jsx";
@@ -19,6 +19,8 @@ export const WorldComponent = ({
   progress,
 }) => {
   const [isPerformanceDegraded, setIsPerformanceDegraded] = useState(false);
+  const [adjustCamera, setAdjustCamera] = useState(true);
+  const [isCameraControlsEnabled, setIsCameraControlsEnabled] = useState(true);
 
   const renderCustomLoader = () => {
     const mappedErrors = errors.map((error) => (
@@ -49,6 +51,10 @@ export const WorldComponent = ({
     );
   };
 
+  useEffect(() => {
+    setAdjustCamera(!isCameraControlsEnabled);
+  }, [isCameraControlsEnabled]);
+
   return (
     <>
       {progress === 100 ? (
@@ -76,7 +82,11 @@ export const WorldComponent = ({
               isPerformanceDegraded={isPerformanceDegraded}
             />
 
-            <Stage shadows={false} environment={null}>
+            <Stage
+              shadows={false}
+              environment={null}
+              adjustCamera={adjustCamera}
+            >
               <OfficeComponent
                 cameraControlsRef={cameraControlsRef}
                 springs={springs}
@@ -86,6 +96,8 @@ export const WorldComponent = ({
                 isNightModeToggled={state.isNightModeToggled}
                 maxPolarAngle={maxPolarAngle}
                 setMaxPolarAngle={setMaxPolarAngle}
+                isCameraControlsEnabled={isCameraControlsEnabled}
+                setIsCameraControlsEnabled={setIsCameraControlsEnabled}
               />
             </Stage>
           </Suspense>
