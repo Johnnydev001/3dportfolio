@@ -1,10 +1,10 @@
 import { Canvas } from "@react-three/fiber";
 import { Perf } from "r3f-perf";
 import React, { Suspense, useEffect, useState } from "react";
-import { EffectsComponent } from "@components/EffectsComponent.jsx";
-import { Center, PerformanceMonitor, Stage } from "@react-three/drei";
+import { MemoizedEffectsComponent } from "@components/EffectsComponent.jsx";
+import { PerformanceMonitor, Stage } from "@react-three/drei";
 import { OfficeComponent } from "@components/models/office/OfficeComponent.jsx";
-import { LoaderIcon } from "@components/icons/LoaderIcon.jsx";
+import { MemoizedLoaderIcon } from "@components/icons/LoaderIcon.jsx";
 
 export const WorldComponent = ({
   state,
@@ -32,7 +32,7 @@ export const WorldComponent = ({
       <section
         className={`flex flex-col gap-y-4 items-center justify-center text-center justify-items-center text-sm text-gray-500`}
       >
-        <LoaderIcon />
+        <MemoizedLoaderIcon />
         <strong>
           <h1 className={"text-xl"}>Loading environment... </h1>
         </strong>
@@ -78,7 +78,7 @@ export const WorldComponent = ({
           />
 
           <Suspense fallback={null}>
-            <EffectsComponent
+            <MemoizedEffectsComponent
               isNightModeToggled={state.isNightModeToggled}
               isPerformanceDegraded={isPerformanceDegraded}
             />

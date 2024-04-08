@@ -1,8 +1,6 @@
-export const LinkedInIcon = ({
-  height = "h-4",
-  width = "w-4",
-  color = "#ffffff",
-}) => {
+import { memo } from "react";
+
+const LinkedInIcon = ({ height = "h-4", width = "w-4", color = "#ffffff" }) => {
   return (
     <svg
       className={`${height} ${width} rounded-full`}
@@ -23,3 +21,5 @@ export const LinkedInIcon = ({
     </svg>
   );
 };
+
+export const MemoizedLinkedInIcon = memo(LinkedInIcon);

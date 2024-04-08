@@ -1,10 +1,13 @@
-import React, { useState, useRef, useEffect, useReducer } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { HamburgerIcon } from "@components/icons/HamburgerIcon.jsx";
-import { DownloadIcon } from "@components/icons/DownloadIcon.jsx";
+import { MemoizedHamburgerIcon } from "@components/icons/HamburgerIcon.jsx";
+import { MemoiredDownloadIcon } from "@components/icons/DownloadIcon.jsx";
 import cvFile from "/files/cv.pdf";
-import { SunIcon } from "@components/icons/SunIcon.jsx";
-import { MoonIcon } from "@components/icons/MoonIcon.jsx";
+import { MemoizedSunIcon } from "@components/icons/SunIcon.jsx";
+import { MemoizedMoonIcon } from "@components/icons/MoonIcon.jsx";
+import { Link } from "react-scroll";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 
 export const NavbarComponent = ({
   isNightModeToggled = false,
@@ -18,6 +21,19 @@ export const NavbarComponent = ({
   let itemsRef = useRef();
 
   const [t, i18n] = useTranslation();
+
+  useGSAP(() => {
+    gsap.from(logoRef, {
+      opacity: 0,
+      y: "-10%",
+      delay: 0.5,
+    });
+    gsap.from(itemsRef, {
+      opacity: 0,
+      y: "-10%",
+      delay: 0.5,
+    });
+  }, []);
 
   const handleNav = () => {
     setNav(!nav);
@@ -82,20 +98,26 @@ export const NavbarComponent = ({
         className="hidden md:flex items-center text-lg gap-10  align-middle  rounded-full p-1 "
       >
         <li className=" uppercase hover:border-b-2 hover:border-[#ffbd59] font-normal ">
-          <a
+          <Link
+            className="p-1"
+            to={"about"}
             title="About"
+            activeClass="active"
             onClick={(event) => handleClick(event, "toggleAboutClick")}
           >
             {t("navbar.about")}
-          </a>
+          </Link>
         </li>
         <li className="  uppercase hover:border-b-2 hover:border-[#ffbd59]  font-normal ">
-          <a
+          <Link
+            className="p-1"
+            to={"experience"}
             title="Experience"
+            activeClass="active"
             onClick={(event) => handleClick(event, "toggleExperienceClick")}
           >
             {t("navbar.experience")}
-          </a>
+          </Link>
         </li>
 
         <li className=" uppercase font-normal text-center">
@@ -124,7 +146,7 @@ export const NavbarComponent = ({
                 aria-label={"enable day mode"}
                 onClick={(event) => handleClick(event, "toggleDayMode")}
               >
-                <SunIcon />
+                <MemoizedSunIcon />
               </button>
             ) : (
               <button
@@ -132,7 +154,7 @@ export const NavbarComponent = ({
                 aria-label={"enable night mode"}
                 onClick={(event) => handleClick(event, "toggleNightMode")}
               >
-                <MoonIcon />
+                <MemoizedMoonIcon />
               </button>
             )}
           </div>
@@ -141,19 +163,19 @@ export const NavbarComponent = ({
             href={cvFile}
             download={"Joao-Saraiva-CV.pdf"}
           >
-            <DownloadIcon color={"white"} />
+            <MemoiredDownloadIcon color={"white"} />
           </a>
         </li>
       </ul>
 
       <div onClick={handleNav} className="block md:hidden ">
-        {nav === false && <HamburgerIcon />}
+        {nav === false && <MemoizedHamburgerIcon />}
       </div>
 
       <ul
         className={
           nav
-            ? "text-black items-center fixed left-0 top-0  xs:w-[12%] sm:w-[14%] md:w-[14%] h-full border-r border-r-gray-900 bg-white ease-in-out duration-500 z-10 grid grid-rows-[0.15fr_0.2fr_0.2fr_0.2fr_0.1fr] text-center justify-center justify-items-center"
+            ? `text-white backdrop-blur-lg bg-white/10 items-center fixed left-0 top-0  xs:w-[12%] sm:w-[14%] md:w-[14%] h-full border-r border-r-gray-900 bg-white ease-in-out duration-500 z-10 grid grid-rows-[0.15fr_0.2fr_0.2fr_0.2fr_0.1fr] text-center justify-center justify-items-center`
             : "items-center ease-in-out duration-500 fixed left-[-100%] "
         }
       >
@@ -162,34 +184,38 @@ export const NavbarComponent = ({
             <button
               title={"Menu"}
               onClick={handleNav}
-              className="text-black stroke-black"
+              className="text-black stroke-black -rotate-90"
               aria-label={"menu-icon"}
             >
-              <HamburgerIcon strokeColor={"black"} />
+              <MemoizedHamburgerIcon strokeColor={"white"} />
             </button>
           )}
         </li>
 
         <li className="-rotate-90 uppercase hover:border-b-2 hover:border-[#ffbd59] font-normal text-center">
-          <a
-            aria-label={"about-icon"}
+          <Link
+            className="p-1"
+            to={"about"}
             title="About"
+            activeClass="active"
             onClick={(event) => handleClick(event, "toggleAboutClick")}
           >
             {t("navbar.about")}
-          </a>
+          </Link>
         </li>
         <li className="-rotate-90 uppercase hover:border-b-2 hover:border-[#ffbd59]  font-normal text-center">
-          <a
-            aria-label={"experience-icon"}
+          <Link
+            className="p-1"
+            to={"experience"}
             title="Experience"
+            activeClass="active"
             onClick={(event) => handleClick(event, "toggleExperienceClick")}
           >
             {t("navbar.experience")}
-          </a>
+          </Link>
         </li>
 
-        <li className="-rotate-90 uppercase  font-normal text-center">
+        <li className="-rotate-90 uppercase font-normal text-center">
           <select
             title={"language"}
             onChange={handleLanguageChange}
@@ -217,7 +243,7 @@ export const NavbarComponent = ({
                 aria-label={"enable day mode"}
                 onClick={(event) => handleClick(event, "toggleDayMode")}
               >
-                <SunIcon color={"stroke-black"} />
+                <MemoizedSunIcon color={"stroke-white"} />
               </button>
             ) : (
               <button
@@ -225,7 +251,7 @@ export const NavbarComponent = ({
                 aria-label={"enable night mode"}
                 onClick={(event) => handleClick(event, "toggleNightMode")}
               >
-                <MoonIcon color={"stroke-black"} />
+                <MemoizedMoonIcon color={"stroke-white"} />
               </button>
             )}
           </div>
@@ -236,7 +262,7 @@ export const NavbarComponent = ({
             href={cvFile}
             download={"Joao-Saraiva-CV.pdf"}
           >
-            <DownloadIcon />
+            <MemoiredDownloadIcon color={"white"} />
           </a>
         </li>
       </ul>

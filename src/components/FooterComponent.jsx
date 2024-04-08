@@ -1,15 +1,12 @@
-import { githubUrl, linkedInUrl, twitterUrl } from "src/constants";
-import { SunIcon } from "./icons/SunIcon";
-import { MoonIcon } from "./icons/MoonIcon";
+import { email, githubUrl, linkedInUrl, twitterUrl } from "src/constants";
 import { AudioIcon } from "./icons/audio-icon/AudioIcon";
 import React, { useCallback, useState } from "react";
 import { QuestionIcon } from "./icons/QuestionIcon";
-import { InformationIcon } from "@components/icons/InformationIcon.jsx";
 import { useTranslation } from "react-i18next";
-import { LinkedInIcon } from "@components/icons/LinkedInIcon.jsx";
-import { TwitterIcon } from "@components/icons/TwitterIcon.jsx";
-import { GitHubIcon } from "@components/icons/GitHubIcon.jsx";
-import { EmailIcon } from "@components/icons/EmailIcon.jsx";
+import { MemoizedLinkedInIcon } from "@components/icons/LinkedInIcon.jsx";
+import { MemoizedTwitterIcon } from "@components/icons/TwitterIcon.jsx";
+import { MemoizedGitHubIcon } from "@components/icons/GitHubIcon.jsx";
+import { MemoizedEmailIcon } from "@components/icons/EmailIcon.jsx";
 
 export const FooterComponent = ({
   isNightToggleIconClick,
@@ -57,7 +54,7 @@ export const FooterComponent = ({
           onClick={(event) => handleClick(event, "toggleAudio")}
           aria-label={"Open LinkedIn"}
         >
-          <LinkedInIcon height={"h-[2rem]"} width={"w-[2rem]"} />
+          <MemoizedLinkedInIcon height={"h-[2rem]"} width={"w-[2rem]"} />
         </a>
         <a
           href={twitterUrl}
@@ -65,7 +62,7 @@ export const FooterComponent = ({
           aria-label={"Open Twitter"}
           onClick={(event) => handleClick(event, "toggleNightDayMode")}
         >
-          <TwitterIcon height={"h-[2rem]"} width={"w-[2rem]"} />
+          <MemoizedTwitterIcon height={"h-[2rem]"} width={"w-[2rem]"} />
         </a>
 
         <a
@@ -74,16 +71,16 @@ export const FooterComponent = ({
           aria-label={"Open GitHub"}
           onClick={(event) => handleClick(event, "toggleNightDayMode")}
         >
-          <GitHubIcon height={"h-[1.75rem]"} width={"w-[2rem]"} />
+          <MemoizedGitHubIcon height={"h-[1.75rem]"} width={"w-[2rem]"} />
         </a>
 
         <a
-          href={"mailto:j.pedroabrantessaraiva@gmail.com"}
+          href={`mailto:${email}`}
           title={"Send E-mail"}
           aria-label={"send email"}
           onClick={(event) => handleClick(event, "toggleNightDayMode")}
         >
-          <EmailIcon height={"h-[1.75rem]"} width={"w-[2rem]"} />
+          <MemoizedEmailIcon height={"h-[1.75rem]"} width={"w-[2rem]"} />
         </a>
       </div>
     </div>
@@ -116,7 +113,7 @@ export const FooterComponent = ({
           {displayInformationDialog && (
             <aside
               className={
-                " text-center backdrop-blur-md backdrop-brightness-150 fixed right-4 bottom-20 grid gap-y-4 items-center justify-center border-[1px] xs:p-1 sm:p-1 md:p-2 lg:p-2 rounded-md bg-white text-black max-w-[20rem]"
+                " text-center backdrop-blur-xl bg-white/50 fixed right-4 bottom-20 grid gap-y-4 items-center justify-center border-[1px] xs:p-1 sm:p-1 md:p-2 lg:p-2 rounded-md text-black max-w-[20rem]"
               }
             >
               <h3
@@ -137,7 +134,7 @@ export const FooterComponent = ({
 
               <h4
                 className={
-                  "font-thin xs:text-xs sm:text-sm md:text-sm lg:text-sm text-[#066ffa]"
+                  "font-thin xs:text-xs sm:text-sm md:text-sm lg:text-sm text-gray-600"
                 }
               >
                 {t("world.informationDialog.madeWith")}

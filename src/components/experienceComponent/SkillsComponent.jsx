@@ -1,10 +1,12 @@
+import { memo } from "react";
+
 const progressWidth = {
   Native: "w-full",
   Advanced: "w-[90%]",
   Intermediate: "w-[60%]",
   Beginner: "w-[30%]",
 };
-const LanguageText = ({ language, level }) => {
+const LanguageText = memo(({ language, level }) => {
   return (
     <div
       className={`flex gap-5 text-white  max-w-full items-center align-middle ${progressWidth[level]}`}
@@ -17,8 +19,8 @@ const LanguageText = ({ language, level }) => {
       </div>
     </div>
   );
-};
-const LanguageBar = ({ level }) => {
+});
+const LanguageBar = memo(({ level }) => {
   return (
     <div
       className={`flex flex-col justify-center items-start bg-slate-800/80 rounded-lg w-full`}
@@ -31,11 +33,13 @@ const LanguageBar = ({ level }) => {
       />
     </div>
   );
-};
+});
 
-const SoftSkill = ({ skill }) => (
-  <li className="lg:text-xl md:text-lg sm:text-md text-xl ">{skill}</li>
-);
+const SoftSkill = memo(({ skill }) => (
+  <li className="lg:text-lg md:text-lg sm:text-md rounded-lg p-2 border-[1px] text-lg items-center align-center text-center">
+    {skill}
+  </li>
+));
 
 export const SkillsComponent = () => {
   const technicalSkills = [
@@ -58,8 +62,8 @@ export const SkillsComponent = () => {
     { language: "Portuguese", level: "Native" },
     { language: "English", level: "Advanced" },
     { language: "Spanish", level: "Advanced" },
-    { language: "German", level: "Intermediate" },
     { language: "French", level: "Intermediate" },
+    { language: "German", level: "Beginner" },
   ];
 
   const additionalSkills = [
@@ -120,7 +124,7 @@ export const SkillsComponent = () => {
 
         <ul
           key={generateUniqueIndex()}
-          className="grid lg:grid-cols-5 lg:grid-rows-1 md:grid-cols-5 md:grid-rows-1 sm:grid-cols-3 sm:grid-rows-2 justify-center gap-4"
+          className="grid lg:grid-cols-5 lg:grid-rows-1 md:grid-cols-5 md:grid-rows-1 sm:grid-cols-3 sm:grid-rows-2 justify-center gap-2"
         >
           {additionalSkills.map((skill, skillIndex) => (
             <SoftSkill key={skillIndex} skill={skill} />

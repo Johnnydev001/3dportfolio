@@ -2,30 +2,19 @@ import {
   Clone,
   useGLTF,
   Html,
-  useCursor,
   CameraControls,
   OrbitControls,
 } from "@react-three/drei";
 import { a } from "@react-spring/three";
-import React, {
-  useState,
-  useEffect,
-  useRef,
-  useMemo,
-  useLayoutEffect,
-} from "react";
-import {
-  getModelDimensions,
-  renderOutline,
-  renderTooltip,
-} from "@components/utils/scene-utils";
-import { applyProps, useFrame, useThree } from "@react-three/fiber";
+import React, { useState, useEffect, useRef, useMemo } from "react";
+import { renderTooltip } from "@components/utils/scene-utils";
+import { applyProps, useThree } from "@react-three/fiber";
 
-import { LinkedInIcon } from "@components/icons/LinkedInIcon.jsx";
-import { TwitterIcon } from "@components/icons/TwitterIcon.jsx";
-import { GitHubIcon } from "@components/icons/GitHubIcon.jsx";
-import { linkedInUrl, githubUrl, twitterUrl } from "src/constants";
-import { EmailIcon } from "@components/icons/EmailIcon.jsx";
+import { MemoizedLinkedInIcon } from "@components/icons/LinkedInIcon.jsx";
+import { MemoizedTwitterIcon } from "@components/icons/TwitterIcon.jsx";
+import { MemoizedGitHubIcon } from "@components/icons/GitHubIcon.jsx";
+import { linkedInUrl, githubUrl, twitterUrl, email } from "src/constants";
+import { MemoizedEmailIcon } from "@components/icons/EmailIcon.jsx";
 import { useTranslation } from "react-i18next";
 import { AboutComponent } from "@components/AboutComponent.jsx";
 import HeroComponent from "@components/HeroComponent.jsx";
@@ -50,7 +39,6 @@ export function OfficeComponent({
   const { nodes, materials, scene } = useGLTF("/models/office-transformed.glb");
   const groupRef = useRef();
   const { viewport, camera, gl } = useThree();
-  const [laptopContentWidth, setLaptopContentWidth] = useState("w-[100vw]");
 
   const [display3DText, setDisplay3DText] = useState(false);
   const [isResizing, setIsResizing] = useState(false);
@@ -83,11 +71,9 @@ export function OfficeComponent({
 
       setIsResizing(true);
       setIsCameraControlsEnabled(false);
-      setLaptopContentWidth(`w-[${viewport.width}rem]`);
 
       timeout = setTimeout(() => {
         setIsCameraControlsEnabled(true);
-
         setIsResizing(false);
       }, 250);
     };
@@ -257,20 +243,17 @@ export function OfficeComponent({
           }
         >
           <a href={linkedInUrl} title="Open LinkedIn">
-            <LinkedInIcon />
+            <MemoizedLinkedInIcon />
           </a>
 
           <a href={twitterUrl} title="Open Twitter">
-            <TwitterIcon />
+            <MemoizedTwitterIcon />
           </a>
           <a href={githubUrl} title="Open GitHub">
-            <GitHubIcon />
+            <MemoizedGitHubIcon />
           </a>
-          <a
-            title="Send E-mail"
-            href={"mailto:j.pedroabrantessaraiva@gmail.com"}
-          >
-            <EmailIcon />
+          <a title="Send E-mail" href={`mailto:${email}`}>
+            <MemoizedEmailIcon />
           </a>
         </article>
       </aside>

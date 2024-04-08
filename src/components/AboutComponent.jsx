@@ -1,10 +1,26 @@
+import { useRef } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+
 export const AboutComponent = () => {
+  let aboutRef = useRef(null);
+  useGSAP(() => {
+    gsap.from(aboutRef, {
+      delay: 0.5,
+      opacity: 0,
+      duration: 2.5,
+      ease: "expo",
+      x: 100,
+      scrollTrigger: aboutRef,
+    });
+  }, []);
+
   return (
     <section
       id="about"
       className={`w-full py-[20rem] grid gap-y-5 justify-center text-left px-5  bg-[url('/imgs/scrollBg.svg')] bg-center bg-no-repeat bg-center
           } `}
-      //ref={(el) => (aboutRef = el)}
+      ref={(el) => (aboutRef = el)}
     >
       <section className="max-w-[1240px] mx-auto px-4 grid gap-y-10">
         <aside className="flex flex-col justify-start  xs:text-center sm:text-center md:text-center lg:text-center mx-auto  ">

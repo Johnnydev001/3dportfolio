@@ -1,8 +1,6 @@
-export const TwitterIcon = ({
-  height = "h-4",
-  width = "w-4",
-  color = "#ffffff",
-}) => {
+import { memo } from "react";
+
+const TwitterIcon = ({ height = "h-4", width = "w-4", color = "#ffffff" }) => {
   return (
     <svg
       className={`${height} ${width} rounded-full`}
@@ -20,3 +18,5 @@ export const TwitterIcon = ({
     </svg>
   );
 };
+
+export const MemoizedTwitterIcon = memo(TwitterIcon);

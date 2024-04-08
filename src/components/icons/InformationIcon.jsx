@@ -1,4 +1,6 @@
-export const InformationIcon = ({ width = "0.75rem", height = "1.5rem" }) => {
+import { memo } from "react";
+
+const InformationIcon = ({ width = "0.75rem", height = "1.5rem" }) => {
   return (
     <svg
       className={`w-[${width}] w-[${height}] rounded-full stroke-white hover:animate-spin hover:scale-110`}
@@ -42,3 +44,5 @@ export const InformationIcon = ({ width = "0.75rem", height = "1.5rem" }) => {
     </svg>
   );
 };
+
+export const MemoizedInformationIcon = memo(InformationIcon);

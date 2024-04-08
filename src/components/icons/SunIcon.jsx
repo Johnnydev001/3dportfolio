@@ -1,4 +1,6 @@
-export const SunIcon = ({ color = "stroke-white" }) => {
+import { memo } from "react";
+
+const SunIcon = ({ color = "stroke-white" }) => {
   return (
     <svg
       className={`h-[1.75rem] w-[1.75rem] xs:w-[1rem] sm:w-[1.25rem] md:w-[1.5rem] lg:w-[1.5rem] ${color} hover:stroke-[1.25] hover:animate-pulse`}
@@ -82,3 +84,5 @@ export const SunIcon = ({ color = "stroke-white" }) => {
     </svg>
   );
 };
+
+export const MemoizedSunIcon = memo(SunIcon);

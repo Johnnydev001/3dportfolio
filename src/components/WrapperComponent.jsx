@@ -1,5 +1,5 @@
 import { WebsiteComponent } from "@components/WebsiteComponent.jsx";
-import React, { useCallback, useEffect, useReducer, useState } from "react";
+import React, { useCallback, useReducer, useState } from "react";
 import { CanvasComponent } from "@components/CanvasComponent.jsx";
 import { initialState, reducer } from "../state/reducer.js";
 

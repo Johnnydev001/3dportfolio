@@ -1,6 +1,6 @@
 import { Float, Html, Outlines } from "@react-three/drei";
 import { Vector3, Box3, FrontSide, BackSide } from "three";
-import { InformationIcon } from "@components/icons/InformationIcon.jsx";
+import { MemoizedInformationIcon } from "@components/icons/InformationIcon.jsx";
 export const getModelDimensions = (model) => {
   let box;
   const size = new Vector3();
@@ -46,7 +46,7 @@ export const renderTooltip = (
         onClick={(event) => onClick(event)}
       >
         <div className={"justify-self-center"}>
-          <InformationIcon width={"0.75rem"} />
+          <MemoizedInformationIcon width={"0.75rem"} />
         </div>
 
         <div>{text}</div>

@@ -1,4 +1,6 @@
-export const HamburgerIcon = ({ strokeColor = "white" }) => {
+import { memo } from "react";
+
+const HamburgerIcon = ({ strokeColor = "white" }) => {
   return (
     <svg
       className={`w-10 h-10 stroke-${strokeColor}  hover:stroke-[1.5]  hover:animate-spin hover:scale-110`}
@@ -18,3 +20,5 @@ export const HamburgerIcon = ({ strokeColor = "white" }) => {
     </svg>
   );
 };
+
+export const MemoizedHamburgerIcon = memo(HamburgerIcon);

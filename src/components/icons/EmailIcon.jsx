@@ -1,8 +1,6 @@
-export const EmailIcon = ({
-  height = "h-4",
-  width = "w-3.5",
-  color = "#ffffff",
-}) => {
+import { memo } from "react";
+
+const EmailIcon = ({ height = "h-4", width = "w-3.5", color = "#ffffff" }) => {
   return (
     <svg
       className={`${height} ${width} rounded-full`}
@@ -45,3 +43,5 @@ export const EmailIcon = ({
     </svg>
   );
 };
+
+export const MemoizedEmailIcon = memo(EmailIcon);

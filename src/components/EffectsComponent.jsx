@@ -1,14 +1,8 @@
-import {
-  AccumulativeShadows,
-  BakeShadows,
-  ContactShadows,
-  Environment,
-  RandomizedLight,
-  SoftShadows,
-} from "@react-three/drei";
+import { BakeShadows, Environment } from "@react-three/drei";
 import { Bloom, EffectComposer } from "@react-three/postprocessing";
+import { memo } from "react";
 
-export const EffectsComponent = ({
+const EffectsComponent = ({
   isNightModeToggled = false,
   isPerformanceDegraded = false,
 }) => {
@@ -65,3 +59,5 @@ export const EffectsComponent = ({
     </>
   );
 };
+
+export const MemoizedEffectsComponent = memo(EffectsComponent);

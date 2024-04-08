@@ -1,4 +1,6 @@
-export const DownloadIcon = ({ color = "black" }) => {
+import { memo } from "react";
+
+const DownloadIcon = ({ color = "black" }) => {
   return (
     <svg
       className="h-6 w-6 rounded-full hover:animate-pulse"
@@ -17,3 +19,5 @@ export const DownloadIcon = ({ color = "black" }) => {
     </svg>
   );
 };
+
+export const MemoiredDownloadIcon = memo(DownloadIcon);

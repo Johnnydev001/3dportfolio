@@ -1,34 +1,31 @@
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { AboutComponent } from "@components/AboutComponent.jsx";
-import { ReactTyped } from "react-typed";
-import { WaveIcon } from "@components/icons/wave-icon/WaveIcon.jsx";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { email } from "../constants.js";
 
 export default function HeroComponent() {
-  let aboutRef = useRef(null);
+  let heroRef = useRef(null);
 
   const { t } = useTranslation("");
 
-  // useGSAP(() => {
-  //   const ctx = gsap.context(() => {
-  //     gsap.from(aboutRef, {
-  //       delay: 0.5,
-  //       opacity: 0,
-  //       duration: 2.5,
-  //       ease: "expo",
-  //       x: 100,
-  //       scrollTrigger: aboutRef,
-  //     });
-  //   });
-  //   return () => ctx.revert();
-  // }, []);
+  useGSAP(() => {
+    gsap.from(heroRef, {
+      delay: 0.25,
+      opacity: 0,
+      duration: 2.5,
+      ease: "expo",
+      y: -100,
+      scrollTrigger: heroRef,
+    });
+  }, []);
 
   return (
     <section
       id="hero"
       className={`mt-4 overflow-y-scroll py-10 w-full grid gap-y-5 justify-center text-center bg-[url('/imgs/background.svg')] bg-cover bg-no-repeat bg-center
           } `}
-      ref={(el) => (aboutRef = el)}
+      ref={(el) => (heroRef = el)}
     >
       <article className="max-w-[1240px] mx-auto px-4 flex  justify-items-center items-center">
         <aside className="flex flex-col md:justify-start lg:justify-start md:text-left lg:text-left text-center mx-auto  ">
@@ -46,7 +43,7 @@ export default function HeroComponent() {
           <article className="xs:grid sm:grid md:flex lg:flex md:space-x-4 lg:space-x-2 lg:justify-start items-baseline justify-center mx-0 px-0 justify-items-center xs:self-center sm:self-center md:self-start lg:self-start">
             <a
               title="Send E-mail"
-              href={"mailto:j.pedroabrantessaraiva@gmail.com"}
+              href={`mailto:${email}`}
               className="hover:animate-pulse text-lg text-center text-white hover:bg-[#ffbd59] bg-[#a67c3c] transition duration-700 ease-in-out hover:scale-[1.05] shadow-2xl w-[200px] rounded-md font-medium my-6  py-3 "
             >
               Contact me

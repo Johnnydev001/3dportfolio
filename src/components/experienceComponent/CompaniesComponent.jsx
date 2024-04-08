@@ -1,6 +1,7 @@
 import * as React from "react";
+import { memo } from "react";
 
-const TextSection = ({ title, description, date }) => {
+const TextSection = memo(({ title, description, date }) => {
   return (
     <div className="mt-12 max-md:mt-10 max-md:max-w-full">
       <h2 className="lg:text-2xl md:text-xl sm:text-lg text-lg text-[#ffbd59] py-2 uppercase text-left">
@@ -14,7 +15,7 @@ const TextSection = ({ title, description, date }) => {
       </h3>
     </div>
   );
-};
+});
 
 export const CompaniesComponent = () => {
   const sections = [
