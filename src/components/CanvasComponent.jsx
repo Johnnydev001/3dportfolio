@@ -10,9 +10,6 @@ export const CanvasComponent = (props) => {
   const { state = initialState, dispatch } = props;
   const [isCameraControlsEnabled, setIsCameraControlsEnabled] = useState(true);
 
-  const [displayInformationDialog, setDisplayInformationDialog] =
-    useState(false);
-
   const [maxPolarAngle, setMaxPolarAngle] = useState(Math.PI / 2.5);
 
   const cameraControlsRef = useRef();
@@ -66,10 +63,6 @@ export const CanvasComponent = (props) => {
         break;
       }
 
-      case "toggleInformation": {
-        setDisplayInformationDialog(!displayInformationDialog);
-        break;
-      }
       default:
         break;
     }

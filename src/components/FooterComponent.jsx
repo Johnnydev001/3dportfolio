@@ -137,7 +137,7 @@ export const FooterComponent = ({
 
               <h4
                 className={
-                  "font-thin xs:text-xs sm:text-sm md:text-sm lg:text-sm text-[#066ffa] underline"
+                  "font-thin xs:text-xs sm:text-sm md:text-sm lg:text-sm text-[#066ffa]"
                 }
               >
                 {t("world.informationDialog.madeWith")}

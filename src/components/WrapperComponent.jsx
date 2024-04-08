@@ -95,11 +95,6 @@ export const WrapperComponent = () => {
   };
 
   return (
-    //${
-    //         startWorldExperience && state.isNightModeToggled
-    //           ? " bg-gradient-radial from-[#517fa4] to-[#243949]"
-    //           : " bg-gradient-radial from-[#ffffff] to-[#3b4852]"
-    //       }
     <div
       className={"bg-[url('imgs/test.svg')] bg-cover bg-no-repeat bg-center"}
     >
