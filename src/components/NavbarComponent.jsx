@@ -14,9 +14,6 @@ export const NavbarComponent = ({
   isWebsite = false,
 }) => {
   const [nav, setNav] = useState(false);
-
-  const [displayMoonIcon, setDisplayMoonIcon] = useState(false);
-
   let logoRef = useRef();
   let itemsRef = useRef();
 

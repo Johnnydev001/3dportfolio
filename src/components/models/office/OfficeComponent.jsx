@@ -172,15 +172,11 @@ export function OfficeComponent({
 
           setAdjustCamera(false);
         }}
-        onScrollCapture={(e) => {
+        onMouseOver={(e) => {
           e.stopPropagation();
 
           setAdjustCamera(false);
-        }}
-        onScroll={(e) => {
-          e.stopPropagation();
-
-          setAdjustCamera(false);
+          dispatch({ type: "laptopHoverAction" });
         }}
         onPointerOver={(e) => {
           e.stopPropagation();
@@ -188,7 +184,21 @@ export function OfficeComponent({
           setAdjustCamera(false);
           dispatch({ type: "laptopHoverAction" });
         }}
+        onMouseEnter={(e) => {
+          e.stopPropagation();
+          setAdjustCamera(false);
+        }}
+        onPointerEnter={(e) => {
+          e.stopPropagation();
+          setAdjustCamera(false);
+        }}
         onPointerOut={(e) => {
+          e.stopPropagation();
+
+          setAdjustCamera(false);
+          dispatch({ type: "laptopNotHoverAction" });
+        }}
+        onMouseOut={(e) => {
           e.stopPropagation();
 
           setAdjustCamera(false);
@@ -198,11 +208,15 @@ export function OfficeComponent({
           e.stopPropagation();
           setAdjustCamera(false);
         }}
+        onMouseUp={(e) => {
+          e.stopPropagation();
+          setAdjustCamera(false);
+        }}
         onPointerDown={(e) => {
           e.stopPropagation();
           setAdjustCamera(false);
         }}
-        onPointerEnter={(e) => {
+        onMouseDown={(e) => {
           e.stopPropagation();
           setAdjustCamera(false);
         }}
@@ -235,7 +249,7 @@ export function OfficeComponent({
       <aside
         className={` ${
           state.phone.on ? "brightness-100" : "brightness-0"
-        } p-5  rounded-sm grid space-y-4  justify-center  bg-cover bg-no-repeat bg-center bg-[url('public/imgs/blues.jpg')] `}
+        } p-5  rounded-sm grid space-y-4  justify-center  bg-cover bg-no-repeat bg-center bg-[url('/imgs/blues.jpg')] `}
       >
         <article
           className={

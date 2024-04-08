@@ -44,7 +44,7 @@ export const CanvasComponent = (props) => {
         api.start({
           rotation: [Math.PI / 2, 0, 0],
         });
-        cameraControlsRef.current.setLookAt(0, 3, 10, 0, -2, -5, true);
+        cameraControlsRef.current.setLookAt(0, 3, 9, 0, -2, -5, true);
         break;
       }
 

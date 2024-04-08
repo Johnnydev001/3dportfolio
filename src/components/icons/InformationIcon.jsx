@@ -6,7 +6,7 @@ const InformationIcon = ({ width = "0.75rem", height = "1.5rem" }) => {
       className={`w-[${width}] w-[${height}] rounded-full stroke-white hover:animate-spin hover:scale-110`}
       viewBox="0 0 64 64"
       xmlns="http://www.w3.org/2000/svg"
-      xmlns:xlink="http://www.w3.org/1999/xlink"
+      xmlnsXlink="http://www.w3.org/1999/xlink"
       aria-hidden="true"
       role="img"
       title="Display the information dialog"
