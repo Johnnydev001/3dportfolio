@@ -12,6 +12,7 @@
     "preview-host": "npm run preview --host"
   },
   "dependencies": {
+    "@astrojs/check": "^0.5.10",
     "@astrojs/react": "^3.1.0",
     "@astrojs/tailwind": "^5.0.2",
     "@gsap/react": "^2.1.0",
@@ -38,12 +39,13 @@
     "tailwindcss": "^3.0.24",
     "three": "^0.157.0",
     "three-stdlib": "^2.28.5",
+    "typescript": "^5.4.4",
     "use-sound": "^4.0.1"
   },
   "devDependencies": {
     "@types/react": "^18.2.28",
     "@types/react-scroll": "^1.8.10",
-    "@vite-pwa/astro": "^0.3.0",
+    "@vite-pwa/astro": "^0.3.1",
     "prettier": "3.2.5",
     "sass": "^1.71.1"
   }

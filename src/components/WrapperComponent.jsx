@@ -45,7 +45,7 @@ export const WrapperComponent = () => {
             "grid items-center justify-center justify-items-center px-5"
           }
         >
-          <a className={"max-w-72"} href={"/"}>
+          <a className={"max-w-80"} href={"/"}>
             <img
               loading={"lazy"}
               className={""}
@@ -96,7 +96,9 @@ export const WrapperComponent = () => {
 
   return (
     <div
-      className={"bg-[url('imgs/test.svg')] bg-cover bg-no-repeat bg-center"}
+      className={
+        "bg-[url('imgs/test.svg')] bg-cover bg-no-repeat bg-center my-auto"
+      }
     >
       {startWorldExperience && !startWebsiteExperience ? (
         <CanvasComponent state={state} dispatch={dispatch} />
@@ -105,7 +107,7 @@ export const WrapperComponent = () => {
       ) : (
         <section
           className={
-            "absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 "
+            "absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 portrait:pt-0  sm:landscape:pt-24 md:landscape:pt-0 lg:landscape:pt-0"
           }
         >
           {renderIntroSection()}

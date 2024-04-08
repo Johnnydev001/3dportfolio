@@ -172,7 +172,7 @@ export const NavbarComponent = ({
       <ul
         className={
           nav
-            ? `text-white backdrop-blur-lg bg-white/10 items-center fixed left-0 top-0  xs:w-[12%] sm:w-[14%] md:w-[14%] h-full border-r border-r-gray-900 bg-white ease-in-out duration-500 z-10 grid grid-rows-[0.15fr_0.2fr_0.2fr_0.2fr_0.1fr] text-center justify-center justify-items-center`
+            ? `text-white backdrop-blur-lg bg-white/10 items-center fixed left-0 top-0  xs:w-[12%] sm:w-[14%] md:w-[14%] h-full border-r border-r-gray-900 bg-white ease-in-out duration-500 z-10 grid grid-rows-[0.15fr_0.2fr_0.2fr_0.2fr_0.2fr]  text-center justify-center justify-items-center`
             : "items-center ease-in-out duration-500 fixed left-[-100%] "
         }
       >
@@ -189,9 +189,8 @@ export const NavbarComponent = ({
           )}
         </li>
 
-        <li className="-rotate-90 uppercase hover:border-b-2 hover:border-[#ffbd59] font-normal text-center">
+        <li className="-rotate-90 uppercase hover:border-b-2 hover:border-[#ffbd59] font-normal text-center xs:text-[0.65rem] sm:text-[0.65rem] md:text-md lg:text-lg">
           <Link
-            className="p-1"
             to={"about"}
             title="About"
             activeClass="active"
@@ -200,9 +199,8 @@ export const NavbarComponent = ({
             {t("navbar.about")}
           </Link>
         </li>
-        <li className="-rotate-90 uppercase hover:border-b-2 hover:border-[#ffbd59]  font-normal text-center">
+        <li className="-rotate-90 uppercase hover:border-b-2 hover:border-[#ffbd59]  font-normal text-center xs:text-[0.65rem] sm:text-[0.65rem] md:text-md lg:text-lg">
           <Link
-            className="p-1"
             to={"experience"}
             title="Experience"
             activeClass="active"
@@ -212,7 +210,7 @@ export const NavbarComponent = ({
           </Link>
         </li>
 
-        <li className="-rotate-90 uppercase font-normal text-center">
+        <li className="-rotate-90 uppercase font-normal text-center xs:text-[0.65rem] sm:text-[0.65rem] md:text-md lg:text-lg">
           <select
             title={"language"}
             onChange={handleLanguageChange}

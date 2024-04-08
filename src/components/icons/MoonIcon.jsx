@@ -3,7 +3,7 @@ import { memo } from "react";
 const MoonIcon = ({ color = "stroke-white" }) => {
   return (
     <svg
-      className={`h-[1.75rem] w-[1.75rem] xs:w-[1rem] sm:w-[1.25rem] md:w-[1.5rem] lg:w-[1.5rem] ${color}  hover:stroke-[1.25] hover:animate-pulse`}
+      className={`h-[1.5rem] w-[1.5rem] xs:w-[0.875rem] sm:w-[1rem] md:w-[1.25rem] lg:w-[1.5rem]  ${color}  hover:stroke-[1.25] hover:animate-pulse`}
       viewBox="0 0 24 24"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
