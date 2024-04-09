@@ -32,6 +32,7 @@ export const PageNotFoundComponent = () => {
               </div>
               <a
                 href={"./"}
+                aria-label={"Click to return to the home page"}
                 title={"Click to return to the home page"}
                 className="xs:text-sm sm:text-md md:text-md lg:text-xl text-lg text-center justify-center self-center xs:px-2 sm:px-3 md:px-5 lg:px-8 xs:py-1 sm:py-1 md:py-2 lg:py-3 mt-5 text-white rounded-lg hover:bg-[#ffbd59] bg-[#a67c3c] transition duration-700 ease-in-out hover:scale-[1.05] shadow-2xl  font-medium my-6 "
               >

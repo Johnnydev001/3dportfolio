@@ -159,6 +159,7 @@ export const SkillsComponent = () => {
             </div>
 
             <a
+              aria-label={"Open website"}
               href="https://www.ubi.pt/"
               title={"Open website"}
               className="rounded-lg p-2 border-[1px] lg:text-lg md:text-sm sm:text-xs text-md  py-2 pl-1 text-center text-gray-300 flex-auto  max-md:max-w-full"

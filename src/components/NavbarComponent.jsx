@@ -81,7 +81,13 @@ export const NavbarComponent = ({
       className="xs:max-w-[1240px] mx-auto text-white lg:text-lg xl:text-xl md:text-md sm:text-sm xs:text-xs font-normal top-0 w-full h-12 flex justify-between gap-4 items-center z-50 absolute backdrop-filter pt-14 px-20"
       id="navbar"
     >
-      <a ref={(el) => (logoRef = el)} className="p-1" href="/" title="Logo">
+      <a
+        ref={(el) => (logoRef = el)}
+        className="p-1"
+        href="/"
+        title="Logo"
+        aria-label={"Logo"}
+      >
         <img
           loading={"lazy"}
           className={"w-36 rounded-full"}
@@ -92,7 +98,7 @@ export const NavbarComponent = ({
 
       <ul
         ref={(el) => (itemsRef = el)}
-        className="hidden md:flex items-center text-lg gap-10  align-middle  rounded-full p-1 "
+        className="hidden md:flex items-center sm:text-sm md:text-md lg:text-lg gap-10  align-middle  rounded-full p-1 "
       >
         <li className=" uppercase hover:border-b-2 hover:border-[#ffbd59] font-normal ">
           <Link
@@ -140,7 +146,7 @@ export const NavbarComponent = ({
             {isNightModeToggled ? (
               <button
                 title={"Enable day mode"}
-                aria-label={"enable day mode"}
+                aria-label={"Enable day mode"}
                 onClick={(event) => handleClick(event, "toggleDayMode")}
               >
                 <MemoizedSunIcon />
@@ -148,7 +154,7 @@ export const NavbarComponent = ({
             ) : (
               <button
                 title={"Enable night mode"}
-                aria-label={"enable night mode"}
+                aria-label={"Enable night mode"}
                 onClick={(event) => handleClick(event, "toggleNightMode")}
               >
                 <MemoizedMoonIcon />
@@ -156,6 +162,7 @@ export const NavbarComponent = ({
             )}
           </div>
           <a
+            aria-label={"Download CV PDF"}
             title="Download CV PDF"
             href={cvFile}
             download={"Joao-Saraiva-CV.pdf"}
@@ -182,7 +189,7 @@ export const NavbarComponent = ({
               title={"Menu"}
               onClick={handleNav}
               className="text-black stroke-black -rotate-90"
-              aria-label={"menu-icon"}
+              aria-label={"Menu"}
             >
               <MemoizedHamburgerIcon strokeColor={"white"} />
             </button>
@@ -235,7 +242,7 @@ export const NavbarComponent = ({
             {isNightModeToggled ? (
               <button
                 title={"Enable day mode"}
-                aria-label={"enable day mode"}
+                aria-label={"Enable day mode"}
                 onClick={(event) => handleClick(event, "toggleDayMode")}
               >
                 <MemoizedSunIcon color={"stroke-white"} />
@@ -243,7 +250,7 @@ export const NavbarComponent = ({
             ) : (
               <button
                 title={"Enable night mode"}
-                aria-label={"enable night mode"}
+                aria-label={"Enable night mode"}
                 onClick={(event) => handleClick(event, "toggleNightMode")}
               >
                 <MemoizedMoonIcon color={"stroke-white"} />
@@ -252,7 +259,7 @@ export const NavbarComponent = ({
           </div>
 
           <a
-            aria-label={"download-icon"}
+            aria-label={"Download CV PDF"}
             title="Download CV PDF"
             href={cvFile}
             download={"Joao-Saraiva-CV.pdf"}

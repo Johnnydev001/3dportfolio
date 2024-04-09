@@ -41,6 +41,7 @@ export const FooterComponent = ({
         className="text-white sm:max-w-[8rem] md:max-w-full lg:max-w-full items-center font-thin lg:text-lg md:text-md sm:text-sm xs:text-xs justify-self-center "
         href={linkedInUrl}
         title="Open LinkedIn"
+        aria-label={"Open LinkedIn"}
       >
         <p>
           João Saraiva <strong>&copy;</strong> 2024 - All Rights Reserved.
@@ -76,7 +77,7 @@ export const FooterComponent = ({
         <a
           href={`mailto:${email}`}
           title={"Send E-mail"}
-          aria-label={"send email"}
+          aria-label={"Send E-mail"}
           onClick={(event) => handleClick(event, "toggleNightDayMode")}
         >
           <MemoizedEmailIcon height={"h-[1.75rem]"} width={"w-[2rem]"} />
@@ -89,6 +90,7 @@ export const FooterComponent = ({
         className="text-white items-center font-thin lg:text-lg md:text-md sm:text-sm xs:text-xs xs:col-start-0 xs:col-span-2 sm:col-start-1 sm:col-span-1  md:col-start-3 md:col-span-1 lg:col-start-3 lg:col-span-1 xl:col-start-3 xl:col-span-1  justify-self-center "
         href={linkedInUrl}
         title="Open LinkedIn"
+        aria-label={"Open LinkedIn"}
       >
         <p>
           João Saraiva <strong>&copy;</strong> 2024
@@ -98,18 +100,18 @@ export const FooterComponent = ({
       <div className="flex justify-self-end space-x-6 col-start-5 col-span-1">
         <button
           title={"More information"}
-          aria-label={"click for more information"}
+          aria-label={"More information"}
           onClick={() => setDisplayInformationDialog(!displayInformationDialog)}
         >
           {displayInformationDialog && (
             <aside
               className={
-                " text-center backdrop-blur-xl bg-white/50 fixed right-4 bottom-20 grid gap-y-4 items-center justify-center border-[1px] xs:p-1 sm:p-1 md:p-2 lg:p-2 rounded-md text-black max-w-[20rem]"
+                " text-center backdrop-blur-xl bg-white/50 fixed right-4 bottom-14 grid gap-y-4 items-center justify-center border-[1px] xs:p-1 sm:p-1 md:p-1 lg:p-1 rounded-md text-black sm:max-w-[10rem] md:max-w-[15rem] lg:max-w-[20rem] sm:text-sm md:text-md"
               }
             >
               <h3
                 className={
-                  "xs:text-xs sm:text-sm md:text-md lg:text-lg font-medium"
+                  "xs:text-xs sm:text-sm md:text-sm lg:text-md font-bold"
                 }
               >
                 {t("world.informationDialog.title")}
@@ -117,7 +119,7 @@ export const FooterComponent = ({
 
               <p
                 className={
-                  "xs:text-xs sm:text-sm md:text-md lg:text-md font-thin"
+                  "xs:text-xs sm:text-sm md:text-md lg:text-md font-medium"
                 }
               >
                 {t("world.informationDialog.subTitle")}
@@ -125,22 +127,11 @@ export const FooterComponent = ({
 
               <h4
                 className={
-                  "font-thin xs:text-xs sm:text-sm md:text-sm lg:text-sm text-gray-600"
+                  "font-thin xs:text-xs sm:text-xs md:text-xs lg:text-sm text-blue-800"
                 }
               >
                 {t("world.informationDialog.madeWith")}
               </h4>
-
-              <button
-                title="Close"
-                onClick={(event) =>
-                  setDisplayInformationDialog(!displayInformationDialog)
-                }
-                aria-label={"begin-experience-button-3d-world"}
-                className=" xs:text-xs sm:text-sm md:text-md lg:text-md mx-auto text-center justify-center self-center xs:px-1 sm:px-2 md:px-3 lg:px-4 xs:py-1 sm:py-1 md:py-2 lg:py-2  text-white rounded-lg  hover:bg-[#066ffa] bg-[#004aad] transition duration-700 ease-in-out hover:scale-[1.05] hover:shadow-2xl  font-normal  "
-              >
-                {t("world.informationDialog.close")}
-              </button>
             </aside>
           )}
           <QuestionIcon />

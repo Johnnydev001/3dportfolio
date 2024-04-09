@@ -228,17 +228,25 @@ export function OfficeComponent({
             "grid grid-cols-2 grid-rows-2 items-center justify-center justify-items-center gap-1"
           }
         >
-          <a href={linkedInUrl} title="Open LinkedIn">
+          <a
+            href={linkedInUrl}
+            title="Open LinkedIn"
+            aria-label={"Open LinkedIn"}
+          >
             <MemoizedLinkedInIcon />
           </a>
 
-          <a href={twitterUrl} title="Open Twitter">
+          <a href={twitterUrl} title="Open Twitter" aria-label={"Open Twitter"}>
             <MemoizedTwitterIcon />
           </a>
-          <a href={githubUrl} title="Open GitHub">
+          <a href={githubUrl} title="Open GitHub" aria-label={"Open GitHub"}>
             <MemoizedGitHubIcon />
           </a>
-          <a title="Send E-mail" href={`mailto:${email}`}>
+          <a
+            title="Send E-mail"
+            href={`mailto:${email}`}
+            aria-label={"Send E-mail"}
+          >
             <MemoizedEmailIcon />
           </a>
         </article>

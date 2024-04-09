@@ -43,6 +43,7 @@ export default function HeroComponent() {
           <article className="xs:grid sm:grid md:flex lg:flex md:space-x-4 lg:space-x-2 lg:justify-start items-baseline justify-center mx-0 px-0 justify-items-center xs:self-center sm:self-center md:self-start lg:self-start">
             <a
               title="Send E-mail"
+              aria-label={"Send E-mail"}
               href={`mailto:${email}`}
               className="hover:animate-pulse text-lg text-center text-white hover:bg-[#ffbd59] bg-[#a67c3c] transition duration-700 ease-in-out hover:scale-[1.05] shadow-2xl w-[200px] rounded-md font-medium my-6  py-3 "
             >

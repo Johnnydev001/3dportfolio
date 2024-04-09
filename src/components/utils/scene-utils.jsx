@@ -1,26 +1,5 @@
-import { Float, Html, Outlines } from "@react-three/drei";
-import { Vector3, Box3, FrontSide, BackSide } from "three";
+import { Html } from "@react-three/drei";
 import { MemoizedInformationIcon } from "@components/icons/InformationIcon.jsx";
-export const getModelDimensions = (model) => {
-  let box;
-  const size = new Vector3();
-
-  if (model) {
-    box = new Box3().setFromObject(model);
-    box.getSize(size);
-  }
-  return size;
-};
-
-export const renderOutline = (
-  color = "#ffffff",
-  thickness = 0,
-  isHovered = false,
-) => {
-  const hoveredThickness = isHovered ? thickness * 2 : thickness;
-
-  return <Outlines color={color} thickness={hoveredThickness} />;
-};
 
 export const renderTooltip = (
   text = "",

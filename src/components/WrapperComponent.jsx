@@ -45,7 +45,12 @@ export const WrapperComponent = () => {
             "grid items-center justify-center justify-items-center px-5"
           }
         >
-          <a className={"max-w-80"} href={"/"}>
+          <a
+            className={"max-w-80"}
+            href={"/"}
+            title={"Logo"}
+            aria-label={"Logo"}
+          >
             <img
               loading={"lazy"}
               className={""}
@@ -73,7 +78,9 @@ export const WrapperComponent = () => {
             <button
               title="A 3D environment of a small workplace, where the user can interact with several objects. Requires some GPU usage and better viewed in a PC"
               onClick={(event) => handleClick(event, "worldExperienceStart")}
-              aria-label={"begin-experience-button-3d-world"}
+              aria-label={
+                "A 3D environment of a small workplace, where the user can interact with several objects. Requires some GPU usage and better viewed in a PC"
+              }
               className="xs:text-xs sm:text-sm md:text-md lg:text-lg text-lg text-center justify-center self-center xs:px-2 sm:px-3 md:px-5 lg:px-8 py-2 text-white rounded-lg  hover:bg-[#066ffa] bg-[#004aad] transition duration-700 ease-in-out hover:scale-[1.05] shadow-2xl  font-medium my-6 "
             >
               3D World
@@ -82,7 +89,7 @@ export const WrapperComponent = () => {
             <button
               title="A regular responsive website portfolio."
               onClick={(event) => handleClick(event, "websiteExperienceStart")}
-              aria-label={"begin-experience-button-website"}
+              aria-label={"A regular responsive website portfolio."}
               className="xs:text-xs sm:text-sm md:text-md lg:text-lg text-lg text-center justify-center self-center xs:px-2 sm:px-3 md:px-5 lg:px-8 py-2 text-white rounded-lg  hover:bg-[#066ffa] bg-[#004aad] transition duration-700 ease-in-out hover:scale-[1.05] shadow-2xl  font-medium my-6 "
             >
               Web page
