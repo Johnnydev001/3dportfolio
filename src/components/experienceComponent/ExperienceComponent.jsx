@@ -1,10 +1,9 @@
 import { CompaniesComponent } from "@components/experienceComponent/CompaniesComponent.jsx";
-import { ProjectsComponent } from "@components/experienceComponent/ProjectsComponent.jsx";
-import React, { useLayoutEffect, useRef } from "react";
+import React, { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 
-export const ExperienceComponent = () => {
+export default function ExperienceComponent() {
   let experienceRef = useRef(null);
   useGSAP(() => {
     gsap.from(experienceRef, {
@@ -31,4 +30,4 @@ export const ExperienceComponent = () => {
       </section>
     </section>
   );
-};
+}

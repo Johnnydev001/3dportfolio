@@ -6,7 +6,7 @@ import {
   OrbitControls,
 } from "@react-three/drei";
 import { a } from "@react-spring/three";
-import React, { useState, useEffect, useRef, useMemo } from "react";
+import React, { useState, useEffect, useRef, useMemo, lazy } from "react";
 import { renderTooltip } from "@components/utils/scene-utils";
 import { applyProps, useThree } from "@react-three/fiber";
 
@@ -16,12 +16,19 @@ import { MemoizedGitHubIcon } from "@components/icons/GitHubIcon.jsx";
 import { linkedInUrl, githubUrl, twitterUrl, email } from "src/constants";
 import { MemoizedEmailIcon } from "@components/icons/EmailIcon.jsx";
 import { useTranslation } from "react-i18next";
-import { AboutComponent } from "@components/AboutComponent.jsx";
-import HeroComponent from "@components/HeroComponent.jsx";
-import { ExperienceComponent } from "@components/experienceComponent/ExperienceComponent.jsx";
 import { FooterComponent } from "@components/FooterComponent.jsx";
-import { ProjectsComponent } from "@components/experienceComponent/ProjectsComponent.jsx";
-import { ExpertiseComponent } from "@components/ExpertiseComponent.jsx";
+
+const HeroComponent = lazy(() => import("@components/HeroComponent.jsx"));
+const AboutComponent = lazy(() => import("@components/AboutComponent.jsx"));
+const ProjectsComponent = lazy(
+  () => import("@components/experienceComponent/ProjectsComponent.jsx"),
+);
+const ExpertiseComponent = lazy(
+  () => import("@components/experienceComponent/ExpertiseComponent.jsx"),
+);
+const ExperienceComponent = lazy(
+  () => import("@components/experienceComponent/ExperienceComponent.jsx"),
+);
 
 export function OfficeComponent({
   cameraControlsRef,
@@ -41,7 +48,9 @@ export function OfficeComponent({
   const { viewport, camera, gl } = useThree();
 
   const [display3DText, setDisplay3DText] = useState(false);
-  const [isResizing, setIsResizing] = useState(false);
+  const [isHoveringLaptop, setIsHoveringLaptop] = useState(false);
+
+  const [canHoverLaptop, setCanHoverLaptop] = useState(false);
 
   const { t } = useTranslation();
 
@@ -69,12 +78,10 @@ export function OfficeComponent({
     const handleResize = () => {
       clearTimeout(timeout);
 
-      setIsResizing(true);
       setIsCameraControlsEnabled(false);
 
       timeout = setTimeout(() => {
         setIsCameraControlsEnabled(true);
-        setIsResizing(false);
       }, 250);
     };
     window.addEventListener("resize", handleResize);
@@ -167,58 +174,23 @@ export function OfficeComponent({
         className={
           "rounded-xl select-text max-h-[1200px] overflow-y-auto w-full min-w-full"
         }
-        onClick={(e) => {
-          e.stopPropagation();
-
-          setAdjustCamera(false);
-        }}
         onMouseOver={(e) => {
-          e.stopPropagation();
-
           setAdjustCamera(false);
           dispatch({ type: "laptopHoverAction" });
+          setIsHoveringLaptop(true);
         }}
         onPointerOver={(e) => {
-          e.stopPropagation();
-
           setAdjustCamera(false);
           dispatch({ type: "laptopHoverAction" });
-        }}
-        onMouseEnter={(e) => {
-          e.stopPropagation();
-          setAdjustCamera(false);
-        }}
-        onPointerEnter={(e) => {
-          e.stopPropagation();
-          setAdjustCamera(false);
-        }}
-        onPointerOut={(e) => {
-          e.stopPropagation();
-
-          setAdjustCamera(false);
-          dispatch({ type: "laptopNotHoverAction" });
+          setIsHoveringLaptop(true);
         }}
         onMouseOut={(e) => {
-          e.stopPropagation();
-
           setAdjustCamera(false);
-          dispatch({ type: "laptopNotHoverAction" });
+          setIsHoveringLaptop(false);
         }}
-        onPointerUp={(e) => {
-          e.stopPropagation();
+        onPointerOut={(e) => {
           setAdjustCamera(false);
-        }}
-        onMouseUp={(e) => {
-          e.stopPropagation();
-          setAdjustCamera(false);
-        }}
-        onPointerDown={(e) => {
-          e.stopPropagation();
-          setAdjustCamera(false);
-        }}
-        onMouseDown={(e) => {
-          e.stopPropagation();
-          setAdjustCamera(false);
+          setIsHoveringLaptop(false);
         }}
       >
         <main className="overflow-x-hidden xs:w-[844px] xs:h-[844px] md:h-full lg:h-full xl:h-full md:w-full lg:w-full xl:w-full bg-slate-900 ">
@@ -249,7 +221,7 @@ export function OfficeComponent({
       <aside
         className={` ${
           state.phone.on ? "brightness-100" : "brightness-0"
-        } p-5  rounded-sm grid space-y-4  justify-center  bg-cover bg-no-repeat bg-center bg-[url('/imgs/blues.jpg')] `}
+        } p-5  rounded-sm grid space-y-4  justify-center  bg-cover bg-no-repeat bg-center bg-[url('/imgs/introSectionBackground.jpg')] `}
       >
         <article
           className={
@@ -276,30 +248,34 @@ export function OfficeComponent({
 
   return (
     <>
-      {!adjustCamera && isCameraControlsEnabled && (
-        <CameraControls
-          ref={cameraControlsRef}
-          polarRotateSpeed={0.5}
-          azimuthRotateSpeed={0.5}
-          enabled={isCameraControlsEnabled}
-          maxPolarAngle={maxPolarAngle}
-          minPolarAngle={0.5}
-          dollySpeed={0.5}
-          truckSpeed={0}
-          minDistance={5.5}
-          maxDistance={16}
-        />
-      )}
-      {!adjustCamera && !isCameraControlsEnabled && (
-        <OrbitControls
-          makeDefault
-          enabled={!isCameraControlsEnabled}
-          maxPolarAngle={maxPolarAngle}
-          minPolarAngle={0.5}
-          zoomSpeed={0.5}
-          minDistance={5.5}
-          dragSpeed={0}
-        />
+      {!isHoveringLaptop && (
+        <>
+          {!adjustCamera && isCameraControlsEnabled && (
+            <CameraControls
+              ref={cameraControlsRef}
+              polarRotateSpeed={0.5}
+              azimuthRotateSpeed={0.5}
+              enabled={isCameraControlsEnabled}
+              maxPolarAngle={maxPolarAngle}
+              minPolarAngle={0.5}
+              dollySpeed={0.5}
+              truckSpeed={0}
+              minDistance={5.5}
+              maxDistance={16}
+            />
+          )}
+          {!adjustCamera && !isCameraControlsEnabled && (
+            <OrbitControls
+              makeDefault
+              enabled={!isCameraControlsEnabled}
+              maxPolarAngle={maxPolarAngle}
+              minPolarAngle={0.5}
+              zoomSpeed={0.5}
+              minDistance={5.5}
+              dragSpeed={0}
+            />
+          )}
+        </>
       )}
 
       <mesh
@@ -357,7 +333,7 @@ export function OfficeComponent({
               geometry={nodes.Cube009.geometry}
               material={materials.phonescreen}
             >
-              {state.phone.on && !isResizing ? (
+              {state.phone.on ? (
                 <group>
                   <rectAreaLight
                     intensity={state.isNightModeToggled ? 0.5 : 0.25}
@@ -390,7 +366,6 @@ export function OfficeComponent({
               material={materials.phonebody}
             >
               {display3DText &&
-                !isResizing &&
                 renderTooltip(
                   t("world.socialMedia"),
                   " text-xs",
@@ -494,7 +469,6 @@ export function OfficeComponent({
         >
           <group>
             {display3DText &&
-              !isResizing &&
               renderTooltip(
                 state.laptop.open
                   ? t("world.closeLaptop")
@@ -687,7 +661,7 @@ export function OfficeComponent({
               geometry={nodes.Cube002.geometry}
               material={materials.Laptopscreen}
             >
-              {state.laptop.open && !isResizing ? (
+              {state.laptop.open ? (
                 <>
                   <rectAreaLight
                     color={"white"}
@@ -798,7 +772,6 @@ export function OfficeComponent({
           onPointerOut={() => dispatch({ type: "postitNotHoverAction" })}
         >
           {display3DText &&
-            !isResizing &&
             renderTooltip(
               t("world.personalDetails.title"),
               " text-xs",
@@ -808,7 +781,7 @@ export function OfficeComponent({
               [0, 0, 0],
               (event) => handleClick(event, "postitClick"),
             )}
-          {display3DText && !isResizing && (
+          {display3DText && (
             <Html
               onPointerOver={() => dispatch({ type: "postitHoverAction" })}
               onPointerOut={() => dispatch({ type: "postitNotHoverAction" })}

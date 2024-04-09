@@ -95,11 +95,7 @@ export const WrapperComponent = () => {
   };
 
   return (
-    <div
-      className={
-        "bg-[url('imgs/test.svg')] bg-cover bg-no-repeat bg-center my-auto"
-      }
-    >
+    <div>
       {startWorldExperience && !startWebsiteExperience ? (
         <CanvasComponent state={state} dispatch={dispatch} />
       ) : !startWorldExperience && startWebsiteExperience ? (

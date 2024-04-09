@@ -1,5 +1,4 @@
 import { email, githubUrl, linkedInUrl, twitterUrl } from "src/constants";
-import { AudioIcon } from "./icons/audio-icon/AudioIcon";
 import React, { useCallback, useState } from "react";
 import { QuestionIcon } from "./icons/QuestionIcon";
 import { useTranslation } from "react-i18next";
@@ -97,14 +96,6 @@ export const FooterComponent = ({
       </a>
 
       <div className="flex justify-self-end space-x-6 col-start-5 col-span-1">
-        <button
-          title={"Enable/disable sound"}
-          onClick={(event) => handleClick(event, "toggleAudio")}
-          aria-label={"enable/disable audio"}
-        >
-          <AudioIcon isAudioSet={isAudioSet} />
-        </button>
-
         <button
           title={"More information"}
           aria-label={"click for more information"}

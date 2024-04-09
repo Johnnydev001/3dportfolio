@@ -3,7 +3,7 @@ import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 
-export const ExpertiseComponent = () => {
+export default function ExpertiseComponent() {
   let expertiseRef = useRef(null);
 
   useGSAP(() => {
@@ -25,4 +25,4 @@ export const ExpertiseComponent = () => {
       <SkillsComponent />
     </section>
   );
-};
+}

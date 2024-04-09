@@ -41,7 +41,7 @@ export const renderTooltip = (
     >
       <article
         id={"tooltip"}
-        className={`${className} backdrop-blur-3xl bg-gray-700/70 z-0 hover:animate-pulse flex align-middle items-center justify-center space-x-1 p-1 text-sm   text-white rounded-lg  border-white border-[0.5px]  hover:border-[2px] `}
+        className={`${className} backdrop-blur-3xl bg-gray-700/70 z-0 animate-pulse flex align-middle items-center justify-center space-x-1 p-1 text-sm   text-white rounded-lg  border-white border-[0.5px]  hover:border-[2px] `}
         aria-label="tooltip"
         onClick={(event) => onClick(event)}
       >

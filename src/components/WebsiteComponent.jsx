@@ -2,10 +2,10 @@ import { HeaderComponent } from "@components/HeaderComponent.jsx";
 import { FooterComponent } from "@components/FooterComponent.jsx";
 import React from "react";
 import HeroComponent from "@components/HeroComponent.jsx";
-import { AboutComponent } from "@components/AboutComponent.jsx";
-import { ExperienceComponent } from "@components/experienceComponent/ExperienceComponent.jsx";
-import { ExpertiseComponent } from "@components/ExpertiseComponent.jsx";
-import { ProjectsComponent } from "@components/experienceComponent/ProjectsComponent.jsx";
+import AboutComponent from "@components/AboutComponent.jsx";
+import ExperienceComponent from "@components/experienceComponent/ExperienceComponent.jsx";
+import ExpertiseComponent from "@components/experienceComponent/ExpertiseComponent.jsx";
+import ProjectsComponent from "@components/experienceComponent/ProjectsComponent.jsx";
 
 export const WebsiteComponent = ({ state }) => {
   return (

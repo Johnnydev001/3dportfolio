@@ -2,7 +2,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 
-export const AboutComponent = () => {
+export default function AboutComponent() {
   let aboutRef = useRef(null);
   useGSAP(() => {
     gsap.from(aboutRef, {
@@ -46,4 +46,4 @@ export const AboutComponent = () => {
       </section>
     </section>
   );
-};
+}

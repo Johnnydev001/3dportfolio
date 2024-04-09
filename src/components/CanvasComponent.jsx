@@ -38,13 +38,13 @@ export const CanvasComponent = (props) => {
 
     switch (actionName) {
       case "navbarClick": {
-        setIsCameraControlsEnabled(true);
-
         setMaxPolarAngle(Math.PI / 2.5);
         api.start({
           rotation: [Math.PI / 2, 0, 0],
         });
+        setIsCameraControlsEnabled(true);
         cameraControlsRef.current.setLookAt(0, 3, 9, 0, -2, -5, true);
+
         break;
       }
 
@@ -129,7 +129,7 @@ export const CanvasComponent = (props) => {
       }`}
     >
       <HeaderComponent isNightModeToggled={state.isNightModeToggled} />
-      <main className="relative overflow-hidden xs:w-[844px] xs:h-[844px] md:h-full lg:h-full xl:h-full md:w-full lg:w-full xl:w-full ">
+      <main className="relative overflow-hidden xs:w-[844px] h-screen">
         <WorldComponent
           state={state}
           cameraControlsRef={cameraControlsRef}
