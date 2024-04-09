@@ -3,9 +3,16 @@ import { useTranslation } from "react-i18next";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { email } from "../constants.js";
+import { ReactTyped } from "react-typed";
 
 export default function HeroComponent() {
   let heroRef = useRef(null);
+  const strings = [
+    "Full-stack developer",
+    "UI designer",
+    "3D modeler",
+    "Machine learning enthusiast",
+  ];
 
   const { t } = useTranslation("");
 
@@ -37,7 +44,15 @@ export default function HeroComponent() {
           </h2>
 
           <h2 className=" max-w-[700px] lg:text-6xl md:text-5xl sm:text-4xl text-4xl  text-[#ffbd59] py-2">
-            Web developer
+            <ReactTyped
+              showCursor
+              startWhenVisible
+              strings={strings}
+              typeSpeed={50}
+              backSpeed={50}
+              backDelay={1000}
+              loop
+            />
           </h2>
 
           <article className="xs:grid sm:grid md:flex lg:flex md:space-x-4 lg:space-x-2 lg:justify-start items-baseline justify-center mx-0 px-0 justify-items-center xs:self-center sm:self-center md:self-start lg:self-start">

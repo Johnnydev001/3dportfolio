@@ -1,5 +1,5 @@
 {
-  "name": "",
+  "name": "Portfolio",
   "type": "module",
   "version": "0.0.1",
   "scripts": {
@@ -39,7 +39,6 @@
     "tailwindcss": "^3.0.24",
     "three": "^0.157.0",
     "three-stdlib": "^2.28.5",
-    "typescript": "^5.4.4",
     "use-sound": "^4.0.1"
   },
   "devDependencies": {
