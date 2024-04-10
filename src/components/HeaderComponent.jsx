@@ -2,7 +2,7 @@ import { NavbarComponent } from "./NavbarComponent.jsx";
 
 export const HeaderComponent = ({
   isNightModeToggled = false,
-  isWebsite = false,
+  isWebsite = true,
 }) => {
   return (
     <header

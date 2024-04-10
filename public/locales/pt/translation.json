@@ -1,4 +1,26 @@
 {
+  "intro": {
+    "title": "Bem vindo ao meu portfólio web",
+    "subTitle": "Por favor, escolha uma opção:",
+    "world": "Mundo 3D",
+    "webpage": "Página web"
+  },
+  "hero": {
+    "title": "Olá, chamo-me",
+    "name": "João Saraiva",
+    "developer": "Full-stack developer",
+    "design": "UI/UX Designer",
+    "modeler": "3D Modeler",
+    "machine": "Machine learning enthusiast",
+    "button": "Contact me"
+  },
+  "about": {
+    "title": "Sobre mim",
+    "description_1": "Sou engenheiro informático e vivo no interior de Portugal.",
+    "description_2": "Comecei a minha carreira como desenvolvedor full-stack, mas tenho-me especializado em front-end. Atualmente estou a adorar cada vez mais desenvolvimento web de uma forma creativa. ",
+    "description_3": "Para além do trabalho, adoro música e defendo um estilo de vida equilibrado e saudável. Adoro viajar e conhecer novas culturas.",
+    "description_4": "Tenho muita curiosidade sobre coisas novas e tento aproveitar a vida o máximo possível."
+  },
   "pageNotFound": {
     "title": "404 - Pagína não encontrada",
     "return": "Voltar à página inicial"
@@ -19,9 +41,9 @@
     "personalDetails": {
       "title": "Detalhes pessoais",
       "naturality": "Nascido em Portugal",
-      "traveler": "Viajante",
-      "music": "Amante de música",
-      "lifestyle": "Estilo de vida saudável e amante de desporto",
+      "traveler": "Viajante e amante de natureza",
+      "music": "Entusiasta por música",
+      "lifestyle": "Estilo de vida saudável e praticante de desporto",
       "technology": "Curioso por todo o tipo de technologia"
     },
     "socialMedia": "Redes sociais",
@@ -29,7 +51,7 @@
     "closeLaptop": "Fechar e desligar o portátil",
     "informationDialog": {
       "title": "Informação:",
-      "subTitle": "Feel free to navigate and interact with this little world to discover more about me!",
+      "subTitle": "Sinta-se à vontade para navegar e interagir com este pequeno mundo para descobrir mais sobre mim!",
       "madeWith": "Feito com Astro JS, React, Three JS, Blender e Tailwind CSS",
       "close": "Fechar"
     }

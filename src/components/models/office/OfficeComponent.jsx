@@ -791,7 +791,7 @@ export function OfficeComponent({
               onPointerOver={() => dispatch({ type: "postitHoverAction" })}
               onPointerOut={() => dispatch({ type: "postitNotHoverAction" })}
               transform
-              scale={[0.5, 0.4, 0.4]}
+              scale={[0.5, 0.33, 0.4]}
               occlude={"raycast"}
               position={[0, 0.005, 0]}
               rotation={[-Math.PI / 2, 0, 0]}

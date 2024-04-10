@@ -106,7 +106,7 @@ export const FooterComponent = ({
           {displayInformationDialog && (
             <aside
               className={
-                " text-center backdrop-blur-xl bg-white fixed bottom-14 right-4 sm:right-10 md:right-6 lg:right-2 grid gap-y-2 items-center justify-center border-[1px] xs:p-1 sm:p-1 md:p-1 lg:p-1 rounded-md text-black sm:max-w-[15rem] md:max-w-[15rem] lg:max-w-[20rem] sm:text-sm md:text-md"
+                "text-center backdrop-blur-xl bg-white fixed bottom-14 right-4 sm:right-10 md:right-6 lg:right-2 grid gap-y-2 items-center justify-center border-[1px] xs:p-2 sm:p-2 md:p-3 lg:p-4 rounded-md text-black sm:max-w-[15rem] md:max-w-[15rem] lg:max-w-[20rem] sm:text-sm md:text-md"
               }
             >
               <h3

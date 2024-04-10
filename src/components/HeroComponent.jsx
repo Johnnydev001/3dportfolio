@@ -7,14 +7,15 @@ import { ReactTyped } from "react-typed";
 
 export default function HeroComponent() {
   let heroRef = useRef(null);
-  const strings = [
-    "Full-stack developer",
-    "Machine learning enthusiast",
-    "3D modeler",
-    "UI design novice",
-  ];
 
-  const { t } = useTranslation("");
+  const [t] = useTranslation();
+
+  const strings = [
+    t("hero.developer"),
+    t("hero.machine"),
+    t("hero.design"),
+    t("hero.modeler"),
+  ];
 
   useGSAP(() => {
     gsap.from(heroRef, {
@@ -37,10 +38,10 @@ export default function HeroComponent() {
       <article className="max-w-[1240px] mx-auto px-4 flex  justify-items-center items-center">
         <aside className="flex flex-col md:justify-start lg:justify-start md:text-left lg:text-left text-center mx-auto  ">
           <h1 className="text-gray-200 max-w-[700px] xs:text-xl sm:text-xl md:text-2xl lg:text-3xl  text-2xl py-2">
-            Hi! I am
+            {t("hero.title")}
           </h1>
           <h2 className=" max-w-[700px] lg:text-4xl md:text-3xl sm:text-2xl text-2xl text-white py-2">
-            João Saraiva
+            {t("hero.name")}
           </h2>
 
           <h2 className=" max-w-[700px] lg:text-6xl md:text-5xl sm:text-4xl text-4xl  text-[#ffbd59] py-2">

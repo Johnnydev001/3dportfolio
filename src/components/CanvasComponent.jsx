@@ -131,19 +131,30 @@ export const CanvasComponent = (props) => {
           : " bg-gradient-radial from-[#ffffff] to-[#3b4852]"
       }`}
     >
-      <HeaderComponent isNightModeToggled={state.isNightModeToggled} />
+      <HeaderComponent
+        isNightModeToggled={state.isNightModeToggled}
+        isWebsite={false}
+      />
       {fps && fps < 20 && !isFpsWarningOpened && (
         <aside
           className={
-            "z-[100000000] max-w-65 text-center backdrop-blur-xl bg-white absolute  top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 p-8 border-[1px] rounded-lg"
+            "z-[1000000000] sm:min-w-70 md:min-w-75 lg:min-w-80 text-center backdrop-blur-xl bg-white absolute  top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 p-8 border-[1px] rounded-lg"
           }
         >
           <section className={"grid space-y-4 text-center"}>
             <div className={"grid space-y-2"}>
-              <h1 className={"text-xl text-amber-600"}>
+              <h1
+                className={
+                  "text-amber-600 xs:text-sm sm:text-md md:text-lg lg:text-xl font-bold"
+                }
+              >
                 Warning: Low performance detected
               </h1>
-              <p className={"text-md"}>
+              <p
+                className={
+                  "xs:text-xs sm:text-sm md:text-md lg:text-lg font-thin"
+                }
+              >
                 Your device is struggling to keep up with the performance,
                 probably due to GPU limitations. Consider opening the website on
                 a desktop or laptop for a better experience.

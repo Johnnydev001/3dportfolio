@@ -1,4 +1,26 @@
 {
+  "intro": {
+    "title": "Welcome to my web portfolio.",
+    "subTitle": "Please, choose one option:",
+    "world": "3D World",
+    "webpage": "Web page"
+  },
+  "hero": {
+    "title": "Hello, I am",
+    "name": "João Saraiva",
+    "developer": "Full-stack developer",
+    "design": "UI/UX Designer",
+    "modeler": "3D Modeler",
+    "machine": "Machine learning enthusiast",
+    "button": "Contact me"
+  },
+  "about": {
+    "title": "About me",
+    "description_1": "I'm a software developer, living in the beautiful country side of Portugal.",
+    "description_2": "I've started my career as a full-stack developer, but I've been specializing in front-end development. Currently i'm enjoying creative web development.",
+    "description_3": "Beyond work, I'm a music enthusiast and advocate for a balanced, healthy lifestyle. I love to travel and meet new cultures.",
+    "description_4": "I'm very curious about new things and i try to enjoy life as much as possible."
+  },
   "pageNotFound": {
     "title": "Something went wrong",
     "description": "The page you are looking for does not exist.",
@@ -20,9 +42,9 @@
     "personalDetails": {
       "title": "Personal details",
       "naturality": "Born in Portugal",
-      "traveler": "Traveler",
-      "music": "Music lover",
-      "lifestyle": "Healthy lifestyle and sports enthusiast",
+      "traveler": "Traveler and nature lover",
+      "music": "Music enthusiast",
+      "lifestyle": "Healthy lifestyle and sports practitioner",
       "technology": "Curious for all technology related things"
     },
     "socialMedia": "Social media links",

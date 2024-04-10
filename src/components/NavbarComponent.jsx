@@ -11,7 +11,7 @@ import { useGSAP } from "@gsap/react";
 
 export const NavbarComponent = ({
   isNightModeToggled = false,
-  isWebsite = false,
+  isWebsite = true,
 }) => {
   const [isSidebar, setIsSidebar] = useState(false);
   let logoRef = useRef();
@@ -148,25 +148,27 @@ export const NavbarComponent = ({
         <li
           className={"flex space-x-4 items-center justify-center leading-[1px]"}
         >
-          <div>
-            {isNightModeToggled ? (
-              <button
-                title={"Enable day mode"}
-                aria-label={"Enable day mode"}
-                onClick={(event) => handleClick(event, "toggleDayMode")}
-              >
-                <MemoizedSunIcon />
-              </button>
-            ) : (
-              <button
-                title={"Enable night mode"}
-                aria-label={"Enable night mode"}
-                onClick={(event) => handleClick(event, "toggleNightMode")}
-              >
-                <MemoizedMoonIcon />
-              </button>
-            )}
-          </div>
+          {!isWebsite && (
+            <div>
+              {isNightModeToggled ? (
+                <button
+                  title={"Enable day mode"}
+                  aria-label={"Enable day mode"}
+                  onClick={(event) => handleClick(event, "toggleDayMode")}
+                >
+                  <MemoizedSunIcon />
+                </button>
+              ) : (
+                <button
+                  title={"Enable night mode"}
+                  aria-label={"Enable night mode"}
+                  onClick={(event) => handleClick(event, "toggleNightMode")}
+                >
+                  <MemoizedMoonIcon />
+                </button>
+              )}
+            </div>
+          )}
           <a
             aria-label={"Download CV PDF"}
             title="Download CV PDF"
@@ -244,25 +246,27 @@ export const NavbarComponent = ({
             "flex space-x-4 items-center justify-center leading-[1px] -rotate-90"
           }
         >
-          <div>
-            {isNightModeToggled ? (
-              <button
-                title={"Enable day mode"}
-                aria-label={"Enable day mode"}
-                onClick={(event) => handleClick(event, "toggleDayMode")}
-              >
-                <MemoizedSunIcon color={"stroke-white"} />
-              </button>
-            ) : (
-              <button
-                title={"Enable night mode"}
-                aria-label={"Enable night mode"}
-                onClick={(event) => handleClick(event, "toggleNightMode")}
-              >
-                <MemoizedMoonIcon color={"stroke-white"} />
-              </button>
-            )}
-          </div>
+          {!isWebsite && (
+            <div>
+              {isNightModeToggled ? (
+                <button
+                  title={"Enable day mode"}
+                  aria-label={"Enable day mode"}
+                  onClick={(event) => handleClick(event, "toggleDayMode")}
+                >
+                  <MemoizedSunIcon color={"stroke-white"} />
+                </button>
+              ) : (
+                <button
+                  title={"Enable night mode"}
+                  aria-label={"Enable night mode"}
+                  onClick={(event) => handleClick(event, "toggleNightMode")}
+                >
+                  <MemoizedMoonIcon color={"stroke-white"} />
+                </button>
+              )}
+            </div>
+          )}
 
           <a
             aria-label={"Download CV PDF"}
