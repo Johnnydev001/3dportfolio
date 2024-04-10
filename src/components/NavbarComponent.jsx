@@ -13,11 +13,15 @@ export const NavbarComponent = ({
   isNightModeToggled = false,
   isWebsite = false,
 }) => {
-  const [nav, setNav] = useState(false);
+  const [isSidebar, setIsSidebar] = useState(false);
   let logoRef = useRef();
   let itemsRef = useRef();
 
   const [t, i18n] = useTranslation();
+
+  const [selectedLanguage, setSelectedLanguage] = useState(
+    window.localStorage.getItem("i18n") || "en",
+  );
 
   useGSAP(() => {
     gsap.from(logoRef, {
@@ -33,7 +37,7 @@ export const NavbarComponent = ({
   }, []);
 
   const handleNav = () => {
-    setNav(!nav);
+    setIsSidebar(!isSidebar);
   };
 
   const handleClick = (event, action) => {
@@ -65,6 +69,7 @@ export const NavbarComponent = ({
   const handleLanguageChange = async (event) => {
     event.preventDefault();
 
+    setSelectedLanguage(event.target.value);
     window.localStorage.setItem("i18n", event.target.value);
 
     await i18n.changeLanguage(event.target.value);
@@ -90,7 +95,7 @@ export const NavbarComponent = ({
       >
         <img
           loading={"lazy"}
-          className={"w-36 rounded-full"}
+          className={"sm:w-24 md:w-28 lg:w-36 rounded-full"}
           src={"/imgs/logoWhite.svg"}
           alt={"João Saraiva"}
         />
@@ -125,6 +130,7 @@ export const NavbarComponent = ({
 
         <li className=" uppercase font-normal text-center">
           <select
+            value={selectedLanguage}
             title={"language"}
             onChange={handleLanguageChange}
             aria-label={"language-picker"}
@@ -173,18 +179,18 @@ export const NavbarComponent = ({
       </ul>
 
       <div onClick={handleNav} className="block md:hidden ">
-        {nav === false && <MemoizedHamburgerIcon />}
+        {isSidebar === false && <MemoizedHamburgerIcon />}
       </div>
 
       <ul
         className={
-          nav
+          isSidebar
             ? `text-white backdrop-blur-lg bg-white/10 items-center fixed left-0 top-0  xs:w-[12%] sm:w-[14%] md:w-[14%] h-full border-r border-r-gray-900 bg-white ease-in-out duration-500 z-10 grid grid-rows-[0.15fr_0.2fr_0.2fr_0.2fr_0.2fr]  text-center justify-center justify-items-center`
             : "items-center ease-in-out duration-500 fixed left-[-100%] "
         }
       >
         <li className="flex justify-items-center justify-center">
-          {nav && (
+          {isSidebar && (
             <button
               title={"Menu"}
               onClick={handleNav}

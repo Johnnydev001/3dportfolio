@@ -19,8 +19,10 @@ export const WorldComponent = ({
   progress,
   isCameraControlsEnabled,
   setIsCameraControlsEnabled,
+  isPerformanceDegraded = false,
+  setIsPerformanceDegraded,
+  setFps,
 }) => {
-  const [isPerformanceDegraded, setIsPerformanceDegraded] = useState(false);
   const [adjustCamera, setAdjustCamera] = useState(true);
 
   const renderCustomLoader = () => {
@@ -72,10 +74,6 @@ export const WorldComponent = ({
           }}
         >
           <Perf position={"bottom-left"} />
-          <PerformanceMonitor
-            onIncline={() => setIsPerformanceDegraded(false)}
-            onDecline={() => setIsPerformanceDegraded(true)}
-          />
 
           <Suspense fallback={null}>
             <MemoizedEffectsComponent
@@ -88,20 +86,30 @@ export const WorldComponent = ({
               environment={null}
               adjustCamera={adjustCamera}
             >
-              <OfficeComponent
-                cameraControlsRef={cameraControlsRef}
-                springs={springs}
-                api={api}
-                state={state}
-                dispatch={dispatch}
-                isNightModeToggled={state.isNightModeToggled}
-                maxPolarAngle={maxPolarAngle}
-                setMaxPolarAngle={setMaxPolarAngle}
-                isCameraControlsEnabled={isCameraControlsEnabled}
-                setIsCameraControlsEnabled={setIsCameraControlsEnabled}
-                adjustCamera={adjustCamera}
-                setAdjustCamera={setAdjustCamera}
-              />
+              <PerformanceMonitor
+                onChange={(e) => {
+                  if (e.fps < 20) {
+                    setFps(e.fps);
+                  }
+                }}
+                onIncline={() => setIsPerformanceDegraded(false)}
+                onDecline={() => setIsPerformanceDegraded(true)}
+              >
+                <OfficeComponent
+                  cameraControlsRef={cameraControlsRef}
+                  springs={springs}
+                  api={api}
+                  state={state}
+                  dispatch={dispatch}
+                  isNightModeToggled={state.isNightModeToggled}
+                  maxPolarAngle={maxPolarAngle}
+                  setMaxPolarAngle={setMaxPolarAngle}
+                  isCameraControlsEnabled={isCameraControlsEnabled}
+                  setIsCameraControlsEnabled={setIsCameraControlsEnabled}
+                  adjustCamera={adjustCamera}
+                  setAdjustCamera={setAdjustCamera}
+                />
+              </PerformanceMonitor>
             </Stage>
           </Suspense>
         </Canvas>

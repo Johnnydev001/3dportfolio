@@ -43,14 +43,12 @@ export function OfficeComponent({
   adjustCamera,
   setAdjustCamera,
 }) {
-  const { nodes, materials, scene } = useGLTF("/models/office-transformed.glb");
+  const { nodes, materials } = useGLTF("/models/office-transformed.glb");
   const groupRef = useRef();
-  const { viewport, camera, gl } = useThree();
+  const { camera, gl } = useThree();
 
   const [display3DText, setDisplay3DText] = useState(false);
   const [isHoveringLaptop, setIsHoveringLaptop] = useState(false);
-
-  const [canHoverLaptop, setCanHoverLaptop] = useState(false);
 
   const { t } = useTranslation();
 
@@ -109,16 +107,7 @@ export function OfficeComponent({
         api.start({
           rotation: [state.laptop.open === false ? Math.PI / 2 : Math.PI, 0, 0],
         });
-        break;
-      }
-
-      case "laptopScreenClick": {
-        setMaxPolarAngle(Math.PI / 2.5);
-        dispatch({ type: "laptopOpenAction" });
         setIsCameraControlsEnabled(true);
-
-        cameraControlsRef.current.setLookAt(0, 3, 10, 0, -2, -5, true);
-
         break;
       }
 
@@ -175,20 +164,28 @@ export function OfficeComponent({
           "rounded-xl select-text max-h-[1200px] overflow-y-auto w-full min-w-full"
         }
         onMouseOver={(e) => {
+          e.stopPropagation();
+          e.preventDefault();
           setAdjustCamera(false);
           dispatch({ type: "laptopHoverAction" });
           setIsHoveringLaptop(true);
         }}
         onPointerOver={(e) => {
+          e.stopPropagation();
+          e.preventDefault();
           setAdjustCamera(false);
           dispatch({ type: "laptopHoverAction" });
           setIsHoveringLaptop(true);
         }}
         onMouseOut={(e) => {
+          e.stopPropagation();
+          e.preventDefault();
           setAdjustCamera(false);
           setIsHoveringLaptop(false);
         }}
         onPointerOut={(e) => {
+          e.stopPropagation();
+          e.preventDefault();
           setAdjustCamera(false);
           setIsHoveringLaptop(false);
         }}
@@ -341,7 +338,7 @@ export function OfficeComponent({
               geometry={nodes.Cube009.geometry}
               material={materials.phonescreen}
             >
-              {state.phone.on ? (
+              {state.phone.on && isCameraControlsEnabled ? (
                 <group>
                   <rectAreaLight
                     intensity={state.isNightModeToggled ? 0.5 : 0.25}
@@ -669,15 +666,15 @@ export function OfficeComponent({
               geometry={nodes.Cube002.geometry}
               material={materials.Laptopscreen}
             >
-              {state.laptop.open ? (
+              {state.laptop.open && isCameraControlsEnabled ? (
                 <>
                   <rectAreaLight
                     color={"white"}
-                    intensity={state.isNightModeToggled ? 70 : 25}
+                    intensity={state.isNightModeToggled ? 60 : 25}
                     position={[0, 0, 0]}
                     rotation={[0.5, 0, 0]}
-                    width={10}
-                    height={3.5}
+                    width={8}
+                    height={4}
                   />
                   <Html
                     className={`border-none overflow-y-auto w-[78rem]`}

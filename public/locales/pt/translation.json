@@ -29,7 +29,7 @@
     "closeLaptop": "Fechar e desligar o portátil",
     "informationDialog": {
       "title": "Informação:",
-      "subTitle": "Neste mundo 3D, o utilizador pode rodar, fazer room e interagir com os objectos de forma a descobrir mais sobre mim e sobre a minha carreira enquanto software developer.",
+      "subTitle": "Feel free to navigate and interact with this little world to discover more about me!",
       "madeWith": "Feito com Astro JS, React, Three JS, Blender e Tailwind CSS",
       "close": "Fechar"
     }

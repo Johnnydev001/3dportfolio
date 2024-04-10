@@ -1,18 +1,21 @@
 import { FooterComponent } from "./FooterComponent.jsx";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { useProgress, Stage } from "@react-three/drei";
+import { useProgress } from "@react-three/drei";
 import { HeaderComponent } from "./HeaderComponent.jsx";
 import { useSpring } from "@react-spring/three";
 import { WorldComponent } from "@components/WorldComponent.jsx";
 import { initialState } from "../state/reducer.js";
 export const CanvasComponent = (props) => {
   const { state = initialState, dispatch } = props;
+
   const [isCameraControlsEnabled, setIsCameraControlsEnabled] = useState(true);
-
+  const [isPerformanceDegraded, setIsPerformanceDegraded] = useState(false);
+  const [isFpsWarningOpened, setIsFpsWarningOpened] = useState(false);
+  const [fps, setFps] = useState(null);
   const [maxPolarAngle, setMaxPolarAngle] = useState(Math.PI / 2.5);
-
   const cameraControlsRef = useRef();
+
   const { progress, errors, loaded } = useProgress();
   const [springs, api] = useSpring(
     () => ({
@@ -43,7 +46,7 @@ export const CanvasComponent = (props) => {
           rotation: [Math.PI / 2, 0, 0],
         });
         setIsCameraControlsEnabled(true);
-        cameraControlsRef.current.setLookAt(0, 3, 9, 0, -2, -5, true);
+        cameraControlsRef.current.setLookAt(0, 3, 6, 0, 0, -5, true);
 
         break;
       }
@@ -129,6 +132,36 @@ export const CanvasComponent = (props) => {
       }`}
     >
       <HeaderComponent isNightModeToggled={state.isNightModeToggled} />
+      {fps && fps < 20 && !isFpsWarningOpened && (
+        <aside
+          className={
+            "z-[100000000] max-w-65 text-center backdrop-blur-xl bg-white absolute  top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 p-8 border-[1px] rounded-lg"
+          }
+        >
+          <section className={"grid space-y-4 text-center"}>
+            <div className={"grid space-y-2"}>
+              <h1 className={"text-xl text-amber-600"}>
+                Warning: Low performance detected
+              </h1>
+              <p className={"text-md"}>
+                Your device is struggling to keep up with the performance,
+                probably due to GPU limitations. Consider opening the website on
+                a desktop or laptop for a better experience.
+              </p>
+            </div>
+
+            <button
+              title={"Home page"}
+              aria-label={"Go to home page"}
+              className=" justify-self-center xs:text-xs sm:text-sm md:text-md lg:text-lg text-lg text-center justify-center self-center xs:px-2 sm:px-3 md:px-5 lg:px-8 py-2 text-white rounded-lg  hover:bg-[#066ffa] bg-[#004aad] transition duration-700 ease-in-out hover:scale-[1.05] shadow-2xl  font-medium "
+              onClick={() => setIsFpsWarningOpened(true)}
+            >
+              Close
+            </button>
+          </section>
+        </aside>
+      )}
+
       <main className="relative overflow-hidden xs:w-[844px] h-screen">
         <WorldComponent
           state={state}
@@ -143,6 +176,9 @@ export const CanvasComponent = (props) => {
           progress={progress}
           isCameraControlsEnabled={isCameraControlsEnabled}
           setIsCameraControlsEnabled={setIsCameraControlsEnabled}
+          isPerformanceDegraded={isPerformanceDegraded}
+          setIsPerformanceDegraded={setIsPerformanceDegraded}
+          setFps={setFps}
         />
       </main>
       <footer className="flex justify-center px-28 gap-4 items-center  font-normal z-[100000000] fixed -bottom-1 w-full h-10 xs:text-xs sm:text-sm md:text-md lg:text-md ">

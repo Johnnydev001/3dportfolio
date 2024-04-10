@@ -30,9 +30,8 @@
     "closeLaptop": "Close and turn off the laptop",
     "informationDialog": {
       "title": "Information:",
-      "subTitle": "In this 3D world, the user can rotate, zoom and interact with environment objects in order to know more about me and my career as a software developer. ",
+      "subTitle": "Feel free to navigate and interact with this little world to discover more about me!",
       "madeWith": "Made with Astro JS, React, Three JS, Blender and Tailwind CSS",
-
       "close": "Close"
     }
   }

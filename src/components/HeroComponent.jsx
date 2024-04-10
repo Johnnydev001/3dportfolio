@@ -9,9 +9,9 @@ export default function HeroComponent() {
   let heroRef = useRef(null);
   const strings = [
     "Full-stack developer",
-    "UI designer",
-    "3D modeler",
     "Machine learning enthusiast",
+    "3D modeler",
+    "UI design novice",
   ];
 
   const { t } = useTranslation("");

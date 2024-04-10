@@ -97,7 +97,7 @@ export const FooterComponent = ({
         </p>
       </a>
 
-      <div className="flex justify-self-end space-x-6 col-start-5 col-span-1">
+      <div className="flex justify-self-end space-x-6 col-start-5 col-span-1 relative">
         <button
           title={"More information"}
           aria-label={"More information"}
@@ -106,32 +106,32 @@ export const FooterComponent = ({
           {displayInformationDialog && (
             <aside
               className={
-                " text-center backdrop-blur-xl bg-white/50 fixed right-4 bottom-14 grid gap-y-4 items-center justify-center border-[1px] xs:p-1 sm:p-1 md:p-1 lg:p-1 rounded-md text-black sm:max-w-[10rem] md:max-w-[15rem] lg:max-w-[20rem] sm:text-sm md:text-md"
+                " text-center backdrop-blur-xl bg-white fixed bottom-14 right-4 sm:right-10 md:right-6 lg:right-2 grid gap-y-2 items-center justify-center border-[1px] xs:p-1 sm:p-1 md:p-1 lg:p-1 rounded-md text-black sm:max-w-[15rem] md:max-w-[15rem] lg:max-w-[20rem] sm:text-sm md:text-md"
               }
             >
               <h3
                 className={
-                  "xs:text-xs sm:text-sm md:text-sm lg:text-md font-bold"
+                  "xs:text-xs sm:text-sm md:text-md lg:text-lg font-bold"
                 }
               >
                 {t("world.informationDialog.title")}
               </h3>
 
-              <p
+              <h4
                 className={
-                  "xs:text-xs sm:text-sm md:text-md lg:text-md font-medium"
+                  "xs:text-xs sm:text-sm md:text-md lg:text-md font-thin"
                 }
               >
                 {t("world.informationDialog.subTitle")}
-              </p>
+              </h4>
 
-              <h4
+              <h5
                 className={
-                  "font-thin xs:text-xs sm:text-xs md:text-xs lg:text-sm text-blue-800"
+                  "font-thin xs:text-xs sm:text-xs md:text-xs lg:text-sm text-blue-800 max-w-60 justify-self-center"
                 }
               >
                 {t("world.informationDialog.madeWith")}
-              </h4>
+              </h5>
             </aside>
           )}
           <QuestionIcon />
