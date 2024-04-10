@@ -1,5 +1,6 @@
 import * as React from "react";
 import { memo } from "react";
+import { useTranslation } from "react-i18next";
 
 const TextSection = memo(({ title, description, date }) => {
   return (
@@ -18,17 +19,17 @@ const TextSection = memo(({ title, description, date }) => {
 });
 
 export const CompaniesComponent = () => {
+  const [t] = useTranslation();
+
   const sections = [
     {
       title: "Diconium Digital Solutions",
-      description:
-        "Worked in B2B and B2C client projects. Worked in internal research projects. Attended coding workshops. Taught some certain technologies. Attended German course classes. Wrote technical articles",
-      date: "2022 - present",
+      description: t("experience.diconium"),
+      date: `2022 - ${t("experience.present")}`,
     },
     {
       title: "Capgemini Engineering",
-      description:
-        "Worked in several client projects, from backend to frontend and mobile development. Worked in an internal project. Attended French course classes.",
+      description: t("experience.capgemini"),
       date: "2019 - 2022",
     },
   ];

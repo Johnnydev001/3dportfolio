@@ -9,10 +9,16 @@
     "title": "Hello, I am",
     "name": "João Saraiva",
     "developer": "Full-stack developer",
-    "design": "UI/UX Designer",
-    "modeler": "3D Modeler",
+    "design": "UI Designer apprentice",
+    "modeler": "3D modeler",
     "machine": "Machine learning enthusiast",
     "button": "Contact me"
+  },
+  "experience": {
+    "title": "Experience",
+    "diconium": "Worked in B2B and B2C client projects. Worked in internal research projects. Attended coding workshops. Taught some certain technologies. Attended German course classes. Wrote technical articles",
+    "capgemini": "Worked in several client projects, from backend to frontend and mobile development. Worked in an internal project. Attended French course classes.",
+    "present": "Present"
   },
   "about": {
     "title": "About me",

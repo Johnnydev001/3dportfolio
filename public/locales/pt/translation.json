@@ -8,11 +8,11 @@
   "hero": {
     "title": "Olá, chamo-me",
     "name": "João Saraiva",
-    "developer": "Full-stack developer",
-    "design": "UI/UX Designer",
-    "modeler": "3D Modeler",
-    "machine": "Machine learning enthusiast",
-    "button": "Contact me"
+    "developer": "Desenvolvedor full-stack",
+    "design": "Aprendiz de UI Design",
+    "modeler": "Modelador 3D",
+    "machine": "Entusiasta por machine learning",
+    "button": "Contacte-me"
   },
   "about": {
     "title": "Sobre mim",
@@ -20,6 +20,12 @@
     "description_2": "Comecei a minha carreira como desenvolvedor full-stack, mas tenho-me especializado em front-end. Atualmente estou a adorar cada vez mais desenvolvimento web de uma forma creativa. ",
     "description_3": "Para além do trabalho, adoro música e defendo um estilo de vida equilibrado e saudável. Adoro viajar e conhecer novas culturas.",
     "description_4": "Tenho muita curiosidade sobre coisas novas e tento aproveitar a vida o máximo possível."
+  },
+  "experience": {
+    "title": "Experiência",
+    "diconium": "Worked in B2B and B2C client projects. Worked in internal research projects. Attended coding workshops. Taught some certain technologies. Attended German course classes. Wrote technical articles",
+    "capgemini": "Worked in several client projects, from backend to frontend and mobile development. Worked in an internal project. Attended French course classes.",
+    "present": "Presente"
   },
   "pageNotFound": {
     "title": "404 - Pagína não encontrada",
