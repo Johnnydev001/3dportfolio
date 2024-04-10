@@ -4,7 +4,7 @@
   "theme_color": "#ffffff",
   "background_color": "#ffffff",
   "display": "fullscreen",
-  "orientation": "portrait",
+  "orientation": "landscape",
   "scope": "/",
   "start_url": "/",
   "description": "João Saraiva professional portfolio website.",
@@ -14,6 +14,7 @@
       "src": "favicon-16x16.png",
       "sizes": "16x16",
       "type": "image/png"
+      "purpose": "any"
     },
     {
       "src": "favicon-32x32.png",
@@ -30,7 +31,7 @@
       "src": "android-chrome-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     },
     {
       "src": "android-chrome-512x512.png",

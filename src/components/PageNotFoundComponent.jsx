@@ -8,7 +8,7 @@ export const PageNotFoundComponent = () => {
     <aside
       role={"alert"}
       className={
-        "h-full w-full flex  flex-col gap-y-4 items-center justify-center text-center text-white absolute bg-[url('/imgs/companyBg.png')] bg-cover bg-no-repeat bg-center "
+        "h-full w-full flex  flex-col gap-y-4 items-center justify-center text-center text-white absolute bg-[url('/imgs/companyBg.jpg')] bg-cover bg-no-repeat bg-center "
       }
     >
       <main className="h-full w-full flex flex-col justify-center text-base font-bold leading-5 text-center">

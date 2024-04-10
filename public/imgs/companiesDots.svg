@@ -1,13 +1,1 @@
-<svg width="31" height="232" viewBox="0 0 31 232" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M15 15L15.0177 225" stroke="url(#paint0_radial_6_2113)" stroke-width="4" stroke-linecap="round"/>
-<circle cx="15.5" cy="15" r="15" fill="#066FFA"/>
-<circle cx="15.5" cy="15" r="7.5" fill="white"/>
-<circle cx="15.5" cy="217" r="15" fill="#066FFA"/>
-<circle cx="15.5" cy="217" r="7.5" fill="white"/>
-<defs>
-<radialGradient id="paint0_radial_6_2113" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(14.5088 120) rotate(179.995) scale(0.5 105)">
-<stop stop-color="#ADADAD"/>
-<stop offset="1" stop-color="#696969" stop-opacity="0"/>
-</radialGradient>
-</defs>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="31" height="232" fill="none"><path stroke="url(#a)" stroke-linecap="round" stroke-width="4" d="m15 15 .018 210"/><circle cx="15.5" cy="15" r="15" fill="#066FFA"/><circle cx="15.5" cy="15" r="7.5" fill="#fff"/><circle cx="15.5" cy="217" r="15" fill="#066FFA"/><circle cx="15.5" cy="217" r="7.5" fill="#fff"/><defs><radialGradient id="a" cx="0" cy="0" r="1" gradientTransform="rotate(179.995 7.252 60)scale(.5 105)" gradientUnits="userSpaceOnUse"><stop stop-color="#ADADAD"/><stop offset="1" stop-color="#696969" stop-opacity="0"/></radialGradient></defs></svg>

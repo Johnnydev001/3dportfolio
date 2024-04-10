@@ -1,5 +1,4 @@
 import { BakeShadows, Environment } from "@react-three/drei";
-import { Bloom, EffectComposer } from "@react-three/postprocessing";
 import { memo } from "react";
 
 const EffectsComponent = ({
@@ -8,19 +7,6 @@ const EffectsComponent = ({
 }) => {
   return (
     <>
-      {isNightModeToggled && !isPerformanceDegraded && (
-        <EffectComposer autoClear>
-          <Bloom
-            luminanceThreshold={0.1}
-            luminanceSmoothing={0.1}
-            mipmapBlur
-            intensity={0.05}
-            levels={1.3}
-            radius={1}
-          />
-        </EffectComposer>
-      )}
-
       <ambientLight intensity={isNightModeToggled ? 1 : 3} />
 
       <Environment

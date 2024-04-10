@@ -102,7 +102,7 @@ export const SkillsComponent = () => {
               className={"grid space-y-2 justify-center"}
             >
               <img
-                aria-label={"skill-icon"}
+                aria-label={"Technical skill icon"}
                 title={skill.name}
                 className={"sm:w-12 md:w-13 lg:w-14 hover:scale-105"}
                 src={skill.url}

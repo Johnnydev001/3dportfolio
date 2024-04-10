@@ -20,13 +20,10 @@
     "@react-spring/web": "^9.7.3",
     "@react-three/drei": "^9.88.2",
     "@react-three/fiber": "^8.14.5",
-    "@react-three/postprocessing": "^2.15.11",
-    "@react-three/rapier": "^1.1.1",
     "@types/react-dom": "^18.0.6",
     "@types/three": "^0.157.0",
     "astro": "^3.3.0",
     "astro-i18next": "^1.0.0-beta.13",
-    "ecctrl": "1.0.40",
     "gsap": "^3.12.5",
     "maath": "^0.10.4",
     "r3f-perf": "^7.1.2",
@@ -38,8 +35,7 @@
     "tailwind": "^4.0.0",
     "tailwindcss": "^3.0.24",
     "three": "^0.157.0",
-    "three-stdlib": "^2.28.5",
-    "use-sound": "^4.0.1"
+    "three-stdlib": "^2.28.5"
   },
   "devDependencies": {
     "@types/react": "^18.2.28",
