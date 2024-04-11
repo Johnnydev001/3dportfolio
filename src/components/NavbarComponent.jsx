@@ -187,8 +187,8 @@ export const NavbarComponent = ({
       <ul
         className={
           isSidebar
-            ? `text-white backdrop-blur-lg bg-white/10 items-center fixed left-0 top-0  xs:w-[12%] sm:w-[14%] md:w-[14%] h-full border-r border-r-gray-900 bg-white ease-in-out duration-500 z-10 grid grid-rows-[0.15fr_0.2fr_0.2fr_0.2fr_0.2fr]  text-center justify-center justify-items-center`
-            : "items-center ease-in-out duration-500 fixed left-[-100%] "
+            ? `text-white backdrop-blur-lg bg-white/10 items-center fixed left-0 top-0 w-full h-full border-r border-r-gray-900 bg-white ease-in-out duration-500 z-10 grid  text-center justify-center justify-items-center`
+            : "z-10 grid  text-center justify-center justify-items-center top-0 w-full h-full items-center ease-in-out duration-500 fixed left-[-100%] "
         }
       >
         <li className="flex justify-items-center justify-center">
@@ -196,7 +196,7 @@ export const NavbarComponent = ({
             <button
               title={"Menu"}
               onClick={handleNav}
-              className="text-black stroke-black -rotate-90"
+              className="text-black stroke-black"
               aria-label={"Menu"}
             >
               <MemoizedHamburgerIcon strokeColor={"white"} />
@@ -204,7 +204,7 @@ export const NavbarComponent = ({
           )}
         </li>
 
-        <li className="-rotate-90 uppercase hover:border-b-2 hover:border-[#ffbd59] font-normal text-center xs:text-[0.65rem] sm:text-[0.65rem] md:text-md lg:text-lg">
+        <li className=" uppercase hover:border-b-2 hover:border-[#ffbd59] font-normal text-center sm:text-md md:text-lg lg:text-xl">
           <Link
             to={"about"}
             title="About"
@@ -214,7 +214,7 @@ export const NavbarComponent = ({
             {t("navbar.about")}
           </Link>
         </li>
-        <li className="-rotate-90 uppercase hover:border-b-2 hover:border-[#ffbd59]  font-normal text-center xs:text-[0.65rem] sm:text-[0.65rem] md:text-md lg:text-lg">
+        <li className=" uppercase hover:border-b-2 hover:border-[#ffbd59]  font-normal text-center sm:text-md md:text-lg lg:text-xl">
           <Link
             to={"experience"}
             title="Experience"
@@ -225,7 +225,7 @@ export const NavbarComponent = ({
           </Link>
         </li>
 
-        <li className="-rotate-90 uppercase font-normal text-center xs:text-[0.65rem] sm:text-[0.65rem] md:text-md lg:text-lg">
+        <li className=" uppercase font-normal text-center sm:text-md md:text-lg lg:text-xl">
           <select
             title={"language"}
             onChange={handleLanguageChange}
@@ -242,9 +242,7 @@ export const NavbarComponent = ({
         </li>
 
         <li
-          className={
-            "flex space-x-4 items-center justify-center leading-[1px] -rotate-90"
-          }
+          className={"flex space-x-4 items-center justify-center leading-[1px]"}
         >
           {!isWebsite && (
             <div>

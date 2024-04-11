@@ -76,14 +76,14 @@ export const WrapperComponent = () => {
               {t("intro.subTitle")}
             </h3>
           </div>
-          <div className="mt-4 flex xs:space-x-1 sm:space-x-2 md:space-x-4 lg:space-x-6 justify-items-center items-center justify-center mb-2">
+          <div className="mt-4 sm:grid sm:space-y-2 md:flex lg:flex  md:space-x-4 lg:space-x-6 justify-items-center items-center justify-center mb-2">
             <button
               title="A 3D environment where the user can navigate and interact with several objects. Requires some GPU usage and better viewed in larger screens."
               onClick={(event) => handleClick(event, "worldExperienceStart")}
               aria-label={
                 "A 3D environment where the user can navigate and interact with several objects. Requires some GPU usage and better viewed in larger screens."
               }
-              className="xs:text-xs sm:text-sm md:text-md lg:text-lg text-lg text-center justify-center self-center xs:px-2 sm:px-3 md:px-5 lg:px-8 py-2 text-white rounded-lg  hover:bg-[#066ffa] bg-[#004aad] transition duration-700 ease-in-out hover:scale-[1.05] shadow-2xl  font-medium my-6 "
+              className="xs:text-xs sm:text-sm md:text-md lg:text-lg text-lg text-center justify-center self-center xs:px-2 sm:px-3 md:px-5 lg:px-8 py-2 text-white rounded-lg  hover:bg-[#066ffa] bg-[#004aad] transition duration-700 ease-in-out hover:scale-[1.05] shadow-2xl  font-medium "
             >
               {t("intro.world")}
             </button>

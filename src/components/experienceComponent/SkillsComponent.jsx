@@ -45,14 +45,16 @@ export const SkillsComponent = () => {
   const technicalSkills = [
     { name: "React", url: "/icons/react.svg" },
     { name: "Angular", url: "/icons/angular.svg" },
+    { name: "AstroJS", url: "/icons/astro.svg" },
+    { name: "NextJS", url: "/icons/next.svg" },
     { name: "Typescript", url: "/icons/typescript.svg" },
     { name: "AEM", url: "/icons/adobe.svg" },
     { name: "ThreeJS", url: "/icons/threejs.svg" },
-    { name: "AstroJS", url: "/icons/astro.svg" },
-    { name: "Git", url: "/icons/git.svg" },
+    { name: "Blender", url: "/icons/blender.svg" },
     { name: "Kotlin", url: "/icons/kotlin.svg" },
     { name: "Java", url: "/icons/java.svg" },
     { name: "Python", url: "/icons/python.svg" },
+    { name: "Docker", url: "/icons/docker.svg" },
     {
       name: "ML / NLP",
       url: "/icons/ai.svg",
@@ -88,7 +90,7 @@ export const SkillsComponent = () => {
       </h4>
 
       <section className="flex flex-col self-center max-md:mt-10 w-full ">
-        <p className="w-full underline max-md:max-w-full lg:text-xl md:text-lg sm:text-md text-xl text-white py-2 text-left mb-4">
+        <p className="w-full  max-md:max-w-full lg:text-xl md:text-lg sm:text-md text-xl text-white py-2 text-left mb-4">
           Main technical skills:
         </p>
         <div
@@ -118,7 +120,7 @@ export const SkillsComponent = () => {
       </section>
 
       <section className="grid space-y-5 justify-between  self-center mt-12 w-full text-4xl text-white max-md:flex-wrap max-w-full">
-        <p className="w-full underline max-md:max-w-full lg:text-xl md:text-lg sm:text-md text-xl text-white py-2 text-left mb-4">
+        <p className="w-full  max-md:max-w-full lg:text-xl md:text-lg sm:text-md text-xl text-white py-2 text-left mb-4">
           Main soft skills:
         </p>
 
@@ -133,7 +135,7 @@ export const SkillsComponent = () => {
       </section>
 
       <section className="flex flex-col self-center max-md:mt-10 w-full ">
-        <p className="w-full underline max-md:max-w-full lg:text-xl md:text-lg sm:text-md text-xl text-white py-2 text-left mb-4">
+        <p className="w-full max-md:max-w-full lg:text-xl md:text-lg sm:text-md text-xl text-white py-2 text-left mb-4">
           Spoken languages:
         </p>
         <div className={"p-4"}>
@@ -147,7 +149,7 @@ export const SkillsComponent = () => {
       </section>
 
       <section className="flex flex-col self-center max-md:mt-10 w-full ">
-        <p className="w-full underline max-md:max-w-full lg:text-xl md:text-lg sm:text-md text-xl text-white py-2 text-left mb-4">
+        <p className="w-full max-md:max-w-full lg:text-xl md:text-lg sm:text-md text-xl text-white py-2 text-left mb-4">
           Education
         </p>
         <div className={"p-4"}>

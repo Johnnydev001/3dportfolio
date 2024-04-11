@@ -35,12 +35,18 @@ export default function HeroComponent() {
           } `}
       ref={(el) => (heroRef = el)}
     >
-      <article className="max-w-[1240px] mx-auto px-4 flex  justify-items-center items-center">
+      <article className="mx-auto px-4 sm:flex md:grid md:grid-cols-2 lg:grid lg:grid-cols-2  justify-items-center items-center">
+        <img
+          loading="lazy"
+          src={"/imgs/profile.png"}
+          className="justify-self-start self-start xs:invisible sm:invisible md:visible lg:visible xs:hidden sm:hidden md:block lg:block   p-4 border-2 border-transparent aspect-square mx-auto "
+          alt="Profile picture"
+        />
         <aside className="flex flex-col md:justify-start lg:justify-start md:text-left lg:text-left text-center mx-auto  ">
-          <h1 className="text-gray-200 max-w-[700px] xs:text-xl sm:text-xl md:text-2xl lg:text-3xl  text-2xl py-2">
+          <h1 className="text-gray-300 max-w-[700px] xs:text-xl sm:text-xl md:text-2xl lg:text-3xl  text-2xl py-2">
             {t("hero.title")}
           </h1>
-          <h2 className=" max-w-[700px] lg:text-4xl md:text-3xl sm:text-2xl text-2xl text-white py-2">
+          <h2 className=" max-w-[700px] lg:text-5xl md:text-4xl sm:text-3xl text-3xl text-white py-2">
             {t("hero.name")}
           </h2>
 
@@ -49,9 +55,9 @@ export default function HeroComponent() {
               showCursor
               startWhenVisible
               strings={strings}
-              typeSpeed={50}
-              backSpeed={50}
-              backDelay={1000}
+              typeSpeed={55}
+              backSpeed={55}
+              backDelay={1100}
               loop
             />
           </h2>
@@ -67,12 +73,6 @@ export default function HeroComponent() {
             </a>
           </article>
         </aside>
-        <img
-          loading="lazy"
-          src={"/imgs/profile.png"}
-          className="xs:hidden sm:hidden md:block lg:block   p-4 border-2 border-transparent aspect-auto mx-auto transition duration-300 ease-in-out  transform-gpu xs:max-w-[10em] sm:max-w-[20em] md:max-w-[35em] lg:max-w-[55em]"
-          alt="Profile picture"
-        />
       </article>
     </section>
   );

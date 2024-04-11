@@ -21,7 +21,7 @@ export default function AboutComponent() {
   return (
     <section
       id="about"
-      className={`w-full py-[17rem] grid gap-y-5 justify-center text-left px-5 bg-[url('/imgs/scrollBg.svg')]  bg-no-repeat bg-center
+      className={`w-full pt-[12rem] pb-[10rem] grid gap-y-5 justify-center text-left px-5 bg-[url('/imgs/scrollBg.svg')] bg-cover bg-no-repeat bg-center
           } `}
       ref={(el) => (aboutRef = el)}
     >

@@ -2,7 +2,7 @@ import * as React from "react";
 import { memo } from "react";
 import { useTranslation } from "react-i18next";
 
-const TextSection = memo(({ title, description, date }) => {
+const TextSection = memo(({ title, description, skills, date }) => {
   return (
     <div className="mt-12 max-md:mt-10 max-md:max-w-full">
       <h2 className="lg:text-2xl md:text-xl sm:text-lg text-lg text-[#ffbd59] py-2 uppercase text-left">
@@ -11,6 +11,7 @@ const TextSection = memo(({ title, description, date }) => {
       <h3 className="lg:text-xl md:text-xl sm:text-lg text-xl text-white py-2 text-left font-medium max-md:max-w-full">
         {description}
       </h3>
+      {skills}
       <h3 className="lg:text-lg md:text-lg sm:text-md text-lg text-gray-400 py-2 text-left font-medium max-md:max-w-full">
         {date}
       </h3>
@@ -25,11 +26,161 @@ export const CompaniesComponent = () => {
     {
       title: "Diconium Digital Solutions",
       description: t("experience.diconium"),
+      skills: (
+        <ul className="sm:grid sm:grid-rows-3 sm:grid-cols-[50px_50px_50px] md:flex lg:flex gap-2 items-center text-xs justify-left align-center py-4 ">
+          <li className="p-1 hover:scale-125 duration-300">
+            <img
+              aria-label={"React"}
+              title={"React"}
+              className={"w-6"}
+              src={"/icons/react.svg"}
+              loading={"lazy"}
+              alt={"React"}
+            />
+          </li>
+          <li className="p-1 hover:scale-125 duration-300">
+            <img
+              aria-label={"AEM"}
+              title={"AEM"}
+              className={"w-6"}
+              src={"/icons/adobe.svg"}
+              loading={"lazy"}
+              alt={"AEM"}
+            />
+          </li>
+
+          <li className="p-1 hover:scale-125 duration-300">
+            <img
+              aria-label={"Java"}
+              title={"Java"}
+              className={"w-6"}
+              src={"/icons/java.svg"}
+              loading={"lazy"}
+              alt={"Java"}
+            />
+          </li>
+          <li className="p-1 hover:scale-125 duration-300">
+            <img
+              aria-label={"Three JS"}
+              title={"Three JS"}
+              className={"w-6"}
+              src={"/icons/threejs.svg"}
+              loading={"lazy"}
+              alt={"Java"}
+            />
+          </li>
+          <li className="p-1 hover:scale-125 duration-300">
+            <img
+              aria-label={"Blender"}
+              title={"Blender"}
+              className={"w-6"}
+              src={"/icons/blender.svg"}
+              loading={"lazy"}
+              alt={"Blender"}
+            />
+          </li>
+          <li className="p-1 hover:scale-125 duration-300">
+            <img
+              aria-label={"Kotlin"}
+              title={"Kotlin"}
+              className={"w-6"}
+              src={"/icons/kotlin.svg"}
+              loading={"lazy"}
+              alt={"Kotlin"}
+            />
+          </li>
+          <li className="p-1 hover:scale-125 duration-300">
+            <img
+              aria-label={"Azure"}
+              title={"Azure"}
+              className={"w-6"}
+              src={"/icons/azure.svg"}
+              loading={"lazy"}
+              alt={"Azure"}
+            />
+          </li>
+          <li className="p-1 hover:scale-125 duration-300">
+            <img
+              aria-label={"Docker"}
+              title={"Docker"}
+              className={"w-6"}
+              src={"/icons/docker.svg"}
+              loading={"lazy"}
+              alt={"Docker"}
+            />
+          </li>
+          <li className="p-1 hover:scale-125 duration-300">
+            <img
+              aria-label={"Jira"}
+              title={"Jira"}
+              className={"w-6"}
+              src={"/icons/jira.svg"}
+              loading={"lazy"}
+              alt={"Jira"}
+            />
+          </li>
+        </ul>
+      ),
       date: `2022 - ${t("experience.present")}`,
     },
     {
       title: "Capgemini Engineering",
       description: t("experience.capgemini"),
+      skills: (
+        <ul className="sm:grid sm:grid-rows-2 sm:grid-cols-[50px_50px_50px] md:flex lg:flex gap-2 items-center text-xs justify-left align-center py-4 ">
+          <li className="p-1 hover:scale-125 duration-300">
+            <img
+              aria-label={"Angular"}
+              title={"Angular"}
+              className={"w-6"}
+              src={"/icons/angular.svg"}
+              loading={"lazy"}
+              alt={"Angular"}
+            />
+          </li>
+          <li className="p-1 hover:scale-125 duration-300">
+            <img
+              aria-label={"Swift"}
+              title={"Swift"}
+              className={"w-6"}
+              src={"/icons/swift.svg"}
+              loading={"lazy"}
+              alt={"Swift"}
+            />
+          </li>
+
+          <li className="p-1 hover:scale-125 duration-300">
+            <img
+              aria-label={"Adonis JS"}
+              title={"Adonis JS"}
+              className={"w-6"}
+              src={"/icons/adonis.svg"}
+              loading={"lazy"}
+              alt={"Adonis JS"}
+            />
+          </li>
+          <li className="p-1 hover:scale-125 duration-300">
+            <img
+              aria-label={"Java"}
+              title={"Java"}
+              className={"w-6"}
+              src={"/icons/java.svg"}
+              loading={"lazy"}
+              alt={"Java"}
+            />
+          </li>
+          <li className="p-1 hover:scale-125 duration-300">
+            <img
+              aria-label={"Jira"}
+              title={"Jira"}
+              className={"w-6"}
+              src={"/icons/jira.svg"}
+              loading={"lazy"}
+              alt={"Jira"}
+            />
+          </li>
+        </ul>
+      ),
       date: "2019 - 2022",
     },
   ];
@@ -40,7 +191,7 @@ export const CompaniesComponent = () => {
         loading="lazy"
         src={"/imgs/companiesDots.svg"}
         alt="Dots"
-        className=" align-top aspect-auto w-[35px] max-md:hidden"
+        className=" align-top aspect-auto w-[35px] sm:hidden md:block"
       />
       <div className="flex flex-col flex-1 px-5 pb-2 max-md:max-w-full">
         {sections.map((section, index) => (
@@ -48,6 +199,7 @@ export const CompaniesComponent = () => {
             key={index}
             title={section.title}
             description={section.description}
+            skills={section.skills}
             date={section.date}
           />
         ))}
