@@ -10,12 +10,12 @@
   "description": "João Saraiva professional portfolio website.",
   "display_override": ["window-controls-overlay"],
   "icons": [
-  {
-        "src": "favicon.ico",
-        "sizes": "256x256",
-        "type": "image/ico",
-        "purpose": "any"
-      }
+    {
+      "src": "favicon.ico",
+      "sizes": "256x256",
+      "type": "image/ico",
+      "purpose": "any"
+    },
     {
       "src": "android-chrome-192x192.png",
       "sizes": "192x192",
