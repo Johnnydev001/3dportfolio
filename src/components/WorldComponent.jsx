@@ -1,5 +1,4 @@
 import { Canvas } from "@react-three/fiber";
-import { Perf } from "r3f-perf";
 import React, { Suspense, useEffect, useState } from "react";
 import { MemoizedEffectsComponent } from "@components/EffectsComponent.jsx";
 import { PerformanceMonitor, Stage } from "@react-three/drei";
@@ -73,8 +72,6 @@ export const WorldComponent = ({
             fov: 65,
           }}
         >
-          <Perf position={"bottom-left"} />
-
           <Suspense fallback={null}>
             <MemoizedEffectsComponent
               isNightModeToggled={state.isNightModeToggled}
