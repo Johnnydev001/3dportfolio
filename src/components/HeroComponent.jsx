@@ -69,7 +69,7 @@ export default function HeroComponent() {
               href={`mailto:${email}`}
               className="hover:animate-pulse text-lg text-center text-white hover:bg-[#ffbd59] bg-[#a67c3c] transition duration-700 ease-in-out hover:scale-[1.05] shadow-2xl w-[200px] rounded-md font-medium my-6  py-3 "
             >
-              Contact me
+              {t("hero.button")}
             </a>
           </article>
         </aside>

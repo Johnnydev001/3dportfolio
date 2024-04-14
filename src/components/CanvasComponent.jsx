@@ -135,7 +135,7 @@ export const CanvasComponent = (props) => {
         isNightModeToggled={state.isNightModeToggled}
         isWebsite={false}
       />
-      {fps && fps < 20 && !isFpsWarningOpened && (
+      {fps && fps < 10 && !isFpsWarningOpened && (
         <aside
           className={
             "z-[1000000000] sm:min-w-70 md:min-w-75 lg:min-w-80 text-center backdrop-blur-xl bg-white absolute  top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 p-8 border-[1px] rounded-lg"
@@ -148,16 +148,14 @@ export const CanvasComponent = (props) => {
                   "text-amber-600 xs:text-sm sm:text-md md:text-lg lg:text-xl font-bold"
                 }
               >
-                Warning: Low performance detected
+                {t("performanceDialog.title")}
               </h1>
               <p
                 className={
                   "xs:text-xs sm:text-sm md:text-md lg:text-lg font-thin"
                 }
               >
-                Your device is struggling to keep up with the performance,
-                probably due to GPU limitations. Consider opening the website on
-                a desktop or laptop for a better experience.
+                {t("performanceDialog.subTitle")}
               </p>
             </div>
 
@@ -167,7 +165,7 @@ export const CanvasComponent = (props) => {
               className=" justify-self-center xs:text-xs sm:text-sm md:text-md lg:text-lg text-lg text-center justify-center self-center xs:px-2 sm:px-3 md:px-5 lg:px-8 py-2 text-white rounded-lg  hover:bg-[#066ffa] bg-[#004aad] transition duration-700 ease-in-out hover:scale-[1.05] shadow-2xl  font-medium "
               onClick={() => setIsFpsWarningOpened(true)}
             >
-              Close
+              {t("performanceDialog.close")}
             </button>
           </section>
         </aside>

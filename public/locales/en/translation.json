@@ -1,7 +1,12 @@
 {
+  "performanceDialog": {
+    "title": "Warning: Low performance detected",
+    "subTitle": "Consider opening the website on a desktop or laptop for a better experience.",
+    "close": "Close"
+  },
   "intro": {
     "title": "Welcome to my web portfolio.",
-    "subTitle": "Please, choose one option:",
+    "subTitle": "Please, choose an option:",
     "world": "3D World",
     "webpage": "Web page"
   },
@@ -14,12 +19,6 @@
     "machine": "Machine learning enthusiast",
     "button": "Contact me"
   },
-  "experience": {
-    "title": "Experience",
-    "diconium": "Worked in B2B and B2C client projects. Worked in internal research projects. Attended coding workshops. Taught some certain technologies. Attended German course classes. Wrote technical articles",
-    "capgemini": "Worked in several client projects, from backend to frontend and mobile development. Worked in an internal project. Attended French course classes.",
-    "present": "Present"
-  },
   "about": {
     "title": "About me",
     "description_1": "I'm a software developer, living in the beautiful country side of Portugal.",
@@ -27,8 +26,72 @@
     "description_3": "Beyond work, I'm a music enthusiast and advocate for a balanced, healthy lifestyle. I love to travel and meet new cultures.",
     "description_4": "I'm very curious about new things and i try to enjoy life as much as possible."
   },
+  "experience": {
+    "title": "Experience",
+    "diconium": "Developed client web applications in the fields of medical care and e-commerce. SAP Spartacus and Adobe Experience Manager were used (web components, component/section authoring, serveless Adobe IO code, Storybook, DevOps). Developed an internal frontend research project from scratch (3d modeling, atomic design). Worked in an internal management project. Learned Kotlin, semantic HTML, SCSS and Three JS. Learned German. Wrote technical documentation and articles.",
+    "capgemini": "Developed client web applications in the fields of medical care and telecommunications using Node JS, iOS Swift, Angular.\nAlso worked in an internal management project. Learned French.",
+    "present": "Present"
+  },
+  "projects": {
+    "title": "Projects",
+    "pon": {
+      "title": "CLIENT PROFESSIONAL WEB PORTFOLIO",
+      "subTitle": "The main goal was to showcase the professional career of an orthopedic doctor in a single page web application"
+    },
+    "cmasroc": {
+      "title": "CLIENT INTERNAL WEB APPLICATION",
+      "subTitle": "The client needed a secure and easy-to-use internal application to manage customers, employees and time-tracking."
+    },
+    "portfolioOld": {
+      "title": "PERSONAL WEB PORTFOLIO (CURRENT VERSION)",
+      "subTitle": "In this newer version, I decided to use my acquired knowledge in 3D development to make a more interactive and engaging experience."
+    },
+    "portfolioNew": {
+      "title": "PERSONAL WEB PORTFOLIO (OLD VERSION)",
+      "subTitle": "Idealized and developed a simple web application that gave insight about my professional career, as a software developer, my main skills and my education thus far."
+    }
+  },
+  "expertise": {
+    "title": "Expertise",
+    "mainSkills": "Main technical skills:",
+    "softSkills": {
+      "title": "Main soft skills:",
+      "teamMember": "Team member",
+      "client": "Client focused",
+      "challenged": "Self-challenged",
+      "friendly": "Friendly",
+      "curious": "Curious"
+    },
+    "languages": {
+      "title": "Languages",
+      "portuguese": {
+        "title": "Portuguese",
+        "level": "Native"
+      },
+      "english": {
+        "title": "English",
+        "level": "Advanced"
+      },
+      "spanish": {
+        "title": "Spanish",
+        "level": "Advanced"
+      },
+      "french": {
+        "title": "French",
+        "level": "Intermediate"
+      },
+      "german": {
+        "title": "German",
+        "level": "Beginner"
+      }
+    },
+    "education": {
+      "title": "Education:",
+      "subTitle": "Bachelor/Master's degree in Computer Science at"
+    }
+  },
   "pageNotFound": {
-    "title": "Something went wrong",
+    "title": "Something went wrong...",
     "description": "The page you are looking for does not exist.",
     "return": "Return to home page"
   },
@@ -39,7 +102,7 @@
     "portuguese": "PT"
   },
   "footer": {
-    "audio": "Enable audio",
+    "rights": "João Saraiva © 2024",
     "nightMode": "Toggle night mode",
     "dayMode": "Toggle day mode",
     "information": "More information"

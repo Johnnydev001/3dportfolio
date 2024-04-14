@@ -187,7 +187,7 @@ export const NavbarComponent = ({
       <ul
         className={
           isSidebar
-            ? `text-white backdrop-blur-lg bg-white/10 items-center fixed left-0 top-0 w-full h-full border-r border-r-gray-900 bg-white ease-in-out duration-500 z-10 grid  text-center justify-center justify-items-center`
+            ? `text-white backdrop-blur-lg bg-white/10 items-center fixed left-0 top-0 w-full h-full border-r border-r-gray-900 bg-white ease-in-out duration-500 z-10 grid grid-rows-[0.25fr_0.25fr_0.25fr_0.25fr_0.5fr]  text-center justify-center justify-items-center`
             : "z-10 grid  text-center justify-center justify-items-center top-0 w-full h-full items-center ease-in-out duration-500 fixed left-[-100%] "
         }
       >

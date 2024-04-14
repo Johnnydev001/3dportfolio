@@ -1,4 +1,9 @@
 {
+  "performanceDialog": {
+    "title": "Aviso: Baixo desempenho detectado",
+    "subTitle": "Considere abrir o site num computador fixo ou portátil para uma experiência melhor.",
+    "close": "Fechar"
+  },
   "intro": {
     "title": "Bem vindo ao meu portfólio web",
     "subTitle": "Por favor, escolha uma opção:",
@@ -23,12 +28,71 @@
   },
   "experience": {
     "title": "Experiência",
-    "diconium": "Worked in B2B and B2C client projects. Worked in internal research projects. Attended coding workshops. Taught some certain technologies. Attended German course classes. Wrote technical articles",
-    "capgemini": "Worked in several client projects, from backend to frontend and mobile development. Worked in an internal project. Attended French course classes.",
+    "diconium": "Desenvolvimento de aplicações web para clientes nas áreas de assistência médica e e-commerce. Para tais aplicações, utilizou-se SAP Spartacus e Adobe Experience Manager (componentes web, authoring de componentes, código Adobe IO sem servidor, Storybook, DevOps, conteinerização). Desenvolvi um projeto 3D interno do zero (modelagem 3D, design atómico). Trabalhei num projeto de gestão interna. Aprendi Kotlin, HTML semântico, SCSS e Three JS. Aprendi alemão. Escrevi documentação técnica e artigos.",
+    "capgemini": "Desenvolvi aplicações web nas áreas de assistência médica e telecomunicações com Node JS, iOS Swift, Angular. Também trabalhei num projeto de gestão interna. Aprendi francês.",
     "present": "Presente"
   },
+  "projects": {
+    "title": "Projetos",
+    "pon": {
+      "title": "Portfólio Web Profissional para cliente",
+      "subTitle": "O objetivo principal foi divulgar a carreira profissional de um médico ortopedista numa aplicação web."
+    },
+    "cmasroc": {
+      "title": "Aplicação Web Interna para cliente",
+      "subTitle": "O cliente precisava de uma aplicação interna segura e fácil de usar para gerir clientes, funcionários e gestão de tempo."
+    },
+    "portfolioOld": {
+      "title": "Portfólio Web Pessoal (Versão atual)",
+      "subTitle": "Nesta versão mais recente, decidi usar o conhecimento adquirido em desenvolvimento 3D para criar uma experiência mais interativa e envolvente."
+    },
+    "portfolioNew": {
+      "title": "Portfólio Web Pessoal (Versão antiga)",
+      "subTitle": "Idealizei e desenvolvi uma aplicação web simples de forma a dar uma visão sobre a minha carreira profissional, como desenvolvedor de software, as minhas principais habilidades e a minha formação até ao momento."
+    }
+  },
+  "expertise": {
+    "title": "Especialidade",
+    "mainSkills": "Principais capacidades técnicas:",
+    "softSkills": {
+      "title": "Principais capacidades interpessoais:",
+      "teamMember": "Membro de equipa",
+      "client": "Foco no cliente",
+      "challenged": "Auto-desafiado",
+      "friendly": "Amigável",
+      "curious": "Curioso"
+    },
+    "languages": {
+      "title": "Linguagens",
+      "portuguese": {
+        "title": "Português",
+        "level": "Nativo"
+      },
+      "english": {
+        "title": "Inglês",
+        "level": "Elevado"
+      },
+      "spanish": {
+        "title": "Espanhol",
+        "level": "Elevado"
+      },
+      "french": {
+        "title": "Francês",
+        "level": "Intermediário"
+      },
+      "german": {
+        "title": "Alemão",
+        "level": "Iniciante"
+      }
+    },
+    "education": {
+      "title": "Educação:",
+      "subTitle": "Licenciatura/Mestrado em Engenharia Informática na"
+    }
+  },
   "pageNotFound": {
-    "title": "404 - Pagína não encontrada",
+    "title": "Algo correu mal...",
+    "description": "A página que procura não existe.",
     "return": "Voltar à página inicial"
   },
   "navbar": {
@@ -38,7 +102,7 @@
     "portuguese": "PT"
   },
   "footer": {
-    "audio": "Permitir audio",
+    "rights": "João Saraiva © 2024",
     "nightMode": "Ativar modo de noite",
     "dayMode": "Ativar modo de dia",
     "information": "Mais informação"

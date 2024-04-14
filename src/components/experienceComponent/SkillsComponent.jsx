@@ -1,10 +1,15 @@
 import { memo } from "react";
+import { useTranslation } from "react-i18next";
 
 const progressWidth = {
   Native: "w-full",
   Advanced: "w-[90%]",
   Intermediate: "w-[60%]",
   Beginner: "w-[30%]",
+  Nativo: "w-full",
+  Elevado: "w-[90%]",
+  Intermediário: "w-[60%]",
+  Iniciante: "w-[30%]",
 };
 const LanguageText = memo(({ language, level }) => {
   return (
@@ -36,18 +41,20 @@ const LanguageBar = memo(({ level }) => {
 });
 
 const SoftSkill = memo(({ skill }) => (
-  <li className="lg:text-lg md:text-lg sm:text-md rounded-lg p-2 border-[1px] text-lg items-center align-center text-center">
+  <li className="lg:text-lg md:text-lg sm:text-md rounded-lg p-2 border-[1px] text-lg items-center align-center text-center justify-center flex">
     {skill}
   </li>
 ));
 
 export const SkillsComponent = () => {
+  const [t] = useTranslation();
   const technicalSkills = [
     { name: "React", url: "/icons/react.svg" },
     { name: "Angular", url: "/icons/angular.svg" },
     { name: "AstroJS", url: "/icons/astro.svg" },
     { name: "NextJS", url: "/icons/next.svg" },
     { name: "Typescript", url: "/icons/typescript.svg" },
+    { name: "Redux", url: "/icons/redux.svg" },
     { name: "AEM", url: "/icons/adobe.svg" },
     { name: "ThreeJS", url: "/icons/threejs.svg" },
     { name: "Blender", url: "/icons/blender.svg" },
@@ -61,20 +68,34 @@ export const SkillsComponent = () => {
     },
   ];
   const languages = [
-    { language: "Portuguese", level: "Native" },
-    { language: "English", level: "Advanced" },
-    { language: "Spanish", level: "Advanced" },
-    { language: "French", level: "Intermediate" },
-    { language: "German", level: "Beginner" },
+    {
+      language: t("expertise.languages.portuguese.title"),
+      level: t("expertise.languages.portuguese.level"),
+    },
+    {
+      language: t("expertise.languages.english.title"),
+      level: t("expertise.languages.english.level"),
+    },
+    {
+      language: t("expertise.languages.spanish.title"),
+      level: t("expertise.languages.spanish.level"),
+    },
+    {
+      language: t("expertise.languages.french.title"),
+      level: t("expertise.languages.french.level"),
+    },
+    {
+      language: t("expertise.languages.german.title"),
+      level: t("expertise.languages.german.level"),
+    },
   ];
 
   const additionalSkills = [
-    "Team member",
-    "Client focused",
-    "Fast learner",
-    "Self-challenged",
-    "Friendly",
-    "Curious",
+    t("expertise.softSkills.teamMember"),
+    t("expertise.softSkills.client"),
+    t("expertise.softSkills.challenged"),
+    t("expertise.softSkills.friendly"),
+    t("expertise.softSkills.curious"),
   ];
 
   function generateUniqueIndex() {
@@ -86,12 +107,12 @@ export const SkillsComponent = () => {
   return (
     <div className=" mx-auto px-4 md:grid  sm:grid  xs:gap-y-2 sm:gap-y-5 md:gap-y-10 lg:gap-y-10 justify-center">
       <h4 className="flex flex-col justify-center text-center mx-auto  lg:text-4xl md:text-3xl sm:text-2xl text-xl uppercase text-white py-2 border-b-2 border-b-[#ffbd59] mb-2">
-        Expertise
+        {t("expertise.title")}
       </h4>
 
       <section className="flex flex-col self-center max-md:mt-10 w-full ">
         <p className="w-full  max-md:max-w-full lg:text-xl md:text-lg sm:text-md text-xl text-white py-2 text-left mb-4">
-          Main technical skills:
+          {t("expertise.mainSkills")}
         </p>
         <div
           className={
@@ -101,17 +122,23 @@ export const SkillsComponent = () => {
           {technicalSkills.map((skill, index) => (
             <div
               key={generateUniqueIndex()}
-              className={"grid space-y-2 justify-center"}
+              className={
+                "grid space-y-2 justify-center text-center items-center justify-items-center"
+              }
             >
               <img
                 aria-label={"Technical skill icon"}
-                title={skill.name}
+                title={
+                  skill.name === "ML / NLP"
+                    ? "Machine Learning / Natural Language Processing"
+                    : skill.name
+                }
                 className={"sm:w-12 md:w-13 lg:w-14 hover:scale-105"}
                 src={skill.url}
                 loading={"lazy"}
                 alt={skill.name}
               />
-              <p className="text-white text-center sm:text-xs md:text-sm lg:text-md">
+              <p className="text-white text-center sm:text-xs md:text-sm lg:text-md flex items-center">
                 {skill.name}
               </p>
             </div>
@@ -121,7 +148,7 @@ export const SkillsComponent = () => {
 
       <section className="grid space-y-5 justify-between  self-center mt-12 w-full text-4xl text-white max-md:flex-wrap max-w-full">
         <p className="w-full  max-md:max-w-full lg:text-xl md:text-lg sm:text-md text-xl text-white py-2 text-left mb-4">
-          Main soft skills:
+          {t("expertise.softSkills.title")}
         </p>
 
         <ul
@@ -136,7 +163,7 @@ export const SkillsComponent = () => {
 
       <section className="flex flex-col self-center max-md:mt-10 w-full ">
         <p className="w-full max-md:max-w-full lg:text-xl md:text-lg sm:text-md text-xl text-white py-2 text-left mb-4">
-          Spoken languages:
+          {t("expertise.languages.title")}
         </p>
         <div className={"p-4"}>
           {languages.map((skill, index) => (
@@ -150,14 +177,14 @@ export const SkillsComponent = () => {
 
       <section className="flex flex-col self-center max-md:mt-10 w-full ">
         <p className="w-full max-md:max-w-full lg:text-xl md:text-lg sm:text-md text-xl text-white py-2 text-left mb-4">
-          Education
+          {t("expertise.education.title")}
         </p>
         <div className={"p-4"}>
           <div
             className={`flex gap-5 text-white  max-w-full items-center align-middle`}
           >
             <div className="lg:text-xl md:text-lg sm:text-md text-xl text-white py-2 pl-1 text-left  flex-auto  max-md:max-w-full">
-              Bachelor/Master's degree in Computer Science at:
+              {t("expertise.education.subTitle")}
             </div>
 
             <a

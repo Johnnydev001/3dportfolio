@@ -1,9 +1,11 @@
 import React, { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { useTranslation } from "react-i18next";
 
 export default function ProjectsComponent() {
   let projectsRef = useRef(null);
+  const [t] = useTranslation();
 
   useGSAP(() => {
     gsap.from(projectsRef, {
@@ -22,23 +24,22 @@ export default function ProjectsComponent() {
       }
     >
       <h4 className="flex flex-col justify-start xs:text-center sm:text-center md:text-center lg:text-center mx-auto  lg:text-4xl md:text-3xl sm:text-2xl text-xl uppercase text-white py-2 border-b-2 border-b-[#ffbd59] mb-2">
-        Projects
+        {t("projects.title")}
       </h4>
       <section
         className={
-          "grid xs:grid-rows-2 sm:grid-rows-2 md:grid-rows-1 gap-10 xs:grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 justify-center justify-items-center"
+          "grid  sm:grid-rows-2 sm:grid-cols-1 md:grid-rows-1 md:grid-cols-2 lg:grid-rows-1 lg:grid-cols-2 gap-10 xs:grid-cols-1  justify-center justify-items-center"
         }
       >
         <ul className="bg-[url('/imgs/waves.png')] bg-cover bg-no-repeat bg-center border-[1px] border-slate-700 max-w-lg  p-4 grid  rounded-lg transition duration-700 ease-in-out hover:scale-[1.05] ">
           <div className="grid space-y-4 xs:text-center sm:text-center md:text-left lg:text-left mx-auto items-center content-center ">
             <div>
               <p className="lg:text-2xl md:text-xl sm:text-lg text-lg text-[#ffbd59] py-2 uppercase text-center">
-                Client Professional Web Portfolio
+                {t("projects.pon.title")}
               </p>
             </div>
             <div className="text-center text-white lg:text-lg md:text-lg sm:text-lg xs:text-md text-md grid gap-2 items-left font-thin">
-              The main goal was to showcase the professional career of an
-              orthopedic doctor in a single page web application.
+              {t("projects.pon.subTitle")}
             </div>
             <ul className="flex gap-2 items-center text-xs justify-center content-center  ">
               <li className="p-1 hover:scale-125 duration-300">
@@ -77,11 +78,10 @@ export default function ProjectsComponent() {
         <ul className="bg-[url('/imgs/waves.png')] bg-cover bg-no-repeat bg-center border-[1px] border-slate-700 max-w-lg  p-4 grid  rounded-lg transition duration-700 ease-in-out hover:scale-[1.05] ">
           <div className="grid space-y-4 xs:text-center sm:text-center md:text-left lg:text-left mx-auto items-center content-center ">
             <p className="lg:text-2xl md:text-xl sm:text-lg text-lg text-[#ffbd59] py-2 uppercase text-center">
-              Client Internal Web Application
+              {t("projects.cmasroc.title")}
             </p>
             <div className="text-center text-white font-thin lg:text-lg md:text-lg sm:text-lg xs:text-md grid gap-2 items-left  ">
-              The client needed a secure and easy-to-use internal application to
-              manage customers, employees and time-tracking.
+              {t("projects.cmasroc.subTitle")}
             </div>
             <ul className="flex gap-2 items-center text-xs justify-center content-center ">
               <li className="p-1 hover:scale-125 duration-300">
@@ -92,6 +92,16 @@ export default function ProjectsComponent() {
                   src={"/icons/material.svg"}
                   loading={"lazy"}
                   alt={"Material UI"}
+                />
+              </li>
+              <li className="p-1 hover:scale-125 duration-300">
+                <img
+                  aria-label={"AWS"}
+                  title={"AWS"}
+                  className={"w-8"}
+                  src={"/icons/aws.svg"}
+                  loading={"lazy"}
+                  alt={"AWS"}
                 />
               </li>
               <li className="p-1 hover:scale-125 duration-300">
@@ -114,16 +124,7 @@ export default function ProjectsComponent() {
                   alt={"Typescript"}
                 />
               </li>
-              <li className="p-1 hover:scale-125 duration-300">
-                <img
-                  aria-label={"AWS"}
-                  title={"AWS"}
-                  className={"w-8"}
-                  src={"/icons/aws.svg"}
-                  loading={"lazy"}
-                  alt={"AWS"}
-                />
-              </li>
+
               <li className="p-1 hover:scale-125 duration-300">
                 <img
                   aria-label={"Next JS"}
@@ -140,12 +141,10 @@ export default function ProjectsComponent() {
         <ul className="bg-[url('/imgs/waves.png')] bg-cover bg-no-repeat bg-center border-[1px] border-slate-700 max-w-lg  p-4 grid  rounded-lg transition duration-700 ease-in-out hover:scale-[1.05] ">
           <div className="grid space-y-4 xs:text-center sm:text-center md:text-left lg:text-left mx-auto items-center content-center ">
             <p className="lg:text-2xl md:text-xl sm:text-lg text-lg text-[#ffbd59] py-2 uppercase text-center">
-              Personal Web Portfolio (Current version)
+              {t("projects.portfolioOld.title")}
             </p>
             <div className="text-center text-white font-thin lg:text-lg md:text-lg sm:text-lg xs:text-md grid gap-2 items-left  ">
-              In this newer version, I decided to use my recent acquired
-              knowledge in 3D development to make a more interactive and
-              engaging experience.
+              {t("projects.portfolioOld.subTitle")}
             </div>
             <ul className="flex gap-2 items-center text-xs justify-center content-center  ">
               <li className="p-1 hover:scale-125 duration-300">
@@ -226,13 +225,11 @@ export default function ProjectsComponent() {
           <div className="grid space-y-4 xs:text-center sm:text-center md:text-left lg:text-left mx-auto items-center content-center ">
             <div>
               <p className="lg:text-2xl md:text-xl sm:text-lg text-lg text-[#ffbd59] py-2 uppercase text-center">
-                Personal Web Portfolio (Old version)
+                {t("projects.portfolioNew.title")}
               </p>
             </div>
             <div className="text-center text-white font-thin lg:text-lg md:text-lg sm:text-lg xs:text-md grid gap-2 items-left  ">
-              Idealized and developed a simple single page web application that
-              gave insight about my professional career as a software developer,
-              my main skills and my education thus far.
+              {t("projects.portfolioNew.subTitle")}
             </div>
             <ul className="flex gap-2 items-center text-xs justify-center content-center ">
               <li className="p-1 hover:scale-125 duration-300">

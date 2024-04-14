@@ -1,11 +1,11 @@
 import { HeaderComponent } from "@components/HeaderComponent.jsx";
 import { FooterComponent } from "@components/FooterComponent.jsx";
-import React from "react";
-import HeroComponent from "@components/HeroComponent.jsx";
+import React, { lazy, memo } from "react";
 import AboutComponent from "@components/AboutComponent.jsx";
 import ExperienceComponent from "@components/experienceComponent/ExperienceComponent.jsx";
 import ExpertiseComponent from "@components/experienceComponent/ExpertiseComponent.jsx";
 import ProjectsComponent from "@components/experienceComponent/ProjectsComponent.jsx";
+import HeroComponent from "@components/HeroComponent.jsx";
 
 export const WebsiteComponent = ({ state }) => {
   return (
@@ -35,3 +35,4 @@ export const WebsiteComponent = ({ state }) => {
     </>
   );
 };
+export const MemoizedWebsiteComponent = memo(WebsiteComponent);

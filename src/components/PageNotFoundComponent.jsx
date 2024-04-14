@@ -2,13 +2,13 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 
 export const PageNotFoundComponent = () => {
-  const { t } = useTranslation();
+  const [t] = useTranslation();
 
   return (
     <aside
       role={"alert"}
       className={
-        "h-full w-full flex  flex-col gap-y-4 items-center justify-center text-center text-white absolute bg-[url('/imgs/companyBg.jpg')] bg-cover bg-no-repeat bg-center "
+        "h-full w-full flex  flex-col gap-y-4 items-center justify-center text-center text-white absolute bg-slate-900"
       }
     >
       <main className="h-full w-full flex flex-col justify-center text-base font-bold leading-5 text-center">
@@ -17,7 +17,7 @@ export const PageNotFoundComponent = () => {
             loading="lazy"
             src="/imgs/404.svg"
             alt="404 Page not found"
-            className="absolute size-full object-center self-center w-"
+            className="absolute h-full object-center self-center min-w-screen"
           />
           <div className="flex relative justify-center items-center px-16 max-md:px-5 max-md:max-w-full">
             <div className="flex flex-col max-w-full ">

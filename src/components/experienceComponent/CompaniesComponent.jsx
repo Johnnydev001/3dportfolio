@@ -2,13 +2,24 @@ import * as React from "react";
 import { memo } from "react";
 import { useTranslation } from "react-i18next";
 
+function generateRandomUniqueId(length = 8) {
+  const characters =
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+  let randomId = "";
+  for (let i = 0; i < length; i++) {
+    randomId += characters.charAt(
+      Math.floor(Math.random() * characters.length),
+    );
+  }
+  return randomId + "_" + Date.now(); // Adding a timestamp to ensure uniqueness
+}
 const TextSection = memo(({ title, description, skills, date }) => {
   return (
     <div className="mt-12 max-md:mt-10 max-md:max-w-full">
       <h2 className="lg:text-2xl md:text-xl sm:text-lg text-lg text-[#ffbd59] py-2 uppercase text-left">
         {title}
       </h2>
-      <h3 className="lg:text-xl md:text-xl sm:text-lg text-xl text-white py-2 text-left font-medium max-md:max-w-full">
+      <h3 className="lg:text-xl md:text-xl sm:text-lg text-xl text-white py-2 text-left font-thin max-md:max-w-full">
         {description}
       </h3>
       {skills}
@@ -25,9 +36,15 @@ export const CompaniesComponent = () => {
   const sections = [
     {
       title: "Diconium Digital Solutions",
-      description: t("experience.diconium"),
+      description: t("experience.diconium")
+        .split(".")
+        .map((element) => (
+          <p key={generateRandomUniqueId()} className={"my-1"}>
+            {element}
+          </p>
+        )),
       skills: (
-        <ul className="sm:grid sm:grid-rows-3 sm:grid-cols-[50px_50px_50px] md:flex lg:flex gap-2 items-center text-xs justify-left align-center py-4 ">
+        <ul className="sm:grid sm:grid-rows-3 sm:grid-cols-[50px_50px_50px_50px_50px] md:flex lg:flex gap-2 items-center text-xs justify-left align-center py-4 ">
           <li className="p-1 hover:scale-125 duration-300">
             <img
               aria-label={"React"}
@@ -40,12 +57,32 @@ export const CompaniesComponent = () => {
           </li>
           <li className="p-1 hover:scale-125 duration-300">
             <img
+              aria-label={"Angular"}
+              title={"Angular"}
+              className={"w-6"}
+              src={"/icons/angular.svg"}
+              loading={"lazy"}
+              alt={"Angular"}
+            />
+          </li>
+          <li className="p-1 hover:scale-125 duration-300">
+            <img
               aria-label={"AEM"}
               title={"AEM"}
               className={"w-6"}
               src={"/icons/adobe.svg"}
               loading={"lazy"}
               alt={"AEM"}
+            />
+          </li>
+          <li className="p-1 hover:scale-125 duration-300">
+            <img
+              aria-label={"Redux"}
+              title={"Redux"}
+              className={"w-6"}
+              src={"/icons/redux.svg"}
+              loading={"lazy"}
+              alt={"Redux"}
             />
           </li>
 
@@ -125,9 +162,15 @@ export const CompaniesComponent = () => {
     },
     {
       title: "Capgemini Engineering",
-      description: t("experience.capgemini"),
+      description: t("experience.capgemini")
+        .split(".")
+        .map((element) => (
+          <p key={generateRandomUniqueId()} className={"my-1"}>
+            {element}
+          </p>
+        )),
       skills: (
-        <ul className="sm:grid sm:grid-rows-2 sm:grid-cols-[50px_50px_50px] md:flex lg:flex gap-2 items-center text-xs justify-left align-center py-4 ">
+        <ul className="sm:grid sm:grid-rows-2 sm:grid-cols-[50px_50px_50px_50px_50px] md:flex lg:flex gap-2 items-center text-xs justify-left align-center py-4 ">
           <li className="p-1 hover:scale-125 duration-300">
             <img
               aria-label={"Angular"}

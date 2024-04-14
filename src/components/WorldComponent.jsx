@@ -88,7 +88,7 @@ export const WorldComponent = ({
             >
               <PerformanceMonitor
                 onChange={(e) => {
-                  if (e.fps < 20) {
+                  if (e.fps < 10) {
                     setFps(e.fps);
                   }
                 }}

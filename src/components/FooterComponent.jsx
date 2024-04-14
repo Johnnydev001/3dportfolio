@@ -11,10 +11,9 @@ export const FooterComponent = ({
   isNightToggleIconClick,
   isWebsite = false,
 }) => {
-  const [isAudioSet, setIsAudioSet] = useState(false);
   const [displayInformationDialog, setDisplayInformationDialog] =
     useState(false);
-  const { t } = useTranslation();
+  const [t] = useTranslation();
 
   const handleClick = useCallback(
     (event, action) => {
@@ -22,17 +21,13 @@ export const FooterComponent = ({
       event.preventDefault();
 
       switch (action) {
-        case "toggleAudio":
-          setIsAudioSet(!isAudioSet);
-          break;
-
         case "toggleInformation": {
           document.dispatchEvent(new CustomEvent("toggleInformation"));
           break;
         }
       }
     },
-    [isAudioSet, isNightToggleIconClick],
+    [isNightToggleIconClick],
   );
 
   return isWebsite ? (
@@ -43,34 +38,21 @@ export const FooterComponent = ({
         title="Open LinkedIn"
         aria-label={"Open LinkedIn"}
       >
-        <p>
-          João Saraiva <strong>&copy;</strong> 2024 - All Rights Reserved.
-        </p>
+        {t("footer.rights")}
       </a>
       <div className="md:flex lg:flex sm:grid sm:grid-rows-2 sm:grid-cols-2 sm:gap-2 md:flex-row lg:flex-row  justify-center items-center gap-6">
         <a
           href={linkedInUrl}
           title={"Open LinkedIn"}
-          onClick={(event) => handleClick(event, "toggleAudio")}
           aria-label={"Open LinkedIn"}
         >
           <MemoizedLinkedInIcon height={"h-[2rem]"} width={"w-[2rem]"} />
         </a>
-        <a
-          href={twitterUrl}
-          title={"Open Twitter"}
-          aria-label={"Open Twitter"}
-          onClick={(event) => handleClick(event, "toggleNightDayMode")}
-        >
+        <a href={twitterUrl} title={"Open Twitter"} aria-label={"Open Twitter"}>
           <MemoizedTwitterIcon height={"h-[2rem]"} width={"w-[2rem]"} />
         </a>
 
-        <a
-          href={githubUrl}
-          title={"Open GitHub"}
-          aria-label={"Open GitHub"}
-          onClick={(event) => handleClick(event, "toggleNightDayMode")}
-        >
+        <a href={githubUrl} title={"Open GitHub"} aria-label={"Open GitHub"}>
           <MemoizedGitHubIcon height={"h-[1.75rem]"} width={"w-[2rem]"} />
         </a>
 
@@ -78,7 +60,6 @@ export const FooterComponent = ({
           href={`mailto:${email}`}
           title={"Send E-mail"}
           aria-label={"Send E-mail"}
-          onClick={(event) => handleClick(event, "toggleNightDayMode")}
         >
           <MemoizedEmailIcon height={"h-[1.75rem]"} width={"w-[2rem]"} />
         </a>
@@ -92,9 +73,7 @@ export const FooterComponent = ({
         title="Open LinkedIn"
         aria-label={"Open LinkedIn"}
       >
-        <p>
-          João Saraiva <strong>&copy;</strong> 2024
-        </p>
+        {t("footer.rights")}
       </a>
 
       <div className="flex justify-self-end space-x-6 col-start-5 col-span-1 relative">

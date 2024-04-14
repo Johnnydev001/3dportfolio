@@ -12,9 +12,9 @@ export default defineConfig({
     AstroPWA({
       name: "João Saraiva",
       short_name: "João Saraiva",
-      theme_color: "#ffffff",
-      "theme-color": "#ffffff",
-      background_color: "#ffffff",
+      theme_color: "#004aad",
+      "theme-color": "#004aad",
+      background_color: "#004aad",
       display: "fullscreen",
       orientation: "portrait",
       scope: "/",
@@ -23,35 +23,33 @@ export default defineConfig({
       display_override: ["window-controls-overlay"],
       icons: [
         {
-          src: "favicon-16x16.png",
-          sizes: "16x16",
-          type: "image/png",
+          "src": "favicon.ico",
+          "sizes": "256x256",
+          "type": "image/ico",
+          "purpose": "any"
         },
         {
-          src: "favicon-32x32.png",
-          sizes: "32x32",
-          type: "image/png",
+          "src": "android-chrome-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any maskable"
         },
         {
-          src: "icon-72x72.png",
-          sizes: "72x72",
-          type: "image/png",
-        },
-
-        {
-          src: "android-chrome-192x192.png",
-          sizes: "192x192",
-          type: "image/png",
-          purpose: "any",
-        },
-        {
-          src: "android-chrome-512x512.png",
-          sizes: "5512x512",
-          type: "image/png",
-          purpose: "any",
-        },
+          "src": "android-chrome-512x512.png",
+          "sizes": "512x512",
+          "type": "image/png",
+          "purpose": "any"
+        }
       ],
     }),
-    astroI18next(),
+    astroI18next({
+      config: {
+        defaultLocale: "en",
+        locales: ["es", "pt"],
+        routing: {
+          prefixDefaultLocale: true
+        }
+      }
+    }),
   ],
 });
