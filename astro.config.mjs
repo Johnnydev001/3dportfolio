@@ -23,22 +23,22 @@ export default defineConfig({
       display_override: ["window-controls-overlay"],
       icons: [
         {
+          "src": "mask-icon.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any maskable"
+        },
+        {
           "src": "favicon.ico",
           "sizes": "256x256",
           "type": "image/ico",
-          "purpose": "any"
-        },
-        {
-          "src": "android-chrome-192x192.png",
-          "sizes": "192x192",
-          "type": "image/png",
           "purpose": "any maskable"
         },
         {
           "src": "android-chrome-512x512.png",
           "sizes": "512x512",
           "type": "image/png",
-          "purpose": "any"
+          "purpose": "any maskable"
         }
       ],
     }),
