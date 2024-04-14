@@ -14,7 +14,7 @@
     "title": "Olá, sou o",
     "name": "João Saraiva",
     "developer": "Desenvolvedor full-stack",
-    "design": "Aprendiz de UI Design",
+    "design": "Aprendiz de UI design",
     "modeler": "Modelador 3D",
     "machine": "Entusiasta por machine learning",
     "button": "Contacte-me"
@@ -22,9 +22,9 @@
   "about": {
     "title": "Sobre mim",
     "description_1": "Sou engenheiro informático e vivo no interior de Portugal.",
-    "description_2": "Comecei a minha carreira como desenvolvedor full-stack, mas tenho-me especializado em front-end. Atualmente estou a adorar cada vez mais desenvolvimento web de uma forma creativa. ",
-    "description_3": "Para além do trabalho, adoro música e defendo um estilo de vida equilibrado e saudável. Adoro viajar e conhecer novas culturas.",
-    "description_4": "Tenho muita curiosidade sobre coisas novas e tento aproveitar a vida o máximo possível."
+    "description_2": "Comecei a minha carreira como desenvolvedor full-stack, mas tenho-me especializado em front-end. Atualmente estou-me a focar mais em desenvolvimento web creativo.",
+    "description_3": "Sou curioso e procuro sempre novos desafios. Sou um membro de equipa que tem as necessidades do cliente em mente e tenta entregar a melhor solução possível.",
+    "description_4": "Para além do trabalho, adoro música e defendo um estilo de vida equilibrado e saudável. Adoro viajar e conhecer novas culturas. Tento aproveitar a vida o máximo possível."
   },
   "experience": {
     "title": "Experiência",

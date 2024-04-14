@@ -40,7 +40,7 @@ export const CompaniesComponent = () => {
         .split(".")
         .map((element) => (
           <p key={generateRandomUniqueId()} className={"my-1"}>
-            {element}
+            {element ? element + "." : element}
           </p>
         )),
       skills: (
@@ -166,7 +166,7 @@ export const CompaniesComponent = () => {
         .split(".")
         .map((element) => (
           <p key={generateRandomUniqueId()} className={"my-1"}>
-            {element}
+            {element ? element + "." : element}
           </p>
         )),
       skills: (

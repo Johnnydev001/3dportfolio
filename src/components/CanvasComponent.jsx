@@ -6,9 +6,11 @@ import { HeaderComponent } from "./HeaderComponent.jsx";
 import { useSpring } from "@react-spring/three";
 import { WorldComponent } from "@components/WorldComponent.jsx";
 import { initialState } from "../state/reducer.js";
+import { useTranslation } from "react-i18next";
 export const CanvasComponent = (props) => {
   const { state = initialState, dispatch } = props;
 
+  const [t] = useTranslation();
   const [isCameraControlsEnabled, setIsCameraControlsEnabled] = useState(true);
   const [isPerformanceDegraded, setIsPerformanceDegraded] = useState(false);
   const [isFpsWarningOpened, setIsFpsWarningOpened] = useState(false);
@@ -138,14 +140,14 @@ export const CanvasComponent = (props) => {
       {fps && fps < 10 && !isFpsWarningOpened && (
         <aside
           className={
-            "z-[1000000000] sm:min-w-70 md:min-w-75 lg:min-w-80 text-center backdrop-blur-xl bg-white absolute  top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 p-8 border-[1px] rounded-lg"
+            "z-[1000000000] sm:min-w-70 md:min-w-75 lg:min-w-80 text-center backdrop-blur-xl bg-white/80 absolute  top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 p-8 border-[1px] rounded-lg"
           }
         >
           <section className={"grid space-y-4 text-center"}>
             <div className={"grid space-y-2"}>
               <h1
                 className={
-                  "text-amber-600 xs:text-sm sm:text-md md:text-lg lg:text-xl font-bold"
+                  "text-amber-700 xs:text-sm sm:text-md md:text-lg lg:text-xl font-bold"
                 }
               >
                 {t("performanceDialog.title")}

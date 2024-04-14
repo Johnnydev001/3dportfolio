@@ -4,7 +4,6 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { email } from "../constants.js";
 import { ReactTyped } from "react-typed";
-
 export default function HeroComponent() {
   let heroRef = useRef(null);
 
@@ -39,10 +38,10 @@ export default function HeroComponent() {
         <img
           loading="lazy"
           src={"/imgs/profile.png"}
-          className="justify-self-start self-start xs:invisible sm:invisible md:visible lg:visible xs:hidden sm:hidden md:block lg:block   p-4 border-2 border-transparent aspect-square mx-auto "
+          className="md:max-w-md lg:max-w-lg justify-self-start self-start xs:invisible sm:invisible md:visible lg:visible xs:hidden sm:hidden md:block lg:block   p-4 border-2 border-transparent aspect-square mx-auto "
           alt="Profile picture"
         />
-        <aside className="flex flex-col md:justify-start lg:justify-start md:text-left lg:text-left text-center mx-auto  ">
+        <aside className="md:w-[250px] lg:w-[450px] flex flex-col md:justify-start lg:justify-start md:text-left lg:text-left text-center mx-auto  ">
           <h1 className="text-gray-300 max-w-[700px] xs:text-xl sm:text-xl md:text-2xl lg:text-3xl  text-2xl py-2">
             {t("hero.title")}
           </h1>
