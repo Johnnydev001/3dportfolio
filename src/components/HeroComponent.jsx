@@ -7,13 +7,17 @@ import { ReactTyped } from "react-typed";
 export default function HeroComponent() {
   let heroRef = useRef(null);
 
-  const [t] = useTranslation();
+  const [t, i18n] = useTranslation();
 
   const strings = [
-    t("hero.developer"),
-    t("hero.machine"),
-    t("hero.design"),
-    t("hero.modeler"),
+    i18n.language === "en"
+      ? "Full-stack developer"
+      : "Desenvolvedor full-stack",
+    i18n.language === "en" ? "UI Design apprentice" : "Aprendiz de UI design",
+    i18n.language === "en" ? "3D modeler" : "Modelador 3D",
+    i18n.language === "en"
+      ? "Machine learning enthusiast"
+      : "Entusiasta por machine learning",
   ];
 
   useGSAP(() => {
@@ -66,7 +70,7 @@ export default function HeroComponent() {
               title="Send E-mail"
               aria-label={"Send E-mail"}
               href={`mailto:${email}`}
-              className="hover:animate-pulse text-lg text-center text-white hover:bg-[#ffbd59] bg-[#a67c3c] transition duration-700 ease-in-out hover:scale-[1.05] shadow-2xl w-[200px] rounded-md font-medium my-6  py-3 "
+              className="hover:animate-pulse text-lg text-center text-white hover:bg-[#ffbd59] bg-[#a67c3c] transition duration-700 ease-in-out hover:scale-[1.05] shadow-2xl w-[200px] rounded-md font-medium my-6 sm:py-1 md:py-2 py-3 "
             >
               {t("hero.button")}
             </a>
