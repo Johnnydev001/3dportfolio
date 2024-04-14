@@ -170,7 +170,7 @@ export const CompaniesComponent = () => {
           </p>
         )),
       skills: (
-        <ul className="sm:grid sm:grid-rows-2 sm:grid-cols-[50px_50px_50px_50px_50px] md:flex lg:flex gap-2 items-center text-xs justify-left align-center py-4 ">
+        <ul className="sm:grid sm:grid-rows-1 sm:grid-cols-[50px_50px_50px_50px_50px] md:flex lg:flex gap-2 items-center text-xs justify-left align-center py-4 ">
           <li className="p-1 hover:scale-125 duration-300">
             <img
               aria-label={"Angular"}
