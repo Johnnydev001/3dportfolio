@@ -1,0 +1,111 @@
+---
+import { WrapperComponent } from "../components/WrapperComponent";
+import i18next from "i18next";
+---
+
+<html lang={i18next.language}>
+  <head>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta property="og:title" content="João Saraiva" />
+    <meta
+        property="og:description"
+        content="João Saraiva, as a full-stack web developer, presents his professional portfolio website"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="João Saraiva" />
+    <meta property="og:locale" content="en_GB" />
+
+    <meta name="twitter:title" content="João Saraiva" />
+    <meta
+        name="twitter:description"
+        content="João Saraiva, as a full-stack web developer, presents his professional portfolio website"
+    />
+
+    <meta
+        name="description"
+        content="João Saraiva, as a full-stack web developer, presents his professional portfolio website"
+    />
+    <meta name="theme-color" content="#004aad" />
+
+    <link rel="icon" href="/pwa/mask-icon.png" sizes="192x192">
+    <link rel="icon" href="/pwa/android-chrome-512x512.png" sizes="512x512" type="image/svg+xml">
+    <link rel="mask-icon" href="/pwa/android-chrome-512x512.png" color="#ffffff" />
+    <link rel="apple-touch-icon" href="/pwa/apple-touch-icon.png">
+    <link rel="pwa-512x512" sizes="512x512" href="/pwa/android-chrome-512x512.png" />
+
+    <link rel="manifest" href="/pwa/manifest.webmanifest" />
+    <meta name="msapplication-TileColor" content="#da532c" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <meta name="generator" content={Astro.generator} />
+    <title>João Saraiva</title>
+  </head>
+  <body>
+        <WrapperComponent client:load />
+  </body>
+</html>
+
+<script>
+  import {gsap} from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  gsap.registerPlugin(ScrollTrigger);
+</script>
+
+<style is:global>
+
+  * {
+    @apply ring-offset-0 ring-0;
+    --tw-ring-shadow: 0 0 #000 !important;
+    scroll-behavior: smooth;
+    cursor: url("data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjMwIiBpZD0iZXpMUTQ5UklhbVkxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjA0OCAyMDQ4IiBzaGFwZS1yZW5kZXJpbmc9Imdlb21ldHJpY1ByZWNpc2lvbiIgdGV4dC1yZW5kZXJpbmc9Imdlb21ldHJpY1ByZWNpc2lvbiI+PGcgdHJhbnNmb3JtPSJtYXRyaXgoMiAwIDAgMi0yNjUuMDI2LTI0OS42NzYpIj48cGF0aCBkPSJNMzUyLjgzNzEzNSwyMDcuNjQ2Mjg0Yy0yLjc5NjAwMS0yLjc4OTk5OS00LjQ0MDE2My00LjE4NTk5OS04LjA5NTE2My00LjE4NTk5OS0zLjY1MywwLTcuMzA2LDEuMzkyOTk5LTEwLjA5Miw0LjE4NTk5OS0yLjc5NiwyLjc5MzAwMi03LjIwNjAxNCwxNC40ODI3MTktNy4yMDYwMTQsMTQuNDgyNzE5TDMxOC42NTMsMjU0LjY1MWgtMS4xNDRsNC4xMjE2OTUtNjQuMzc4MzcyYzAtMy42NDgwMDEtMS4zOTgtNy4zMDQtNC4xODYtMTAuMDk4OTk5LTIuNzg4LTIuNzg4MDAxLTYuNDQxLTQuMTg2MDAyLTEwLjA5OS00LjE4NjAwMi0zLjY2NiwwLTcuMzA5LDEuMzk4MDAxLTEwLjA5Nyw0LjE4NjAwMi0yLjc5NiwyLjc5NTk5OS00LjE4OCw2LjQ1MDk5OC00LjE4OCwxMC4wOTg5OTlMMjg4LjkzOSwyNTQuNjU0aC0xLjE0NGwtMS4wMDU2ODEtODAuODU1MDIzYzAtMy42NjMtMS4zOS03LjMyMi00LjE3OC0xMC4xMDktMi43OTYtMi43OC02LjQ0OS00LjE3NS0xMC4wOTktNC4xNzUtMy42NTgsMC03LjMwOSwxLjM5NS0xMC4xMDQsNC4xNzUtMi43OSwyLjc4OC00LjE4Niw2LjQ0Ni00LjE4NiwxMC4xMDlMMjU5LjIyOCwyNTQuNjUxaC0xLjE0MmwtNS41NTA1NzItNjQuMzc4MzcyYzAtMy42NTYwMDEtMS4zOTgwMDUtNy4zMTEwMDQtNC4xODYwMDMtMTAuMTAyMDAzLTIuNzgyOTk3LTIuNzg4MDAxLTYuNDQxMDAyLTQuMTg1OTk3LTEwLjEwMjAwMy00LjE4NTk5Ny0zLjY1NjAwMSwwLTYuMDY4MTE2LDEuMzk3OTk2LTguODY0MTE5LDQuMTg1OTk3LTIuNzgwMDA0LDIuNzkwMDAzLTIuOTU0MTI4LDYuNDQ2MDA1LTIuOTU0MTI4LDEwLjEwMjAwNmwtLjE5ODk5NywyMS41MDU4OTZMMjI5LjUxMywyNzkuOTI4bC0xOS43NjA5MDctMzIuNzM1MTU3Yy0yLjU4Nzk5Ni0yLjU4NjAwMS00LjQyODg4NC00LjQ2NzE0Ny04LjM3Njg4NC00LjQ2NzE0Ny0zLjk0OTk5MywwLTcuNTE2MDAxLDEuNTk1LTEwLjEwNzAwMSw0LjE3Nzk5OS0yLjU4NTk5MywyLjU4ODAwMS00LjE3ODAwMiw2LjE1Mzk5OS00LjE3ODAwMiwxMC4xMDE5OThjMCwzLjk0MiwxNi4yODI3LDM1Ljc5NDY2NSwyMC44Nzk2ODUsNDMuNjk1NzI2bDMwLjI3NzUzLDM4LjIxMzQxNWg4My4zODMyNzRsNS44MTMyNjEtMTYuNzE0MzI0YzAsMCw3LjIwNjAxNS0yMS40OTkwOTEsNy4yMDYwMTUtMjEuNDk5MDkxczYuMTYwMTEtMjIuNTM1MjMzLDYuMTYwMTEtMjIuNTM1MjMzbDEyLjAyNzA1NC00OS43MTgxODVsMi4zOTY4Mi05Ljk4OTA4N2MwLDAsLjA4Njk5LTYuNjgwMzg2LTIuMzk2ODItMTAuODEyNjNaIiB0cmFuc2Zvcm09Im1hdHJpeCg0IDAgMCA0LTM4Mi4xMjM3MDItNDI5LjM0NzExOSkiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHJlY3Qgd2lkdGg9IjgyLjg1MiIgaGVpZ2h0PSIxNC4yOTgiIHJ4PSIwIiByeT0iMCIgdHJhbnNmb3JtPSJtYXRyaXgoNCAwIDAgNCA1NzIuODg0IDkyNy44NDkpIiBmaWxsPSIjZmZmIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDAuMDAwMDAxKSI+PHJlY3Qgd2lkdGg9Ijk0LjU1MSIgaGVpZ2h0PSI1LjIxNSIgcng9IjAiIHJ5PSIwIiB0cmFuc2Zvcm09Im1hdHJpeCg3LjI0MTY1IDAgMCA0IDg2OS43OTYgMTcyMC40KSIgZmlsbD0iI2I4ZDFlNiIvPjxyZWN0IHdpZHRoPSIxMTcuNzA2IiBoZWlnaHQ9IjU4LjMwMSIgcng9IjAiIHJ5PSIwIiB0cmFuc2Zvcm09Im1hdHJpeCg2LjA0NjY0IDAgMCA0IDg1Ni4yODYgMTczMC44MykiIGZpbGw9IiMyODNhNGQiLz48cmVjdCB3aWR0aD0iNTguODUyIiBoZWlnaHQ9IjU4LjMwMSIgcng9IjAiIHJ5PSIwIiB0cmFuc2Zvcm09Im1hdHJpeCg2LjA0NjY0IDAgMCA0IDk5Ny4zNzcgMTczMC44MykiIGZpbGw9IiMzNDQ5NWUiLz48L2c+PC9zdmc+DQo="),
+    auto;
+  }
+
+  button:hover,
+  svg:hover,
+  a:hover,
+  #tooltip:hover,
+  svg:hover,
+  path:hover,
+  select:hover{
+    cursor: url("data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjMwIiBpZD0iZU5peGhFSURiNzAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjA0OCAyMDQ4IiBzaGFwZS1yZW5kZXJpbmc9Imdlb21ldHJpY1ByZWNpc2lvbiIgdGV4dC1yZW5kZXJpbmc9Imdlb21ldHJpY1ByZWNpc2lvbiI+PGcgdHJhbnNmb3JtPSJtYXRyaXgoMiAwIDAgMi0zNDkuMTYyNjU0LTMwNi40MjIwMzQpIj48cGF0aCBkPSJNMzQyLjgzMjE1NywyMzAuMTc1Njk4Yy0yLjc5Ni0yLjc4OTk5OS02LjQ0OS00LjE4Ni0xMC4xMDQtNC4xODYtMy42NTMsMC03LjMwNiwxLjM5My0xMC4wOTIsNC4xODYtMi43OTYsMi43OTMwMDEtNC4xODgsNi40NDQtNC4xODgsMTAuMDk5TDMxOC42NTMsMjU0LjY1MWgtMS4xNDR2LTMyLjUyMmMwLTMuNjQ4LTEuMzk4LTcuMzA0LTQuMTg2LTEwLjA5OS0yLjc4OC0yLjc4OC02LjQ0MS00LjE4Ni0xMC4wOTktNC4xODYtMy42NjYsMC03LjMwOSwxLjM5OC0xMC4wOTcsNC4xODYtMi43OTYsMi43OTYtNC4xODgsNi40NTEtNC4xODgsMTAuMDk5djMyLjUyNWgtMS4xNDRsLjAzOTY0MS0zNS4zNTExMzJjMC0zLjY2My0xLjM5LTcuMzIyLTQuMTc4LTEwLjEwOS0yLjc5Ni0yLjc4LTYuNDQ5LTQuMTc1LTEwLjA5OS00LjE3NS0zLjY1OCwwLTcuMzA5LDEuMzk1LTEwLjEwNCw0LjE3NS0yLjc5LDIuNzg4LTQuMTg2LDYuNDQ2LTQuMTg2LDEwLjEwOUwyNTkuMjI4LDI1NC42NTFoLTEuMTQybC4yOTQyMjItNzUuMDgzNzM3YzAtMy42NTYwMDEtMS4zOTgwMDUtNy4zMTEwMDQtNC4xODYwMDMtMTAuMTAyMDAzLTIuNzgyOTk3LTIuNzg4MDAxLTYuNDQxMDAyLTQuMTg1OTk3LTEwLjEwMjAwMy00LjE4NTk5Ny0zLjY1NjAwMSwwLTcuMzEwOTkzLDEuMzk3OTk2LTEwLjEwNjk5Niw0LjE4NTk5Ny0yLjc4MDAwNCwyLjc5MDAwMy00LjE3ODAwMSw2LjQ0NjAwMi00LjE3ODAwMSwxMC4xMDIwMDNMMjI5LjUxMywyNTQuNjUxdjI1LjI3N2wtMTkuNzYwOTA3LTMyLjczNTE1N2MtMi41ODc5OTYtMi41ODYwMDEtNC40Mjg4ODQtNC40NjcxNDctOC4zNzY4ODQtNC40NjcxNDctMy45NDk5OTMsMC03LjUxNjAwMSwxLjU5NS0xMC4xMDcwMDEsNC4xNzc5OTktMi41ODU5OTMsMi41ODgwMDEtNC4xNzgwMDIsNi4xNTM5OTktNC4xNzgwMDIsMTAuMTAxOTk4YzAsMy45NDIsMTYuMjgyNywzNS43OTQ2NjUsMjAuODc5Njg1LDQzLjY5NTcyNmwzMC4yNzc1MywzOC4yMTM0MTVoODMuMzgzMjc0bDE2LjY4MTc5OC0yMy41MzcyNzNjMS41MS0yLjgyMSw1LjYxNTQ4Mi03LjM4MzU2MSw2LjQyOTQ4Mi0xMC42MzI1NjEuODA2LTMuMjQ5LDEuMTg4LTYuNDk1LDEuMTg4LTkuNjg0di00MC40MWwtLjIwNDg0My0xNC4zNzYzMDJjLS4wMDQtMy42NTUtLjEwNDk3NS03LjMwNTk5OS0yLjg5Mjk3NS0xMC4wOTlaIiB0cmFuc2Zvcm09Im1hdHJpeCg0IDAgMCA0LTM3OS40NTktNDM3LjU1KSIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjMiLz48cmVjdCB3aWR0aD0iODIuODUyIiBoZWlnaHQ9IjE0LjI5OCIgcng9IjAiIHJ5PSIwIiB0cmFuc2Zvcm09Im1hdHJpeCg0IDAgMCA0IDU3Mi44ODQgOTI3Ljg0OSkiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC04NC4xMzY2NTktNTYuNzQ2MDQ2KSI+PHJlY3Qgd2lkdGg9Ijk0LjU1MSIgaGVpZ2h0PSI1LjIxNSIgcng9IjAiIHJ5PSIwIiB0cmFuc2Zvcm09Im1hdHJpeCg3LjI0MTY1IDAgMCA0IDg2OS43OTYgMTcyMC40KSIgZmlsbD0iI2I4ZDFlNiIvPjxyZWN0IHdpZHRoPSIxMTcuNzA2IiBoZWlnaHQ9IjU4LjMwMSIgcng9IjAiIHJ5PSIwIiB0cmFuc2Zvcm09Im1hdHJpeCg2LjA0NjY0IDAgMCA0IDg1Ni4yODYgMTczMC44MykiIGZpbGw9IiMyODNhNGQiLz48cmVjdCB3aWR0aD0iNTguODUyIiBoZWlnaHQ9IjU4LjMwMSIgcng9IjAiIHJ5PSIwIiB0cmFuc2Zvcm09Im1hdHJpeCg2LjA0NjY0IDAgMCA0IDk5Ny4zNzcgMTczMC44MykiIGZpbGw9IiMzNDQ5NWUiLz48L2c+PC9zdmc+"),
+    pointer;
+  }
+
+  html,
+  body {
+    font-family: "Gabarito", sans-serif;
+
+    background: url("/imgs/introSectionBackground.jpg") no-repeat center center fixed;
+  }
+
+  @font-face {
+    font-family: "Gabarito";
+    src: url("/fonts/gabarito.woff") format("woff");
+
+    font-display: swap;
+  }
+
+
+  @keyframes fade-in {
+    from {
+
+      opacity: 0;
+      filter: blur(15px);
+    }
+    to {
+      opacity: 1;
+      filter: none;
+    }
+  }
+
+  canvas {
+    opacity: 0;
+    touch-action: none;
+    animation: fade-in 2s ease 1s forwards;
+
+  }
+</style>

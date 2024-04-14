@@ -1,5 +1,5 @@
 {
-  "name": "",
+  "name": "Portfolio",
   "type": "module",
   "version": "0.0.1",
   "scripts": {
@@ -7,15 +7,41 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "i18n": "npx astro-i18next generate",
+    "preview-host": "npm run preview --host"
   },
   "dependencies": {
+    "@astrojs/check": "^0.5.10",
+    "@astrojs/react": "^3.1.0",
+    "@astrojs/tailwind": "^5.0.2",
+    "@gsap/react": "^2.1.0",
+    "@react-spring/three": "^9.7.3",
+    "@react-spring/web": "^9.7.3",
     "@react-three/drei": "^9.88.2",
     "@react-three/fiber": "^8.14.5",
+    "@types/react-dom": "^18.0.6",
     "@types/three": "^0.157.0",
     "astro": "^3.3.0",
+    "astro-i18next": "^1.0.0-beta.13",
+    "gsap": "^3.12.5",
+    "maath": "^0.10.4",
+    "r3f-perf": "^7.1.2",
     "react": "^18.2.0",
+    "react-dom": "^18.0.0",
+    "react-i18next": "^14.1.0",
+    "react-scroll": "^1.9.0",
+    "react-typed": "^2.0.12",
     "tailwind": "^4.0.0",
-    "three": "^0.157.0"
+    "tailwindcss": "^3.0.24",
+    "three": "^0.157.0",
+    "three-stdlib": "^2.28.5"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.28",
+    "@types/react-scroll": "^1.8.10",
+    "@vite-pwa/astro": "^0.3.1",
+    "prettier": "3.2.5",
+    "sass": "^1.71.1"
   }
 }

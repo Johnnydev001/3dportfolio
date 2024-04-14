@@ -1,0 +1,129 @@
+{
+  "performanceDialog": {
+    "title": "Aviso: Baixo desempenho detectado",
+    "subTitle": "Considere abrir o site num computador fixo ou portátil para uma experiência melhor.",
+    "close": "Fechar"
+  },
+  "intro": {
+    "title": "Bem vindo ao meu portfólio web",
+    "subTitle": "Por favor, escolha uma opção:",
+    "world": "Mundo 3D",
+    "webpage": "Página web"
+  },
+  "hero": {
+    "title": "Olá, sou o",
+    "name": "João Saraiva",
+    "developer": "Desenvolvedor full-stack",
+    "design": "Aprendiz de UI design",
+    "modeler": "Modelador 3D",
+    "machine": "Entusiasta por machine learning",
+    "button": "Contacte-me"
+  },
+  "about": {
+    "title": "Sobre mim",
+    "description_1": "Sou engenheiro informático e vivo no interior de Portugal.",
+    "description_2": "Comecei a minha carreira como desenvolvedor full-stack, mas tenho-me especializado em front-end. Atualmente estou-me a focar mais em desenvolvimento web creativo.",
+    "description_3": "Sou curioso e procuro sempre novos desafios. Sou um membro de equipa que tem as necessidades do cliente em mente e tenta entregar a melhor solução possível.",
+    "description_4": "Para além do trabalho, adoro música e defendo um estilo de vida equilibrado e saudável. Adoro viajar e conhecer novas culturas. Tento aproveitar a vida o máximo possível."
+  },
+  "experience": {
+    "title": "Experiência",
+    "diconium": "Desenvolvimento de aplicações web para clientes nas áreas de assistência médica e e-commerce. Para tais aplicações, utilizou-se SAP Spartacus e Adobe Experience Manager (componentes web, authoring de componentes, código Adobe IO sem servidor, Storybook, DevOps, conteinerização). Desenvolvi um projeto 3D interno do zero (modelagem 3D, design atómico). Trabalhei num projeto de gestão interna. Aprendi Kotlin, HTML semântico, SCSS e Three JS. Aprendi alemão. Escrevi documentação técnica e artigos.",
+    "capgemini": "Desenvolvi aplicações web nas áreas de assistência médica e telecomunicações com Node JS, iOS Swift, Angular. Também trabalhei num projeto de gestão interna. Aprendi francês.",
+    "present": "Presente"
+  },
+  "projects": {
+    "title": "Projetos",
+    "pon": {
+      "title": "Portfólio Web Profissional para cliente",
+      "subTitle": "O objetivo principal foi divulgar a carreira profissional de um médico ortopedista numa aplicação web."
+    },
+    "cmasroc": {
+      "title": "Aplicação Web Interna para cliente",
+      "subTitle": "O cliente precisava de uma aplicação interna segura e fácil de usar para gerir clientes, funcionários e gestão de tempo."
+    },
+    "portfolioOld": {
+      "title": "Portfólio Web Pessoal (Versão atual)",
+      "subTitle": "Nesta versão mais recente, decidi usar o conhecimento adquirido em desenvolvimento 3D para criar uma experiência mais interativa e envolvente."
+    },
+    "portfolioNew": {
+      "title": "Portfólio Web Pessoal (Versão antiga)",
+      "subTitle": "Idealizei e desenvolvi uma aplicação web simples de forma a dar uma visão sobre a minha carreira profissional, como desenvolvedor de software, as minhas principais habilidades e a minha formação até ao momento."
+    }
+  },
+  "expertise": {
+    "title": "Especialidade",
+    "mainSkills": "Principais capacidades técnicas:",
+    "softSkills": {
+      "title": "Principais capacidades interpessoais:",
+      "teamMember": "Membro de equipa",
+      "client": "Foco no cliente",
+      "challenged": "Auto-desafiado",
+      "friendly": "Amigável",
+      "curious": "Curioso"
+    },
+    "languages": {
+      "title": "Linguagens",
+      "portuguese": {
+        "title": "Português",
+        "level": "Nativo"
+      },
+      "english": {
+        "title": "Inglês",
+        "level": "Elevado"
+      },
+      "spanish": {
+        "title": "Espanhol",
+        "level": "Elevado"
+      },
+      "french": {
+        "title": "Francês",
+        "level": "Intermediário"
+      },
+      "german": {
+        "title": "Alemão",
+        "level": "Iniciante"
+      }
+    },
+    "education": {
+      "title": "Educação:",
+      "subTitle": "Licenciatura/Mestrado em Engenharia Informática na"
+    }
+  },
+  "pageNotFound": {
+    "title": "Algo correu mal...",
+    "description": "A página que procura não existe.",
+    "return": "Voltar à página inicial"
+  },
+  "navbar": {
+    "about": "Sobre",
+    "experience": "Experiência",
+    "english": "EN",
+    "portuguese": "PT"
+  },
+  "footer": {
+    "rights": "João Saraiva © 2024",
+    "nightMode": "Ativar modo de noite",
+    "dayMode": "Ativar modo de dia",
+    "information": "Mais informação"
+  },
+  "world": {
+    "personalDetails": {
+      "title": "Detalhes pessoais",
+      "naturality": "Nascido em Portugal",
+      "traveler": "Viajante e amante de natureza",
+      "music": "Entusiasta por música",
+      "lifestyle": "Estilo de vida saudável e praticante de desporto",
+      "technology": "Curioso por todo o tipo de technologia"
+    },
+    "socialMedia": "Redes sociais",
+    "openLaptop": "Abrir e ligar o portátil",
+    "closeLaptop": "Fechar e desligar o portátil",
+    "informationDialog": {
+      "title": "Informação:",
+      "subTitle": "Sinta-se à vontade para navegar e interagir com este pequeno mundo para descobrir mais sobre mim!",
+      "madeWith": "Feito com Astro JS, React, Three JS, Blender e Tailwind CSS",
+      "close": "Fechar"
+    }
+  }
+}
