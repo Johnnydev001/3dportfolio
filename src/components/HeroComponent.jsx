@@ -10,14 +10,10 @@ export default function HeroComponent() {
   const [t, i18n] = useTranslation();
 
   const strings = [
-    i18n.language === "en"
-      ? "Full-stack developer"
-      : "Desenvolvedor full-stack",
-    i18n.language === "en" ? "UI Design apprentice" : "Aprendiz de UI design",
-    i18n.language === "en" ? "3D modeler" : "Modelador 3D",
-    i18n.language === "en"
-      ? "Machine learning enthusiast"
-      : "Entusiasta por machine learning",
+    "Full-stack developer",
+    "UI Design apprentice",
+    "3D modeler",
+    "Machine learning enthusiast",
   ];
 
   useGSAP(() => {
