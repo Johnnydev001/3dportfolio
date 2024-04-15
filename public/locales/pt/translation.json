@@ -8,7 +8,11 @@
     "title": "Bem vindo ao meu portfólio web",
     "subTitle": "Por favor, escolha uma opção:",
     "world": "Mundo 3D",
-    "webpage": "Página web"
+    "webpage": "Página web",
+    "information": "Informação",
+    "buttons_1": "O primeiro botão abre um ambiente onde o utilizador pode explorar e interagir com diversos objectos. Requere mais performance da GPU e é melhor visualizado em ecrâs maiores.",
+    "buttons_2": "O segundo botão abre uma pagína web normal."
+
   },
   "hero": {
     "title": "Olá, sou o",
@@ -121,8 +125,8 @@
     "closeLaptop": "Fechar e desligar o portátil",
     "informationDialog": {
       "title": "Informação:",
-      "subTitle": "Sinta-se à vontade para explorar este pequeno mundo e descobrir mais sobre mim!",
-      "description": "Pode carregar em cada uma das bolhas de texto. Navegar pelo website do portátil ou fazer zoom in e zoom out (ao fazer scroll). Ligar e desligar o modo de noite. Carregar nos links das redes sociais para me contactar. Descarregar o meu currículo em PDF.",
+      "subTitle": "Explore este pequeno mundo e descubra mais sobre mim.",
+      "description": "Pode carregar em cada uma das bolhas de texto. Navegar pelo website do portátil ou fazer zoom in e zoom out (ambos ao fazer scroll). Ligar e desligar o modo de noite. Carregar nos links das redes sociais para me contactar. Descarregar o meu currículo em PDF.",
       "close": "Fechar"
     }
   }

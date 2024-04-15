@@ -126,24 +126,21 @@ export const WrapperComponent = () => {
                           "xs:text-xs sm:text-sm md:text-md lg:text-lg font-bold"
                         }
                       >
-                        Information:
+                        {t("intro.information")}
                       </h4>
                       <p
                         className={
                           "xs:text-xs sm:text-sm md:text-md lg:text-md font-thin"
                         }
                       >
-                        The 3D world is an environment where the user can
-                        navigate and interact with several objects. It requires
-                        more GPU usage and it is better viewed in larger
-                        screens.
+                        {t("intro.buttons_1")}
                       </p>
                       <p
                         className={
                           "xs:text-xs sm:text-sm md:text-md lg:text-md font-thin"
                         }
                       >
-                        The web page consists in a standard responsive website.
+                        {t("intro.buttons_2")}
                       </p>
                     </aside>
                   )}
