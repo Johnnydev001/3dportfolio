@@ -13,6 +13,10 @@
   "hero": {
     "title": "Hello, I am",
     "name": "João Saraiva",
+    "developer": "Full-stack developer",
+    "design": "UI Design apprentice",
+    "modeler": "3D modeler",
+    "machine": "Machine learning enthusiast",
     "button": "Contact me"
   },
   "about": {

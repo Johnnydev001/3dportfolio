@@ -49,22 +49,51 @@ const SoftSkill = memo(({ skill }) => (
 export const SkillsComponent = () => {
   const [t] = useTranslation();
   const technicalSkills = [
-    { name: "React", url: "/icons/react.svg" },
-    { name: "Angular", url: "/icons/angular.svg" },
-    { name: "AstroJS", url: "/icons/astro.svg" },
-    { name: "NextJS", url: "/icons/next.svg" },
-    { name: "Typescript", url: "/icons/typescript.svg" },
-    { name: "Redux", url: "/icons/redux.svg" },
-    { name: "AEM", url: "/icons/adobe.svg" },
-    { name: "ThreeJS", url: "/icons/threejs.svg" },
-    { name: "Blender", url: "/icons/blender.svg" },
-    { name: "Kotlin", url: "/icons/kotlin.svg" },
-    { name: "Java", url: "/icons/java.svg" },
-    { name: "Python", url: "/icons/python.svg" },
-    { name: "Docker", url: "/icons/docker.svg" },
+    { name: "React", url: "/icons/react.svg", href: "https://reactjs.org/" },
+    { name: "Angular", url: "/icons/angular.svg", href: "https://angular.io/" },
+    { name: "AstroJS", url: "/icons/astro.svg", href: "https://astro.build/" },
+    { name: "NextJS", url: "/icons/next.svg", href: "https://nextjs.org/" },
+    {
+      name: "Typescript",
+      url: "/icons/typescript.svg",
+      href: "https://www.typescriptlang.org/",
+    },
+    { name: "Redux", url: "/icons/redux.svg", href: "https://redux.js.org/" },
+    {
+      name: "AEM",
+      url: "/icons/adobe.svg",
+      href: "https://www.adobe.com/experience-manager/",
+    },
+    {
+      name: "ThreeJS",
+      url: "/icons/threejs.svg",
+      href: "https://threejs.org/",
+    },
+    {
+      name: "Blender",
+      url: "/icons/blender.svg",
+      href: "https://www.blender.org/",
+    },
+    {
+      name: "Kotlin",
+      url: "/icons/kotlin.svg",
+      href: "https://kotlinlang.org/",
+    },
+    { name: "Java", url: "/icons/java.svg", href: "https://www.java.com/" },
+    {
+      name: "Python",
+      url: "/icons/python.svg",
+      href: "https://www.python.org/",
+    },
+    {
+      name: "Docker",
+      url: "/icons/docker.svg",
+      href: "https://www.docker.com/",
+    },
     {
       name: "ML / NLP",
       url: "/icons/ai.svg",
+      href: "https://en.wikipedia.org/wiki/Natural_language_processing",
     },
   ];
   const languages = [
@@ -99,9 +128,14 @@ export const SkillsComponent = () => {
   ];
 
   function generateUniqueIndex() {
-    const timestamp = Date.now();
-    const random = Math.floor(Math.random() * 10000);
-    return `${timestamp}${random}`;
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(
+      /[xy]/g,
+      function (c) {
+        const r = (Math.random() * 16) | 0,
+          v = c === "x" ? r : (r & 0x3) | 0x8;
+        return v.toString(16);
+      },
+    );
   }
 
   return (
@@ -126,18 +160,20 @@ export const SkillsComponent = () => {
                 "grid space-y-2 justify-center text-center items-center justify-items-center"
               }
             >
-              <img
-                aria-label={"Technical skill icon"}
-                title={
-                  skill.name === "ML / NLP"
-                    ? "Machine Learning / Natural Language Processing"
-                    : skill.name
-                }
-                className={"sm:w-12 md:w-13 lg:w-14 hover:scale-105"}
-                src={skill.url}
-                loading={"lazy"}
-                alt={skill.name}
-              />
+              <a href={skill.href}>
+                <img
+                  aria-label={"Technical skill icon"}
+                  title={
+                    skill.name === "ML / NLP"
+                      ? "Machine Learning / Natural Language Processing"
+                      : skill.name
+                  }
+                  className={"sm:w-12 md:w-13 lg:w-14 hover:scale-105"}
+                  src={skill.url}
+                  loading={"lazy"}
+                  alt={skill.name}
+                />
+              </a>
               <p className="text-white text-center sm:text-xs md:text-sm lg:text-md flex items-center">
                 {skill.name}
               </p>

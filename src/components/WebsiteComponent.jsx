@@ -27,10 +27,7 @@ export const WebsiteComponent = ({ state }) => {
         <ExpertiseComponent />
       </main>
       <footer className={"bg-slate-900 border-t-[0.25px] pt-8"}>
-        <FooterComponent
-          isNightToggleIconClick={state.isNightModeToggled}
-          isWebsite={true}
-        />
+        <FooterComponent isWebsite={true} />
       </footer>
     </>
   );

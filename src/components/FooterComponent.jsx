@@ -1,5 +1,5 @@
 import { email, githubUrl, linkedInUrl, twitterUrl } from "src/constants";
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { QuestionIcon } from "./icons/QuestionIcon";
 import { useTranslation } from "react-i18next";
 import { MemoizedLinkedInIcon } from "@components/icons/LinkedInIcon.jsx";
@@ -7,28 +7,10 @@ import { MemoizedTwitterIcon } from "@components/icons/TwitterIcon.jsx";
 import { MemoizedGitHubIcon } from "@components/icons/GitHubIcon.jsx";
 import { MemoizedEmailIcon } from "@components/icons/EmailIcon.jsx";
 
-export const FooterComponent = ({
-  isNightToggleIconClick,
-  isWebsite = false,
-}) => {
+export const FooterComponent = ({ isWebsite = false }) => {
   const [displayInformationDialog, setDisplayInformationDialog] =
-    useState(false);
+    useState(true);
   const [t] = useTranslation();
-
-  const handleClick = useCallback(
-    (event, action) => {
-      event.stopPropagation();
-      event.preventDefault();
-
-      switch (action) {
-        case "toggleInformation": {
-          document.dispatchEvent(new CustomEvent("toggleInformation"));
-          break;
-        }
-      }
-    },
-    [isNightToggleIconClick],
-  );
 
   return isWebsite ? (
     <div className="flex align-items-center  justify-evenly text-center mx-auto font-thin text-md pb-10 mb-0 items-center">
@@ -66,7 +48,7 @@ export const FooterComponent = ({
       </div>
     </div>
   ) : (
-    <aside className="  grid grid-cols-5 align-items-center justify-evenly text-white w-full text-center mx-auto font-thin text-md mb-10 items-center rounded-full">
+    <aside className="grid grid-cols-5 align-items-center justify-evenly text-white w-full text-center mx-auto font-thin text-md mb-10 items-center rounded-full">
       <a
         className="text-white items-center font-thin lg:text-lg md:text-md sm:text-sm xs:text-xs xs:col-start-0 xs:col-span-2 sm:col-start-1 sm:col-span-1  md:col-start-3 md:col-span-1 lg:col-start-3 lg:col-span-1 xl:col-start-3 xl:col-span-1  justify-self-center "
         href={linkedInUrl}
@@ -85,7 +67,7 @@ export const FooterComponent = ({
           {displayInformationDialog && (
             <aside
               className={
-                "text-center backdrop-blur-xl bg-white fixed bottom-14 right-4 sm:right-10 md:right-6 lg:right-2 grid gap-y-2 items-center justify-center border-[1px] xs:p-2 sm:p-2 md:p-3 lg:p-4 rounded-md text-black sm:max-w-[15rem] md:max-w-[15rem] lg:max-w-[20rem] sm:text-sm md:text-md"
+                "opacity-0 blur-[15px] animate-blur text-center backdrop-blur-xl bg-white fixed bottom-14 right-4 sm:right-10 md:right-6 lg:right-2 grid gap-y-2 items-center justify-center border-[1px] xs:p-2 sm:p-2 md:p-3 lg:p-4 rounded-md text-black sm:max-w-[15rem] md:max-w-[15rem] lg:max-w-[20rem] sm:text-sm md:text-md"
               }
             >
               <h3

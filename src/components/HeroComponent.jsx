@@ -10,10 +10,10 @@ export default function HeroComponent() {
   const [t, i18n] = useTranslation();
 
   const strings = [
-    "Full-stack developer",
-    "UI Design apprentice",
-    "3D modeler",
-    "Machine learning enthusiast",
+    t("hero.developer"),
+    t("hero.machine"),
+    t("hero.design"),
+    t("hero.modeler"),
   ];
 
   useGSAP(() => {
@@ -51,8 +51,6 @@ export default function HeroComponent() {
 
           <h2 className=" max-w-[700px] lg:text-6xl md:text-5xl sm:text-4xl text-4xl  text-[#ffbd59] py-2">
             <ReactTyped
-              showCursor
-              startWhenVisible
               strings={strings}
               typeSpeed={55}
               backSpeed={55}

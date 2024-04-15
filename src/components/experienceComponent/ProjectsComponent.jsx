@@ -43,34 +43,40 @@ export default function ProjectsComponent() {
             </div>
             <ul className="flex gap-2 items-center text-xs justify-center content-center  ">
               <li className="p-1 hover:scale-125 duration-300">
-                <img
-                  aria-label={"Vite JS"}
-                  title={"Vite JS"}
-                  className={"w-8"}
-                  src={"/icons/vite.svg"}
-                  loading={"lazy"}
-                  alt={"Vite"}
-                />
+                <a href={"https://vitejs.dev/"}>
+                  <img
+                    aria-label={"Vite JS"}
+                    title={"Vite JS"}
+                    className={"w-8"}
+                    src={"/icons/vite.svg"}
+                    loading={"lazy"}
+                    alt={"Vite"}
+                  />
+                </a>
               </li>
               <li className="p-1 hover:scale-125 duration-300">
-                <img
-                  aria-label={"React"}
-                  title={"React"}
-                  className={"w-8"}
-                  src={"/icons/react.svg"}
-                  loading={"lazy"}
-                  alt={"React"}
-                />
+                <a href={"https://reactjs.org/"}>
+                  <img
+                    aria-label={"React"}
+                    title={"React"}
+                    className={"w-8"}
+                    src={"/icons/react.svg"}
+                    loading={"lazy"}
+                    alt={"React"}
+                  />
+                </a>
               </li>
               <li className="p-1 hover:scale-125 duration-300 ">
-                <img
-                  aria-label={"Tailwind CSS"}
-                  title={"Tailwind CSS"}
-                  className={"w-8"}
-                  src={"/icons/tailwindcss.svg"}
-                  loading={"lazy"}
-                  alt={"Tailwind CSS"}
-                />
+                <a href={"https://tailwindcss.com/"}>
+                  <img
+                    aria-label={"Tailwind CSS"}
+                    title={"Tailwind CSS"}
+                    className={"w-8"}
+                    src={"/icons/tailwindcss.svg"}
+                    loading={"lazy"}
+                    alt={"Tailwind CSS"}
+                  />
+                </a>
               </li>
             </ul>
           </div>
@@ -85,55 +91,65 @@ export default function ProjectsComponent() {
             </div>
             <ul className="flex gap-2 items-center text-xs justify-center content-center ">
               <li className="p-1 hover:scale-125 duration-300">
-                <img
-                  aria-label={"Material UI"}
-                  title={"Material UI"}
-                  className={"w-8"}
-                  src={"/icons/material.svg"}
-                  loading={"lazy"}
-                  alt={"Material UI"}
-                />
+                <a href={"https://mui.com/"}>
+                  <img
+                    aria-label={"Material UI"}
+                    title={"Material UI"}
+                    className={"w-8"}
+                    src={"/icons/material.svg"}
+                    loading={"lazy"}
+                    alt={"Material UI"}
+                  />
+                </a>
               </li>
               <li className="p-1 hover:scale-125 duration-300">
-                <img
-                  aria-label={"AWS"}
-                  title={"AWS"}
-                  className={"w-8"}
-                  src={"/icons/aws.svg"}
-                  loading={"lazy"}
-                  alt={"AWS"}
-                />
+                <a href={"https://aws.amazon.com/"}>
+                  <img
+                    aria-label={"AWS"}
+                    title={"AWS"}
+                    className={"w-8"}
+                    src={"/icons/aws.svg"}
+                    loading={"lazy"}
+                    alt={"AWS"}
+                  />
+                </a>
               </li>
               <li className="p-1 hover:scale-125 duration-300">
-                <img
-                  aria-label={"Mongo DB"}
-                  title={"Mongo DB"}
-                  className={"w-8"}
-                  src={"/icons/mongo.svg"}
-                  loading={"lazy"}
-                  alt={"Mongo DB"}
-                />
+                <a href={"https://www.mongodb.com/"}>
+                  <img
+                    aria-label={"Mongo DB"}
+                    title={"Mongo DB"}
+                    className={"w-8"}
+                    src={"/icons/mongo.svg"}
+                    loading={"lazy"}
+                    alt={"Mongo DB"}
+                  />
+                </a>
               </li>
               <li className="p-1 hover:scale-125 duration-300">
-                <img
-                  aria-label={"Typescript"}
-                  title={"Typescript"}
-                  className={"w-8"}
-                  src={"/icons/typescript.svg"}
-                  loading={"lazy"}
-                  alt={"Typescript"}
-                />
+                <a href={"https://www.typescriptlang.org/"}>
+                  <img
+                    aria-label={"Typescript"}
+                    title={"Typescript"}
+                    className={"w-8"}
+                    src={"/icons/typescript.svg"}
+                    loading={"lazy"}
+                    alt={"Typescript"}
+                  />
+                </a>
               </li>
 
               <li className="p-1 hover:scale-125 duration-300">
-                <img
-                  aria-label={"Next JS"}
-                  title={"Next JS"}
-                  className={"w-8"}
-                  src={"/icons/next.svg"}
-                  loading={"lazy"}
-                  alt={"Next JS"}
-                />
+                <a href={"https://nextjs.org/"}>
+                  <img
+                    aria-label={"Next JS"}
+                    title={"Next JS"}
+                    className={"w-8"}
+                    src={"/icons/next.svg"}
+                    loading={"lazy"}
+                    alt={"Next JS"}
+                  />
+                </a>
               </li>
             </ul>
           </div>
@@ -148,75 +164,89 @@ export default function ProjectsComponent() {
             </div>
             <ul className="flex gap-2 items-center text-xs justify-center content-center  ">
               <li className="p-1 hover:scale-125 duration-300">
-                <img
-                  aria-label={"Astro JS"}
-                  title={"Astro JS"}
-                  className={"w-8"}
-                  src={"/icons/astro.svg"}
-                  loading={"lazy"}
-                  alt={"Astro JS"}
-                />
+                <a href={"https://astro.build/"}>
+                  <img
+                    aria-label={"Astro JS"}
+                    title={"Astro JS"}
+                    className={"w-8"}
+                    src={"/icons/astro.svg"}
+                    loading={"lazy"}
+                    alt={"Astro JS"}
+                  />
+                </a>
               </li>
               <li className="p-1 hover:scale-125 duration-300">
-                <img
-                  aria-label={"React"}
-                  title={"React"}
-                  className={"w-8"}
-                  src={"/icons/react.svg"}
-                  loading={"lazy"}
-                  alt={"React"}
-                />
+                <a href={"https://reactjs.org/"}>
+                  <img
+                    aria-label={"React"}
+                    title={"React"}
+                    className={"w-8"}
+                    src={"/icons/react.svg"}
+                    loading={"lazy"}
+                    alt={"React"}
+                  />
+                </a>
               </li>
               <li className="p-1 hover:scale-125 duration-300">
-                <img
-                  aria-label={"Three JS"}
-                  title={"Three JS"}
-                  className={"w-8"}
-                  src={"/icons/threejs.svg"}
-                  loading={"lazy"}
-                  alt={"Three JS"}
-                />
+                <a href={"https://threejs.org/"}>
+                  <img
+                    aria-label={"Three JS"}
+                    title={"Three JS"}
+                    className={"w-8"}
+                    src={"/icons/threejs.svg"}
+                    loading={"lazy"}
+                    alt={"Three JS"}
+                  />
+                </a>
               </li>
               <li className="p-1 hover:scale-125 duration-300">
-                <img
-                  aria-label={"Blender"}
-                  title={"Blender"}
-                  className={"w-8"}
-                  src={"/icons/blender.svg"}
-                  loading={"lazy"}
-                  alt={"Blender"}
-                />
+                <a href={"https://www.blender.org/"}>
+                  <img
+                    aria-label={"Blender"}
+                    title={"Blender"}
+                    className={"w-8"}
+                    src={"/icons/blender.svg"}
+                    loading={"lazy"}
+                    alt={"Blender"}
+                  />
+                </a>
               </li>
               <li className="p-1 hover:scale-125 duration-300">
-                <img
-                  aria-label={"Tailwind CSS"}
-                  title={"Tailwind CSS"}
-                  className={"w-8"}
-                  src={"/icons/tailwindcss.svg"}
-                  loading={"lazy"}
-                  alt={"Tailwind CSS"}
-                />
+                <a href={"https://tailwindcss.com/"}>
+                  <img
+                    aria-label={"Tailwind CSS"}
+                    title={"Tailwind CSS"}
+                    className={"w-8"}
+                    src={"/icons/tailwindcss.svg"}
+                    loading={"lazy"}
+                    alt={"Tailwind CSS"}
+                  />
+                </a>
               </li>
 
               <li className="p-1 hover:scale-125 duration-300">
-                <img
-                  aria-label={"Typescript"}
-                  title={"Typescript"}
-                  className={"w-8"}
-                  src={"/icons/typescript.svg"}
-                  loading={"lazy"}
-                  alt={"Typescript"}
-                />
+                <a href={"https://www.typescriptlang.org/"}>
+                  <img
+                    aria-label={"Typescript"}
+                    title={"Typescript"}
+                    className={"w-8"}
+                    src={"/icons/typescript.svg"}
+                    loading={"lazy"}
+                    alt={"Typescript"}
+                  />
+                </a>
               </li>
               <li className="p-1 hover:scale-125 duration-300">
-                <img
-                  aria-label={"Netlify"}
-                  title={"Netlify"}
-                  className={"w-8"}
-                  src={"/icons/netlify.svg"}
-                  loading={"lazy"}
-                  alt={"Netlify"}
-                />
+                <a href={"https://www.netlify.com/"}>
+                  <img
+                    aria-label={"Netlify"}
+                    title={"Netlify"}
+                    className={"w-8"}
+                    src={"/icons/netlify.svg"}
+                    loading={"lazy"}
+                    alt={"Netlify"}
+                  />
+                </a>
               </li>
             </ul>
           </div>
@@ -233,45 +263,53 @@ export default function ProjectsComponent() {
             </div>
             <ul className="flex gap-2 items-center text-xs justify-center content-center ">
               <li className="p-1 hover:scale-125 duration-300">
-                <img
-                  aria-label={"Angular"}
-                  title={"Angular"}
-                  className={"w-8"}
-                  src={"/icons/angular.svg"}
-                  loading={"lazy"}
-                  alt={"Angular"}
-                />
+                <a href={"https://angular.io/"}>
+                  <img
+                    aria-label={"Angular"}
+                    title={"Angular"}
+                    className={"w-8"}
+                    src={"/icons/angular.svg"}
+                    loading={"lazy"}
+                    alt={"Angular"}
+                  />
+                </a>
               </li>
               <li className="p-1 hover:scale-125 duration-300">
-                <img
-                  aria-label={"Bootstrap"}
-                  title={"Bootstrap"}
-                  className={"w-8"}
-                  src={"/icons/bootstrap.svg"}
-                  loading={"lazy"}
-                  alt={"Bootstrap"}
-                />
+                <a href={"https://getbootstrap.com/"}>
+                  <img
+                    aria-label={"Bootstrap"}
+                    title={"Bootstrap"}
+                    className={"w-8"}
+                    src={"/icons/bootstrap.svg"}
+                    loading={"lazy"}
+                    alt={"Bootstrap"}
+                  />
+                </a>
               </li>
 
               <li className="p-1 hover:scale-125 duration-300">
-                <img
-                  aria-label={"Typescript"}
-                  title={"Typescript"}
-                  className={"w-8"}
-                  src={"/icons/typescript.svg"}
-                  loading={"lazy"}
-                  alt={"Typescript"}
-                />
+                <a href={"https://www.typescriptlang.org/"}>
+                  <img
+                    aria-label={"Typescript"}
+                    title={"Typescript"}
+                    className={"w-8"}
+                    src={"/icons/typescript.svg"}
+                    loading={"lazy"}
+                    alt={"Typescript"}
+                  />
+                </a>
               </li>
               <li className="p-1 hover:scale-125 duration-300">
-                <img
-                  aria-label={"Netlify"}
-                  title={"Netlify"}
-                  className={"w-8"}
-                  src={"/icons/netlify.svg"}
-                  loading={"lazy"}
-                  alt={"Netlify"}
-                />
+                <a href={"https://www.netlify.com/"}>
+                  <img
+                    aria-label={"Netlify"}
+                    title={"Netlify"}
+                    className={"w-8"}
+                    src={"/icons/netlify.svg"}
+                    loading={"lazy"}
+                    alt={"Netlify"}
+                  />
+                </a>
               </li>
             </ul>
           </div>

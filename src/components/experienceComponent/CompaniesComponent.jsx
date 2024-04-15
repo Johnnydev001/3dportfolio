@@ -46,115 +46,137 @@ export const CompaniesComponent = () => {
       skills: (
         <ul className="sm:grid sm:grid-rows-3 sm:grid-cols-[50px_50px_50px_50px_50px] md:flex lg:flex gap-2 items-center text-xs justify-left align-center py-4 ">
           <li className="p-1 hover:scale-125 duration-300">
-            <img
-              aria-label={"React"}
-              title={"React"}
-              className={"w-6"}
-              src={"/icons/react.svg"}
-              loading={"lazy"}
-              alt={"React"}
-            />
+            <a href={"https://reactjs.org/"}>
+              <img
+                aria-label={"React"}
+                title={"React"}
+                className={"w-6"}
+                src={"/icons/react.svg"}
+                loading={"lazy"}
+                alt={"React"}
+              />
+            </a>
           </li>
           <li className="p-1 hover:scale-125 duration-300">
-            <img
-              aria-label={"Angular"}
-              title={"Angular"}
-              className={"w-6"}
-              src={"/icons/angular.svg"}
-              loading={"lazy"}
-              alt={"Angular"}
-            />
+            <a href={"https://angular.io/"}>
+              <img
+                aria-label={"Angular"}
+                title={"Angular"}
+                className={"w-6"}
+                src={"/icons/angular.svg"}
+                loading={"lazy"}
+                alt={"Angular"}
+              />
+            </a>
           </li>
           <li className="p-1 hover:scale-125 duration-300">
-            <img
-              aria-label={"AEM"}
-              title={"AEM"}
-              className={"w-6"}
-              src={"/icons/adobe.svg"}
-              loading={"lazy"}
-              alt={"AEM"}
-            />
+            <a href={"https://www.adobe.com/experience-manager/"}>
+              <img
+                aria-label={"AEM"}
+                title={"AEM"}
+                className={"w-6"}
+                src={"/icons/adobe.svg"}
+                loading={"lazy"}
+                alt={"AEM"}
+              />
+            </a>
           </li>
           <li className="p-1 hover:scale-125 duration-300">
-            <img
-              aria-label={"Redux"}
-              title={"Redux"}
-              className={"w-6"}
-              src={"/icons/redux.svg"}
-              loading={"lazy"}
-              alt={"Redux"}
-            />
+            <a href={"https://redux.js.org/"}>
+              <img
+                aria-label={"Redux"}
+                title={"Redux"}
+                className={"w-6"}
+                src={"/icons/redux.svg"}
+                loading={"lazy"}
+                alt={"Redux"}
+              />
+            </a>
           </li>
 
           <li className="p-1 hover:scale-125 duration-300">
-            <img
-              aria-label={"Java"}
-              title={"Java"}
-              className={"w-6"}
-              src={"/icons/java.svg"}
-              loading={"lazy"}
-              alt={"Java"}
-            />
+            <a href={"https://www.java.com/"}>
+              <img
+                aria-label={"Java"}
+                title={"Java"}
+                className={"w-6"}
+                src={"/icons/java.svg"}
+                loading={"lazy"}
+                alt={"Java"}
+              />
+            </a>
           </li>
           <li className="p-1 hover:scale-125 duration-300">
-            <img
-              aria-label={"Three JS"}
-              title={"Three JS"}
-              className={"w-6"}
-              src={"/icons/threejs.svg"}
-              loading={"lazy"}
-              alt={"Java"}
-            />
+            <a href={"https://threejs.org/"}>
+              <img
+                aria-label={"Three JS"}
+                title={"Three JS"}
+                className={"w-6"}
+                src={"/icons/threejs.svg"}
+                loading={"lazy"}
+                alt={"Java"}
+              />
+            </a>
           </li>
           <li className="p-1 hover:scale-125 duration-300">
-            <img
-              aria-label={"Blender"}
-              title={"Blender"}
-              className={"w-6"}
-              src={"/icons/blender.svg"}
-              loading={"lazy"}
-              alt={"Blender"}
-            />
+            <a href={"https://www.blender.org/"}>
+              <img
+                aria-label={"Blender"}
+                title={"Blender"}
+                className={"w-6"}
+                src={"/icons/blender.svg"}
+                loading={"lazy"}
+                alt={"Blender"}
+              />
+            </a>
           </li>
           <li className="p-1 hover:scale-125 duration-300">
-            <img
-              aria-label={"Kotlin"}
-              title={"Kotlin"}
-              className={"w-6"}
-              src={"/icons/kotlin.svg"}
-              loading={"lazy"}
-              alt={"Kotlin"}
-            />
+            <a href={"https://kotlinlang.org/"}>
+              <img
+                aria-label={"Kotlin"}
+                title={"Kotlin"}
+                className={"w-6"}
+                src={"/icons/kotlin.svg"}
+                loading={"lazy"}
+                alt={"Kotlin"}
+              />
+            </a>
           </li>
           <li className="p-1 hover:scale-125 duration-300">
-            <img
-              aria-label={"Azure"}
-              title={"Azure"}
-              className={"w-6"}
-              src={"/icons/azure.svg"}
-              loading={"lazy"}
-              alt={"Azure"}
-            />
+            <a href={"https://azure.microsoft.com/en-us/"}>
+              <img
+                aria-label={"Azure"}
+                title={"Azure"}
+                className={"w-6"}
+                src={"/icons/azure.svg"}
+                loading={"lazy"}
+                alt={"Azure"}
+              />
+            </a>
           </li>
           <li className="p-1 hover:scale-125 duration-300">
-            <img
-              aria-label={"Docker"}
-              title={"Docker"}
-              className={"w-6"}
-              src={"/icons/docker.svg"}
-              loading={"lazy"}
-              alt={"Docker"}
-            />
+            <a href={"https://docker.com/"}>
+              <img
+                aria-label={"Docker"}
+                title={"Docker"}
+                className={"w-6"}
+                src={"/icons/docker.svg"}
+                loading={"lazy"}
+                alt={"Docker"}
+              />
+            </a>
           </li>
           <li className="p-1 hover:scale-125 duration-300">
-            <img
-              aria-label={"Jira"}
-              title={"Jira"}
-              className={"w-6"}
-              src={"/icons/jira.svg"}
-              loading={"lazy"}
-              alt={"Jira"}
-            />
+            <a href={"https://www.atlassian.com/software/jira"}>
+              <img
+                aria-label={"Jira"}
+                title={"Jira"}
+                className={"w-6"}
+                src={"/icons/jira.svg"}
+                loading={"lazy"}
+                alt={"Jira"}
+              />
+            </a>
           </li>
         </ul>
       ),
@@ -172,55 +194,65 @@ export const CompaniesComponent = () => {
       skills: (
         <ul className="sm:grid sm:grid-rows-1 sm:grid-cols-[50px_50px_50px_50px_50px] md:flex lg:flex gap-2 items-center text-xs justify-left align-center py-4 ">
           <li className="p-1 hover:scale-125 duration-300">
-            <img
-              aria-label={"Angular"}
-              title={"Angular"}
-              className={"w-6"}
-              src={"/icons/angular.svg"}
-              loading={"lazy"}
-              alt={"Angular"}
-            />
+            <a href={"https://angular.io/"}>
+              <img
+                aria-label={"Angular"}
+                title={"Angular"}
+                className={"w-6"}
+                src={"/icons/angular.svg"}
+                loading={"lazy"}
+                alt={"Angular"}
+              />
+            </a>
           </li>
           <li className="p-1 hover:scale-125 duration-300">
-            <img
-              aria-label={"Swift"}
-              title={"Swift"}
-              className={"w-6"}
-              src={"/icons/swift.svg"}
-              loading={"lazy"}
-              alt={"Swift"}
-            />
+            <a href={"https://www.swift.org/"}>
+              <img
+                aria-label={"Swift"}
+                title={"Swift"}
+                className={"w-6"}
+                src={"/icons/swift.svg"}
+                loading={"lazy"}
+                alt={"Swift"}
+              />
+            </a>
           </li>
 
           <li className="p-1 hover:scale-125 duration-300">
-            <img
-              aria-label={"Adonis JS"}
-              title={"Adonis JS"}
-              className={"w-6"}
-              src={"/icons/adonis.svg"}
-              loading={"lazy"}
-              alt={"Adonis JS"}
-            />
+            <a href={"https://www.adonisjs.com/"}>
+              <img
+                aria-label={"Adonis JS"}
+                title={"Adonis JS"}
+                className={"w-6"}
+                src={"/icons/adonis.svg"}
+                loading={"lazy"}
+                alt={"Adonis JS"}
+              />
+            </a>
           </li>
           <li className="p-1 hover:scale-125 duration-300">
-            <img
-              aria-label={"Java"}
-              title={"Java"}
-              className={"w-6"}
-              src={"/icons/java.svg"}
-              loading={"lazy"}
-              alt={"Java"}
-            />
+            <a href={"https://www.java.com/"}>
+              <img
+                aria-label={"Java"}
+                title={"Java"}
+                className={"w-6"}
+                src={"/icons/java.svg"}
+                loading={"lazy"}
+                alt={"Java"}
+              />
+            </a>
           </li>
           <li className="p-1 hover:scale-125 duration-300">
-            <img
-              aria-label={"Jira"}
-              title={"Jira"}
-              className={"w-6"}
-              src={"/icons/jira.svg"}
-              loading={"lazy"}
-              alt={"Jira"}
-            />
+            <a href={"https://www.atlassian.com/software/jira"}>
+              <img
+                aria-label={"Jira"}
+                title={"Jira"}
+                className={"w-6"}
+                src={"/icons/jira.svg"}
+                loading={"lazy"}
+                alt={"Jira"}
+              />
+            </a>
           </li>
         </ul>
       ),

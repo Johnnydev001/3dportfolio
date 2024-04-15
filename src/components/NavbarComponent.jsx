@@ -95,7 +95,7 @@ export const NavbarComponent = ({
       >
         <img
           loading={"lazy"}
-          className={"sm:w-24 md:w-28 lg:w-36 rounded-full"}
+          className={"w-44 rounded-full"}
           src={"/imgs/logoWhite.svg"}
           alt={"João Saraiva"}
         />
@@ -105,29 +105,32 @@ export const NavbarComponent = ({
         ref={(el) => (itemsRef = el)}
         className="hidden md:flex items-center sm:text-sm md:text-md lg:text-lg gap-10  align-middle  rounded-full p-1 "
       >
-        <li className=" uppercase hover:border-b-2 hover:border-[#ffbd59] font-normal ">
-          <Link
-            className="p-1"
-            to={"about"}
-            title="About"
-            activeClass="active"
-            onClick={(event) => handleClick(event, "toggleAboutClick")}
-          >
-            {t("navbar.about")}
-          </Link>
-        </li>
-        <li className="  uppercase hover:border-b-2 hover:border-[#ffbd59]  font-normal ">
-          <Link
-            className="p-1"
-            to={"experience"}
-            title="Experience"
-            activeClass="active"
-            onClick={(event) => handleClick(event, "toggleExperienceClick")}
-          >
-            {t("navbar.experience")}
-          </Link>
-        </li>
-
+        {isWebsite && (
+          <>
+            <li className=" uppercase hover:border-b-2 hover:border-[#ffbd59] font-normal ">
+              <Link
+                className="p-1"
+                to={"about"}
+                title="About"
+                activeClass="active"
+                onClick={(event) => handleClick(event, "toggleAboutClick")}
+              >
+                {t("navbar.about")}
+              </Link>
+            </li>
+            <li className="  uppercase hover:border-b-2 hover:border-[#ffbd59]  font-normal ">
+              <Link
+                className="p-1"
+                to={"experience"}
+                title="Experience"
+                activeClass="active"
+                onClick={(event) => handleClick(event, "toggleExperienceClick")}
+              >
+                {t("navbar.experience")}
+              </Link>
+            </li>
+          </>
+        )}
         <li className=" uppercase font-normal text-center">
           <select
             value={selectedLanguage}
@@ -136,10 +139,10 @@ export const NavbarComponent = ({
             aria-label={"language-picker"}
             className="p-2 bg-transparent  border-y-0 border-x-0 hover:border-b-2 hover:border-b-[#ffbd59] focus:border-[#ffbd59]"
           >
-            <option className="p-2  " value="en">
+            <option className="p-2 bg-transparent " value="en">
               {t("navbar.english")}
             </option>
-            <option className="p-2 " value="pt">
+            <option className="p-2 bg-transparent " value="pt">
               {t("navbar.portuguese")}
             </option>
           </select>
@@ -204,38 +207,42 @@ export const NavbarComponent = ({
           )}
         </li>
 
-        <li className=" uppercase hover:border-b-2 hover:border-[#ffbd59] font-normal text-center sm:text-md md:text-lg lg:text-xl">
-          <Link
-            to={"about"}
-            title="About"
-            activeClass="active"
-            onClick={(event) => handleClick(event, "toggleAboutClick")}
-          >
-            {t("navbar.about")}
-          </Link>
-        </li>
-        <li className=" uppercase hover:border-b-2 hover:border-[#ffbd59]  font-normal text-center sm:text-md md:text-lg lg:text-xl">
-          <Link
-            to={"experience"}
-            title="Experience"
-            activeClass="active"
-            onClick={(event) => handleClick(event, "toggleExperienceClick")}
-          >
-            {t("navbar.experience")}
-          </Link>
-        </li>
+        {isWebsite && (
+          <>
+            <li className=" uppercase hover:border-b-2 hover:border-[#ffbd59] font-normal text-center sm:text-md md:text-lg lg:text-xl">
+              <Link
+                to={"about"}
+                title="About"
+                activeClass="active"
+                onClick={(event) => handleClick(event, "toggleAboutClick")}
+              >
+                {t("navbar.about")}
+              </Link>
+            </li>
+            <li className=" uppercase hover:border-b-2 hover:border-[#ffbd59]  font-normal text-center sm:text-md md:text-lg lg:text-xl">
+              <Link
+                to={"experience"}
+                title="Experience"
+                activeClass="active"
+                onClick={(event) => handleClick(event, "toggleExperienceClick")}
+              >
+                {t("navbar.experience")}
+              </Link>
+            </li>
+          </>
+        )}
 
         <li className=" uppercase font-normal text-center sm:text-md md:text-lg lg:text-xl">
           <select
             title={"language"}
             onChange={handleLanguageChange}
-            className="p-2 bg-transparent  border-y-0 border-x-0 hover:border-b-2 hover:border-b-[#ffbd59] focus:border-[#ffbd59]"
+            className="p-2 bg-transparent border-y-0 border-x-0 hover:border-b-2 hover:border-b-[#ffbd59] focus:border-[#ffbd59]"
             aria-label={"language-picker"}
           >
-            <option className="p-2  " value="en">
+            <option className="p-2 bg-transparent  " value="en">
               {t("navbar.english")}
             </option>
-            <option className="p-2 " value="pt">
+            <option className="p-2 bg-transparent  " value="pt">
               {t("navbar.portuguese")}
             </option>
           </select>

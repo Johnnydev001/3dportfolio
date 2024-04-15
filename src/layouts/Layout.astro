@@ -3,7 +3,7 @@ import { WrapperComponent } from "../components/WrapperComponent";
 import i18next from "i18next";
 ---
 
-<html lang={i18next.language}>
+<html lang={i18next.language || 'en'}>
   <head>
 
     <meta charset="UTF-8" />
@@ -92,7 +92,6 @@ import i18next from "i18next";
 
   @keyframes fade-in {
     from {
-
       opacity: 0;
       filter: blur(15px);
     }
