@@ -42,17 +42,6 @@ export const CanvasComponent = (props) => {
     event.stopPropagation();
 
     switch (actionName) {
-      case "navbarClick": {
-        setMaxPolarAngle(Math.PI / 2.5);
-        api.start({
-          rotation: [Math.PI / 2, 0, 0],
-        });
-        setIsCameraControlsEnabled(true);
-        cameraControlsRef.current.setLookAt(0, 3, 6, 0, 0, -5, true);
-
-        break;
-      }
-
       case "toggleNightMode": {
         dispatch({ type: "toggleNightMode" });
         break;
@@ -60,11 +49,6 @@ export const CanvasComponent = (props) => {
 
       case "toggleDayMode": {
         dispatch({ type: "toggleDayMode" });
-        break;
-      }
-
-      case "cameraToggle": {
-        dispatch({ type: "toggleGameMode" });
         break;
       }
 
@@ -80,12 +64,6 @@ export const CanvasComponent = (props) => {
   }, []);
 
   useEffect(() => {
-    document.addEventListener("toggleAboutClick", (event) =>
-      handleEventListeners(event, "navbarClick"),
-    );
-    document.addEventListener("toggleExperienceClick", (event) =>
-      handleEventListeners(event, "navbarClick"),
-    );
     document.addEventListener("toggleNightMode", (event) =>
       handleEventListeners(event, "toggleNightMode"),
     );
@@ -93,35 +71,17 @@ export const CanvasComponent = (props) => {
     document.addEventListener("toggleDayMode", (event) =>
       handleEventListeners(event, "toggleDayMode"),
     );
-    // to be used when the ragdoll is implemented
-    document.addEventListener("toggleGameMode", (event) =>
-      handleEventListeners(event, "cameraToggle"),
-    );
+
     document.addEventListener("keydown", (event) =>
       handleEventListeners(event, "websiteExperienceStart"),
     );
-    document.addEventListener("toggleInformation", (event) =>
-      handleEventListeners(event, "toggleInformation"),
-    );
 
     return () => {
-      document.removeEventListener("toggleAboutClick", (event) =>
-        handleEventListeners(event, "navbarClick"),
-      );
-      document.removeEventListener("toggleExperienceClick", (event) =>
-        handleEventListeners(event, "navbarClick"),
-      );
       document.removeEventListener("toggleNightDayMode", (event) =>
         handleEventListeners(event, "toggleNightDayMode"),
       );
-      document.removeEventListener("toggleGameMode", (event) =>
-        handleEventListeners(event, "cameraToggle"),
-      );
       document.removeEventListener("keydown", (event) =>
         handleEventListeners(event, "websiteExperienceStart"),
-      );
-      document.removeEventListener("toggleInformation", (event) =>
-        handleEventListeners(event, "toggleInformation"),
       );
     };
   });
@@ -193,10 +153,7 @@ export const CanvasComponent = (props) => {
         />
       </main>
       <footer className="flex justify-center px-28 gap-4 items-center  font-normal z-[100000000] fixed -bottom-1 w-full h-10 xs:text-xs sm:text-sm md:text-md lg:text-md ">
-        <FooterComponent
-          isNightToggleIconClick={state.isNightModeToggled}
-          isWebsite={false}
-        />
+        <FooterComponent isWebsite={false} />
       </footer>
     </section>
   );

@@ -3,7 +3,7 @@ import { memo } from "react";
 const SunIcon = ({ color = "stroke-white" }) => {
   return (
     <svg
-      className={`h-[1.5rem] w-[1.5rem] xs:w-[0.875rem] sm:w-[1rem] md:w-[1.25rem] lg:w-[1.5rem] ${color} hover:stroke-[1.25] hover:animate-pulse`}
+      className={`h-[1.5rem] w-[1.5rem] lg:w-[1.5rem] ${color} hover:stroke-[1.25] hover:animate-pulse`}
       version="1.1"
       id="_x32_"
       xmlns="http://www.w3.org/2000/svg"

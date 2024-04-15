@@ -8,6 +8,7 @@ import { MemoizedMoonIcon } from "@components/icons/MoonIcon.jsx";
 import { Link } from "react-scroll";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { MemoizedCrossIcon } from "@components/icons/CrossIcon.jsx";
 
 export const NavbarComponent = ({
   isNightModeToggled = false,
@@ -95,7 +96,7 @@ export const NavbarComponent = ({
       >
         <img
           loading={"lazy"}
-          className={"sm:w-24 md:w-28 lg:w-36 rounded-full"}
+          className={"w-44 rounded-full"}
           src={"/imgs/logoWhite.svg"}
           alt={"João Saraiva"}
         />
@@ -105,30 +106,35 @@ export const NavbarComponent = ({
         ref={(el) => (itemsRef = el)}
         className="hidden md:flex items-center sm:text-sm md:text-md lg:text-lg gap-10  align-middle  rounded-full p-1 "
       >
-        <li className=" uppercase hover:border-b-2 hover:border-[#ffbd59] font-normal ">
-          <Link
-            className="p-1"
-            to={"about"}
-            title="About"
-            activeClass="active"
-            onClick={(event) => handleClick(event, "toggleAboutClick")}
-          >
-            {t("navbar.about")}
-          </Link>
-        </li>
-        <li className="  uppercase hover:border-b-2 hover:border-[#ffbd59]  font-normal ">
-          <Link
-            className="p-1"
-            to={"experience"}
-            title="Experience"
-            activeClass="active"
-            onClick={(event) => handleClick(event, "toggleExperienceClick")}
-          >
-            {t("navbar.experience")}
-          </Link>
-        </li>
-
-        <li className=" uppercase font-normal text-center">
+        {isWebsite && (
+          <>
+            <li className=" uppercase hover:border-b-2 hover:border-[#ffbd59] font-normal ">
+              <Link
+                className="p-1"
+                to={"about"}
+                title="About"
+                activeClass="active"
+                onClick={(event) => handleClick(event, "toggleAboutClick")}
+              >
+                {t("navbar.about")}
+              </Link>
+            </li>
+            <li className="  uppercase hover:border-b-2 hover:border-[#ffbd59]  font-normal ">
+              <Link
+                className="p-1"
+                to={"experience"}
+                title="Experience"
+                activeClass="active"
+                onClick={(event) => handleClick(event, "toggleExperienceClick")}
+              >
+                {t("navbar.experience")}
+              </Link>
+            </li>
+          </>
+        )}
+        <li
+          className={`uppercase font-normal text-center ${!isWebsite ? "text-lg" : ""}`}
+        >
           <select
             value={selectedLanguage}
             title={"language"}
@@ -136,10 +142,10 @@ export const NavbarComponent = ({
             aria-label={"language-picker"}
             className="p-2 bg-transparent  border-y-0 border-x-0 hover:border-b-2 hover:border-b-[#ffbd59] focus:border-[#ffbd59]"
           >
-            <option className="p-2  " value="en">
+            <option className="p-2 bg-transparent " value="en">
               {t("navbar.english")}
             </option>
-            <option className="p-2 " value="pt">
+            <option className="p-2 bg-transparent " value="pt">
               {t("navbar.portuguese")}
             </option>
           </select>
@@ -187,55 +193,61 @@ export const NavbarComponent = ({
       <ul
         className={
           isSidebar
-            ? `text-white backdrop-blur-lg bg-white/10 items-center fixed left-0 top-0 w-full h-full border-r border-r-gray-900 bg-white ease-in-out duration-500 z-10 grid grid-rows-[0.25fr_0.25fr_0.25fr_0.25fr_0.5fr]  text-center justify-center justify-items-center`
+            ? `text-white backdrop-blur-3xl bg-white/10 items-center fixed left-0 top-0 w-full h-full border-r border-r-gray-900 bg-white ease-in-out duration-500 z-10 grid grid-rows-[0.25fr_0.25fr_0.25fr_0.25fr_0.25fr]  text-center justify-center justify-items-center`
             : "z-10 grid  text-center justify-center justify-items-center top-0 w-full h-full items-center ease-in-out duration-500 fixed left-[-100%] "
         }
       >
         <li className="flex justify-items-center justify-center">
           {isSidebar && (
             <button
+              className={"stroke-white"}
               title={"Menu"}
               onClick={handleNav}
-              className="text-black stroke-black"
               aria-label={"Menu"}
             >
-              <MemoizedHamburgerIcon strokeColor={"white"} />
+              <MemoizedCrossIcon />
             </button>
           )}
         </li>
 
-        <li className=" uppercase hover:border-b-2 hover:border-[#ffbd59] font-normal text-center sm:text-md md:text-lg lg:text-xl">
-          <Link
-            to={"about"}
-            title="About"
-            activeClass="active"
-            onClick={(event) => handleClick(event, "toggleAboutClick")}
-          >
-            {t("navbar.about")}
-          </Link>
-        </li>
-        <li className=" uppercase hover:border-b-2 hover:border-[#ffbd59]  font-normal text-center sm:text-md md:text-lg lg:text-xl">
-          <Link
-            to={"experience"}
-            title="Experience"
-            activeClass="active"
-            onClick={(event) => handleClick(event, "toggleExperienceClick")}
-          >
-            {t("navbar.experience")}
-          </Link>
-        </li>
+        {isWebsite && (
+          <>
+            <li className=" uppercase hover:border-b-2 hover:border-[#ffbd59] font-normal text-center sm:text-md md:text-lg lg:text-xl">
+              <Link
+                to={"about"}
+                title="About"
+                activeClass="active"
+                onClick={(event) => handleClick(event, "toggleAboutClick")}
+              >
+                {t("navbar.about")}
+              </Link>
+            </li>
+            <li className=" uppercase hover:border-b-2 hover:border-[#ffbd59]  font-normal text-center sm:text-md md:text-lg lg:text-xl">
+              <Link
+                to={"experience"}
+                title="Experience"
+                activeClass="active"
+                onClick={(event) => handleClick(event, "toggleExperienceClick")}
+              >
+                {t("navbar.experience")}
+              </Link>
+            </li>
+          </>
+        )}
 
-        <li className=" uppercase font-normal text-center sm:text-md md:text-lg lg:text-xl">
+        <li
+          className={` uppercase font-normal text-center ${isSidebar ? "text-lg" : ""}`}
+        >
           <select
             title={"language"}
             onChange={handleLanguageChange}
-            className="p-2 bg-transparent  border-y-0 border-x-0 hover:border-b-2 hover:border-b-[#ffbd59] focus:border-[#ffbd59]"
+            className="p-2 bg-transparent border-y-0 border-x-0 hover:border-b-2 hover:border-b-[#ffbd59] focus:border-[#ffbd59]"
             aria-label={"language-picker"}
           >
-            <option className="p-2  " value="en">
+            <option className="p-2 bg-transparent  " value="en">
               {t("navbar.english")}
             </option>
-            <option className="p-2 " value="pt">
+            <option className="p-2 bg-transparent  " value="pt">
               {t("navbar.portuguese")}
             </option>
           </select>

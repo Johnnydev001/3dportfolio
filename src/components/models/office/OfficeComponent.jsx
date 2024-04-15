@@ -96,11 +96,14 @@ export function OfficeComponent({
     }, 2000);
   }, []);
 
+  useEffect(() => {}, []);
+
   const handleClick = (event, action) => {
     event.nativeEvent.preventDefault();
     event.nativeEvent.stopPropagation();
     switch (action) {
       case "laptopClick": {
+        cameraControlsRef.current.setLookAt(0, 3, 6, 0, 0, -5, true);
         setMaxPolarAngle(Math.PI / 2.5);
 
         dispatch({ type: "laptopOpenAction" });
@@ -108,6 +111,7 @@ export function OfficeComponent({
           rotation: [state.laptop.open === false ? Math.PI / 2 : Math.PI, 0, 0],
         });
         setIsCameraControlsEnabled(true);
+
         break;
       }
 
@@ -167,14 +171,12 @@ export function OfficeComponent({
           e.stopPropagation();
           e.preventDefault();
           setAdjustCamera(false);
-          dispatch({ type: "laptopHoverAction" });
           setIsHoveringLaptop(true);
         }}
         onPointerOver={(e) => {
           e.stopPropagation();
           e.preventDefault();
           setAdjustCamera(false);
-          dispatch({ type: "laptopHoverAction" });
           setIsHoveringLaptop(true);
         }}
         onMouseOut={(e) => {
@@ -204,10 +206,7 @@ export function OfficeComponent({
         </main>
 
         <footer className={"bg-slate-900 border-t-[0.25px] pt-8"}>
-          <FooterComponent
-            isNightToggleIconClick={state.isNightModeToggled}
-            isWebsite={true}
-          />
+          <FooterComponent isWebsite={true} />
         </footer>
       </div>
     );
@@ -264,7 +263,7 @@ export function OfficeComponent({
               maxPolarAngle={maxPolarAngle}
               minPolarAngle={0.5}
               dollySpeed={0.5}
-              truckSpeed={0}
+              truckSpeed={0.5}
               minDistance={5.5}
               maxDistance={16}
             />
@@ -277,7 +276,7 @@ export function OfficeComponent({
               minPolarAngle={0.5}
               zoomSpeed={0.5}
               minDistance={5.5}
-              dragSpeed={0}
+              dragSpeed={0.5}
             />
           )}
         </>
