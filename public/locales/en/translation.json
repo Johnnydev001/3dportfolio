@@ -8,7 +8,10 @@
     "title": "Welcome to my web portfolio.",
     "subTitle": "Please, choose an option:",
     "world": "3D World",
-    "webpage": "Web page"
+    "webpage": "Web page",
+    "information": "Information",
+    "buttons_1": "The first button displays an environment where the user can navigate and interact with several objects. It requires more GPU usage and it is better viewed in larger screens.",
+    "buttons_2": "The second button displays a regular responsive web page."
   },
   "hero": {
     "title": "Hello, I am",
@@ -121,8 +124,8 @@
     "closeLaptop": "Close and turn off the laptop",
     "informationDialog": {
       "title": "Information:",
-      "subTitle": "Feel free to explore this little world and know more about me!",
-      "description": "You can click in with each one of the text bubbles. Navigate through the website inside the laptop or zoom in and zoom out (by scrolling). Toggle the night/day mode. Click on the social media links to contact me. Download my curriculum vitae as PDF.",
+      "subTitle": "Explore this little world and know more about me.",
+      "description": "You can click in with each one of the text bubbles. Navigate through the website inside the laptop or zoom in and zoom out (both by scrolling). Toggle the night/day mode. Click on the social media links to contact me. Download my curriculum vitae as PDF.",
       "close": "Close"
     }
   }
