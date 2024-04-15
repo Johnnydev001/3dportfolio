@@ -8,6 +8,7 @@ import { MemoizedMoonIcon } from "@components/icons/MoonIcon.jsx";
 import { Link } from "react-scroll";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { MemoizedCrossIcon } from "@components/icons/CrossIcon.jsx";
 
 export const NavbarComponent = ({
   isNightModeToggled = false,
@@ -131,7 +132,9 @@ export const NavbarComponent = ({
             </li>
           </>
         )}
-        <li className=" uppercase font-normal text-center">
+        <li
+          className={`uppercase font-normal text-center ${!isWebsite ? "text-lg" : ""}`}
+        >
           <select
             value={selectedLanguage}
             title={"language"}
@@ -190,19 +193,19 @@ export const NavbarComponent = ({
       <ul
         className={
           isSidebar
-            ? `text-white backdrop-blur-lg bg-white/10 items-center fixed left-0 top-0 w-full h-full border-r border-r-gray-900 bg-white ease-in-out duration-500 z-10 grid grid-rows-[0.25fr_0.25fr_0.25fr_0.25fr_0.5fr]  text-center justify-center justify-items-center`
+            ? `text-white backdrop-blur-3xl bg-white/10 items-center fixed left-0 top-0 w-full h-full border-r border-r-gray-900 bg-white ease-in-out duration-500 z-10 grid grid-rows-[0.25fr_0.25fr_0.25fr_0.25fr_0.25fr]  text-center justify-center justify-items-center`
             : "z-10 grid  text-center justify-center justify-items-center top-0 w-full h-full items-center ease-in-out duration-500 fixed left-[-100%] "
         }
       >
         <li className="flex justify-items-center justify-center">
           {isSidebar && (
             <button
+              className={"stroke-white"}
               title={"Menu"}
               onClick={handleNav}
-              className="text-black stroke-black"
               aria-label={"Menu"}
             >
-              <MemoizedHamburgerIcon strokeColor={"white"} />
+              <MemoizedCrossIcon />
             </button>
           )}
         </li>
@@ -232,7 +235,9 @@ export const NavbarComponent = ({
           </>
         )}
 
-        <li className=" uppercase font-normal text-center sm:text-md md:text-lg lg:text-xl">
+        <li
+          className={` uppercase font-normal text-center ${isSidebar ? "text-lg" : ""}`}
+        >
           <select
             title={"language"}
             onChange={handleLanguageChange}

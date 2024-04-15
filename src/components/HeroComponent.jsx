@@ -7,7 +7,7 @@ import { ReactTyped } from "react-typed";
 export default function HeroComponent() {
   let heroRef = useRef(null);
 
-  const [t, i18n] = useTranslation();
+  const [t] = useTranslation();
 
   const strings = [
     t("hero.developer"),

@@ -121,8 +121,8 @@
     "closeLaptop": "Fechar e desligar o portátil",
     "informationDialog": {
       "title": "Informação:",
-      "subTitle": "Sinta-se à vontade para navegar e interagir com este pequeno mundo para descobrir mais sobre mim!",
-      "madeWith": "Feito com Astro JS, React, Three JS, Blender e Tailwind CSS",
+      "subTitle": "Sinta-se à vontade para explorar este pequeno mundo e descobrir mais sobre mim!",
+      "description": "Pode carregar em cada uma das bolhas de texto. Navegar pelo website do portátil ou fazer zoom in e zoom out (ao fazer scroll). Ligar e desligar o modo de noite. Carregar nos links das redes sociais para me contactar. Descarregar o meu currículo em PDF.",
       "close": "Fechar"
     }
   }

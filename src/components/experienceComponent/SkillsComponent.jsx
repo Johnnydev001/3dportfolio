@@ -153,7 +153,7 @@ export const SkillsComponent = () => {
             "p-4 grid xs:grid-cols-4 xs:grid-rows-2 sm:grid-cols-4 sm:grid-rows-2 md:grid-cols-8 md:grid-rows-1 gap-4"
           }
         >
-          {technicalSkills.map((skill, index) => (
+          {technicalSkills.map((skill) => (
             <div
               key={generateUniqueIndex()}
               className={
@@ -202,7 +202,7 @@ export const SkillsComponent = () => {
           {t("expertise.languages.title")}
         </p>
         <div className={"p-4"}>
-          {languages.map((skill, index) => (
+          {languages.map((skill) => (
             <div key={generateUniqueIndex()}>
               <LanguageText language={skill.language} level={skill.level} />
               <LanguageBar level={skill.level} />

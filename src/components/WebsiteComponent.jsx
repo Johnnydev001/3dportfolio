@@ -1,6 +1,6 @@
 import { HeaderComponent } from "@components/HeaderComponent.jsx";
 import { FooterComponent } from "@components/FooterComponent.jsx";
-import React, { lazy, memo } from "react";
+import React, { memo } from "react";
 import AboutComponent from "@components/AboutComponent.jsx";
 import ExperienceComponent from "@components/experienceComponent/ExperienceComponent.jsx";
 import ExpertiseComponent from "@components/experienceComponent/ExpertiseComponent.jsx";

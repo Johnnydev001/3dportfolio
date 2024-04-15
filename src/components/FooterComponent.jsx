@@ -1,5 +1,5 @@
 import { email, githubUrl, linkedInUrl, twitterUrl } from "src/constants";
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useState } from "react";
 import { QuestionIcon } from "./icons/QuestionIcon";
 import { useTranslation } from "react-i18next";
 import { MemoizedLinkedInIcon } from "@components/icons/LinkedInIcon.jsx";
@@ -10,6 +10,8 @@ import { MemoizedEmailIcon } from "@components/icons/EmailIcon.jsx";
 export const FooterComponent = ({ isWebsite = false }) => {
   const [displayInformationDialog, setDisplayInformationDialog] =
     useState(true);
+  const [enableBlur, setEnableBlur] = useState(true);
+
   const [t] = useTranslation();
 
   return isWebsite ? (
@@ -62,13 +64,14 @@ export const FooterComponent = ({ isWebsite = false }) => {
         <button
           title={"More information"}
           aria-label={"More information"}
-          onClick={() => setDisplayInformationDialog(!displayInformationDialog)}
+          onClick={() => {
+            setDisplayInformationDialog(!displayInformationDialog);
+            setEnableBlur(false);
+          }}
         >
           {displayInformationDialog && (
             <aside
-              className={
-                "opacity-0 blur-[15px] animate-blur text-center backdrop-blur-xl bg-white fixed bottom-14 right-4 sm:right-10 md:right-6 lg:right-2 grid gap-y-2 items-center justify-center border-[1px] xs:p-2 sm:p-2 md:p-3 lg:p-4 rounded-md text-black sm:max-w-[15rem] md:max-w-[15rem] lg:max-w-[20rem] sm:text-sm md:text-md"
-              }
+              className={`${enableBlur ? "opacity-0 blur-[15px] animate-blur" : ""} text-center backdrop-blur-xl bg-white/80 fixed bottom-14 right-4 sm:right-10 md:right-6 lg:right-2 grid gap-y-2 items-center justify-center border-[1px] xs:p-2 sm:p-2 md:p-3 lg:p-4 rounded-md text-black sm:max-w-[15rem] md:max-w-[15rem] lg:max-w-[22rem] sm:text-sm md:text-md`}
             >
               <h3
                 className={
@@ -88,10 +91,14 @@ export const FooterComponent = ({ isWebsite = false }) => {
 
               <h5
                 className={
-                  "font-thin xs:text-xs sm:text-xs md:text-xs lg:text-sm text-blue-800 max-w-60 justify-self-center"
+                  "font-thin xs:text-xs sm:text-xs md:text-xs lg:text-sm  text-[#004aad] max-w-full justify-self-center text-center grid space-y-1"
                 }
               >
-                {t("world.informationDialog.madeWith")}
+                {t("world.informationDialog.description")
+                  .split(".")
+                  .map((element) => (
+                    <p>{element}</p>
+                  ))}
               </h5>
             </aside>
           )}

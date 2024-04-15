@@ -3,7 +3,6 @@ import { CanvasComponent } from "@components/CanvasComponent.jsx";
 import { initialState, reducer } from "../state/reducer.js";
 import { useTranslation } from "react-i18next";
 import { WebsiteComponent } from "@components/WebsiteComponent.jsx";
-import { MemoizedInformationIcon } from "@components/icons/InformationIcon.jsx";
 import { QuestionIcon } from "@components/icons/QuestionIcon.jsx";
 
 export const WrapperComponent = () => {
