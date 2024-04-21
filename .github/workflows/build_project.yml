@@ -1,0 +1,31 @@
+name: Build project
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [18.14.1]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup pnpm
+      - uses: pnpm/action-setup@v3
+        with:
+          version: 8
+
+      - name: Use Node.js version ${{ matrix.node-version }}
+      - uses: actions/setup-node@v3
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: "pnpm"
+
+      - name: Install dependencies
+      - run: pnpm install
+
+      - name: Eslint check and fix
+      - run: pnpm eslint-fix
+
+      - name: Run build
+      - run: pnpm run build
