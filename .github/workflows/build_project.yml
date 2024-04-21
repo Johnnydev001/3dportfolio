@@ -27,7 +27,7 @@ jobs:
           pnpm install
 
       - name: Eslint check and fix
-        run: pnpm eslint-fix
+        run: pnpm run eslint
 
       - name: Run build
         run: pnpm run build
