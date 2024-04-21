@@ -29,5 +29,8 @@ jobs:
       - name: Eslint check and fix
         run: pnpm run eslint
 
+      - name: Generate translated pages
+        run: pnpm run i18n
+
       - name: Run build
         run: pnpm run build
