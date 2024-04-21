@@ -10,7 +10,7 @@
     "astro": "astro",
     "i18n": "npx astro-i18next generate",
     "preview-host": "npm run preview --host",
-    "eslint": "npx eslint src/**/*.{js,astro} --fix"
+    "eslint-fix": "npx eslint src/**/*.{js,astro} --fix"
   },
   "dependencies": {
     "@astrojs/check": "^0.5.10",
