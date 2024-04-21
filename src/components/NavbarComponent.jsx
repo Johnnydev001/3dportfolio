@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { MemoizedHamburgerIcon } from "@components/icons/HamburgerIcon.jsx";
 import { MemoiredDownloadIcon } from "@components/icons/DownloadIcon.jsx";
@@ -142,10 +142,10 @@ export const NavbarComponent = ({
             aria-label={"language-picker"}
             className="p-2 bg-transparent  border-y-0 border-x-0 hover:border-b-2 hover:border-b-[#ffbd59] focus:border-[#ffbd59]"
           >
-            <option className="p-2 bg-transparent " value="en">
+            <option className="p-2 bg-slate-900 " value="en">
               {t("navbar.english")}
             </option>
-            <option className="p-2 bg-transparent " value="pt">
+            <option className="p-2 bg-slate-900 " value="pt">
               {t("navbar.portuguese")}
             </option>
           </select>
@@ -244,10 +244,10 @@ export const NavbarComponent = ({
             className="p-2 bg-transparent border-y-0 border-x-0 hover:border-b-2 hover:border-b-[#ffbd59] focus:border-[#ffbd59]"
             aria-label={"language-picker"}
           >
-            <option className="p-2 bg-transparent  " value="en">
+            <option className="p-2 bg-slate-900  " value="en">
               {t("navbar.english")}
             </option>
-            <option className="p-2 bg-transparent  " value="pt">
+            <option className="p-2 bg-slate-900   " value="pt">
               {t("navbar.portuguese")}
             </option>
           </select>
