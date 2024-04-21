@@ -30,7 +30,7 @@ export default function HeroComponent() {
   return (
     <section
       id="hero"
-      className={`mt-4 overflow-y-scroll py-10 w-full grid gap-y-5 justify-center text-center bg-[url('/imgs/heroBackground.svg')] bg-cover bg-no-repeat bg-center
+      className={`mt-4 overflow-y-hidden py-10 w-full grid gap-y-5 justify-center text-center bg-[url('/imgs/heroBackground.svg')] bg-cover bg-no-repeat bg-center
           } `}
       ref={(el) => (heroRef = el)}
     >
