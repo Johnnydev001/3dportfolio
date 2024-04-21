@@ -1,12 +1,11 @@
 name: Build project
-on: 
+on:
   push:
     branches:
       - main
   pull_request:
     branches:
-      - main    
-
+      - main
 
 jobs:
   build:
@@ -17,24 +16,24 @@ jobs:
 
     steps:
       - name: Checkout branch
-      uses: actions/checkout@v4
+        uses: actions/checkout@v4
 
       - name: Setup pnpm
-      uses: pnpm/action-setup@v3
+        uses: pnpm/action-setup@v3
         with:
           version: 8
 
       - name: Use Node.js version ${{ matrix.node-version }}
-      uses: actions/setup-node@v3
+        uses: actions/setup-node@v3
         with:
           node-version: ${{ matrix.node-version }}
           cache: "pnpm"
 
       - name: Install dependencies
-      run: pnpm install
+        run: pnpm install
 
       - name: Eslint check and fix
-      run: pnpm eslint-fix
+        run: pnpm eslint-fix
 
       - name: Run build
-      run: pnpm run build
+        run: pnpm run build
