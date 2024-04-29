@@ -9,8 +9,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "i18n": "npx astro-i18next generate",
-    "preview-host": "npm run preview --host",
-    "eslint-fix": "npx eslint src/**/*.{js,astro} --fix"
+    "preview-host": "npm run preview --host"
   },
   "dependencies": {
     "@astrojs/check": "^0.5.10",
@@ -38,14 +37,9 @@
     "three-stdlib": "^2.28.5"
   },
   "devDependencies": {
-    "@eslint/js": "^9.1.1",
     "@types/react": "^18.2.28",
     "@types/react-scroll": "^1.8.10",
     "@vite-pwa/astro": "^0.3.1",
-    "eslint": "^9.1.0",
-    "eslint-plugin-astro": "^0.34.0",
-    "eslint-plugin-react": "^7.34.1",
-    "globals": "^15.0.0",
     "prettier": "3.2.5",
     "sass": "^1.71.1"
   }
