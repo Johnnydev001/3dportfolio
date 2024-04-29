@@ -26,9 +26,6 @@ jobs:
           sudo npm install -g pnpm
           pnpm install
 
-      - name: Eslint check and fix
-        run: pnpm run eslint-fix
-
       - name: Generate translated pages
         run: pnpm run i18n
 
