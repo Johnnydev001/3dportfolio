@@ -31,8 +31,8 @@
   },
   "experience": {
     "title": "Experience",
-    "diconium": "Developed modular and clean code for client and internal projects. Handling micro-frontends, micro-services, web-components, content authoring, state management, atomic design, serverless code with AdobeIO, Storybook debugging, unit testing, semantic and accessible HTML, reusable styling, CI/CD. Developed an internal 3D frontend research project from scratch. Worked in an internal management project. Learned German. Wrote technical documentation and articles about technologies.",
-    "capgemini": "Developed client web applications in the fields of medical care and telecommunications. Created micro-services with REST APIs, micro-frontends and state management. Main tools were Node JS, iOS Swift, Angular. Also worked in an internal management project. Learned French.",
+    "diconium": "Developed modular and reusable code for internal and client projects in the fields of medical care and e-commerce. Handling micro-frontends, micro-services, web-components, content authoring, state management, atomic design, serverless code with AdobeIO, Storybook debugging, unit testing, semantic and accessible HTML, reusable styling, CI/CD. Developed an internal 3D frontend research project from scratch. Worked in an internal management project. Learned German. Wrote technical documentation and articles about technologies.",
+    "capgemini": "Developed modular and reusable code for internal and client projects in the fields of medical care and telecommunications. Created micro-services with REST APIs, micro-frontends and state management. Main tools were Node JS, iOS Swift, Angular. Also worked in an internal management project. Learned French.",
     "present": "Present"
   },
   "projects": {
