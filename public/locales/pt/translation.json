@@ -25,15 +25,15 @@
   },
   "about": {
     "title": "Sobre mim",
-    "description_1": "Sou engenheiro informático e vivo no interior de Portugal.",
-    "description_2": "Comecei a minha carreira como desenvolvedor full-stack, mas tenho-me especializado em front-end. Atualmente estou-me a focar mais em desenvolvimento web creativo.",
-    "description_3": "Sou curioso e procuro sempre novos desafios. Sou um membro de equipa que tem as necessidades do cliente em mente e tenta entregar a melhor solução possível.",
+    "description_1": "Sou um engenheiro informático e vivo no interior de Portugal.",
+    "description_2": "Comecei a minha carreira como desenvolvedor backend, mas tenho-me especializado em desenvolviment full-stack.",
+    "description_3": "Sou um desenvolvedor autodidata, sempre à procura de novos desafios e oportunidades para aprender. Adoro trabalhar em equipa.",
     "description_4": "Para além do trabalho, adoro música e defendo um estilo de vida equilibrado e saudável. Adoro viajar e conhecer novas culturas. Tento aproveitar a vida o máximo possível."
   },
   "experience": {
     "title": "Experiência",
-    "diconium": "Desenvolvimento de aplicações web para clientes nas áreas de assistência médica e e-commerce. Para tais aplicações, utilizou-se SAP Spartacus e Adobe Experience Manager (componentes web, authoring de componentes, código Adobe IO sem servidor, Storybook, DevOps, conteinerização). Desenvolvi um projeto 3D interno do zero (modelagem 3D, design atómico). Trabalhei num projeto de gestão interna. Aprendi Kotlin, HTML semântico, SCSS e Three JS. Aprendi alemão. Escrevi documentação técnica e artigos.",
-    "capgemini": "Desenvolvi aplicações web nas áreas de assistência médica e telecomunicações com Node JS, iOS Swift, Angular. Também trabalhei num projeto de gestão interna. Aprendi francês.",
+    "diconium": "Desenvolvimento de aplicações web para clientes nas áreas de assistência médica e e-commerce. Criação de micro-frontends e micro-serviços, componentes web, authoring de conteúdo, gestão de estado, código sem servidor AdobeIO, testes e debug com Storybook e CI/CD. As principais ferramentas foram SAP Spartacus e AEM. Criação de um projeto de investigação 3D do ínicio. Aprendi Kotlin, HTMl semântico, SCSS, ThreeJS e alemão. Escrevi documentação técnica e artigos sobre tecnologias.",
+    "capgemini": "Desenvolvimento de aplicações web para clientes nas áreas de assistência médica e telecomunicações. Criação de micro-serviços com APIs REST, micro-frontends, gestão de estado. As principais ferramentas foram Node JS, iOS Swift, Angular. Também trabalhei num projeto de gestão interna. Aprendi francês.",
     "present": "Presente"
   },
   "projects": {
