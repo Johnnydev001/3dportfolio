@@ -51,6 +51,7 @@ export const SkillsComponent = () => {
   const technicalSkills = [
     { name: "React", url: "/icons/react.svg", href: "https://reactjs.org/" },
     { name: "Angular", url: "/icons/angular.svg", href: "https://angular.io/" },
+    { name: "Vue", url: "/icons/vue.svg", href: "https://vuejs.org/" },
     { name: "AstroJS", url: "/icons/astro.svg", href: "https://astro.build/" },
     { name: "NextJS", url: "/icons/next.svg", href: "https://nextjs.org/" },
     {
@@ -58,7 +59,6 @@ export const SkillsComponent = () => {
       url: "/icons/typescript.svg",
       href: "https://www.typescriptlang.org/",
     },
-    { name: "Vue", url: "/icons/vue.svg", href: "https://vuejs.org/" },
     { name: "Redux", url: "/icons/redux.svg", href: "https://redux.js.org/" },
     {
       name: "AEM",
