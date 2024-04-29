@@ -58,6 +58,7 @@ export const SkillsComponent = () => {
       url: "/icons/typescript.svg",
       href: "https://www.typescriptlang.org/",
     },
+    { name: "Vue", url: "/icons/vue.svg", href: "https://vuejs.org/" },
     { name: "Redux", url: "/icons/redux.svg", href: "https://redux.js.org/" },
     {
       name: "AEM",
@@ -69,11 +70,7 @@ export const SkillsComponent = () => {
       url: "/icons/threejs.svg",
       href: "https://threejs.org/",
     },
-    {
-      name: "Blender",
-      url: "/icons/blender.svg",
-      href: "https://www.blender.org/",
-    },
+    { name: "SCSS", url: "/icons/scss.svg", href: "https://sass-lang.com/" },
     {
       name: "Kotlin",
       url: "/icons/kotlin.svg",
@@ -89,6 +86,11 @@ export const SkillsComponent = () => {
       name: "Docker",
       url: "/icons/docker.svg",
       href: "https://www.docker.com/",
+    },
+    {
+      name: "Blender",
+      url: "/icons/blender.svg",
+      href: "https://www.blender.org/",
     },
     {
       name: "ML / NLP",
