@@ -167,6 +167,18 @@ export const CompaniesComponent = () => {
             </a>
           </li>
           <li className="p-1 hover:scale-125 duration-300">
+            <a href={"https://sass-lang.com/"}>
+              <img
+                aria-label={"SCSS"}
+                title={"SCSS"}
+                className={"w-6"}
+                src={"/icons/scss.svg"}
+                loading={"lazy"}
+                alt={"SCSS"}
+              />
+            </a>
+          </li>
+          <li className="p-1 hover:scale-125 duration-300">
             <a href={"https://www.atlassian.com/software/jira"}>
               <img
                 aria-label={"Jira"}
@@ -239,6 +251,18 @@ export const CompaniesComponent = () => {
                 src={"/icons/java.svg"}
                 loading={"lazy"}
                 alt={"Java"}
+              />
+            </a>
+          </li>
+          <li className="p-1 hover:scale-125 duration-300">
+            <a href={"https://sass-lang.com/"}>
+              <img
+                aria-label={"SCSS"}
+                title={"SCSS"}
+                className={"w-6"}
+                src={"/icons/scss.svg"}
+                loading={"lazy"}
+                alt={"SCSS"}
               />
             </a>
           </li>

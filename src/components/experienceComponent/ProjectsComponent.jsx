@@ -157,10 +157,10 @@ export default function ProjectsComponent() {
         <ul className="bg-[url('/imgs/waves.png')] bg-cover bg-no-repeat bg-center border-[1px] border-slate-700 max-w-lg  p-4 grid  rounded-lg transition duration-700 ease-in-out hover:scale-[1.05] ">
           <div className="grid space-y-4 xs:text-center sm:text-center md:text-left lg:text-left mx-auto items-center content-center ">
             <p className="lg:text-2xl md:text-xl sm:text-lg text-lg text-[#ffbd59] py-2 uppercase text-center">
-              {t("projects.portfolioOld.title")}
+              {t("projects.portfolioNew.title")}
             </p>
             <div className="text-center text-white font-thin lg:text-lg md:text-lg sm:text-lg xs:text-md grid gap-2 items-left  ">
-              {t("projects.portfolioOld.subTitle")}
+              {t("projects.portfolioNew.subTitle")}
             </div>
             <ul className="flex gap-2 items-center text-xs justify-center content-center  ">
               <li className="p-1 hover:scale-125 duration-300">
@@ -225,18 +225,6 @@ export default function ProjectsComponent() {
               </li>
 
               <li className="p-1 hover:scale-125 duration-300">
-                <a href={"https://www.typescriptlang.org/"}>
-                  <img
-                    aria-label={"Typescript"}
-                    title={"Typescript"}
-                    className={"w-8"}
-                    src={"/icons/typescript.svg"}
-                    loading={"lazy"}
-                    alt={"Typescript"}
-                  />
-                </a>
-              </li>
-              <li className="p-1 hover:scale-125 duration-300">
                 <a href={"https://www.netlify.com/"}>
                   <img
                     aria-label={"Netlify"}
@@ -255,11 +243,11 @@ export default function ProjectsComponent() {
           <div className="grid space-y-4 xs:text-center sm:text-center md:text-left lg:text-left mx-auto items-center content-center ">
             <div>
               <p className="lg:text-2xl md:text-xl sm:text-lg text-lg text-[#ffbd59] py-2 uppercase text-center">
-                {t("projects.portfolioNew.title")}
+                {t("projects.portfolioOld.title")}
               </p>
             </div>
             <div className="text-center text-white font-thin lg:text-lg md:text-lg sm:text-lg xs:text-md grid gap-2 items-left  ">
-              {t("projects.portfolioNew.subTitle")}
+              {t("projects.portfolioOld.subTitle")}
             </div>
             <ul className="flex gap-2 items-center text-xs justify-center content-center ">
               <li className="p-1 hover:scale-125 duration-300">
@@ -287,18 +275,6 @@ export default function ProjectsComponent() {
                 </a>
               </li>
 
-              <li className="p-1 hover:scale-125 duration-300">
-                <a href={"https://www.typescriptlang.org/"}>
-                  <img
-                    aria-label={"Typescript"}
-                    title={"Typescript"}
-                    className={"w-8"}
-                    src={"/icons/typescript.svg"}
-                    loading={"lazy"}
-                    alt={"Typescript"}
-                  />
-                </a>
-              </li>
               <li className="p-1 hover:scale-125 duration-300">
                 <a href={"https://www.netlify.com/"}>
                   <img
