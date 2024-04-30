@@ -32,8 +32,8 @@
   },
   "experience": {
     "title": "Experiência",
-    "diconium": "Desenvolvimento de código modular e reutilizável para projetos internos e de clientes nas áreas de assistência médica e e-commerce. Criação de micro-frontends e micro-serviços, componentes web, authoring de conteúdo, gestão de estado, código sem servidor AdobeIO, testes e debug com Storybook e CI/CD. As principais ferramentas foram SAP Spartacus e AEM. Criação de um projeto de investigação 3D do ínicio. Aprendi Kotlin, HTMl semântico, SCSS, ThreeJS e alemão. Escrevi documentação técnica e artigos sobre tecnologias.",
-    "capgemini": "Desenvolvimento de código modular e reutilizável para projetos internos e de clientes nas áreas de assistência médica e telecomunicações. Criação de micro-serviços com APIs REST, micro-frontends e gestão de estado. Aprendi francês.",
+    "diconium": "Desenvolvimento frontend para projetos internos e de clientes nas áreas de assistência médica e e-commerce. Desenvolvimento de micro-frontends e micro-serviços, componentes web, authoring de conteúdo, gestão de estado seguindo o padrão Duck Redux, código serverless com AdobeIO, debug e testagem com Storybook e Jest, HTML semantico e de acessibilidade, CI/CD. Liderança de um projeto de investigação 3D de raiz. Aprendizagem do alemão. Escrevi documentação técnica e artigos tecnologicos.",
+    "capgemini": "Desenvolvimento full-stack (frontend, backend e mobile) para projetos internos e de clientes nas áreas de assistência médica e telecomunicações. Criação de micro-serviços, micro-frontends, styling reutilizável, gestão de estado com Redux. Aprendizagem certificada do francês.",
     "present": "Presente"
   },
   "projects": {
