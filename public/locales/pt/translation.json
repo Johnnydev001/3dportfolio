@@ -33,26 +33,26 @@
   "experience": {
     "title": "Experiência",
     "diconium": "Desenvolvimento frontend para projetos internos e de clientes nas áreas de assistência médica e e-commerce. Desenvolvimento de micro-frontends e micro-serviços, componentes web, authoring de conteúdo, gestão de estado seguindo o padrão Duck Redux, código serverless com AdobeIO, debug e testagem com Storybook e Jest, HTML semantico e de acessibilidade, CI/CD. Liderança de um projeto de investigação 3D de raiz. Aprendizagem do alemão. Escrevi documentação técnica e artigos tecnologicos.",
-    "capgemini": "Desenvolvimento full-stack (frontend, backend e mobile) para projetos internos e de clientes nas áreas de assistência médica e telecomunicações. Criação de micro-serviços, micro-frontends, styling reutilizável, gestão de estado com Redux. Aprendizagem certificada do francês.",
+    "capgemini": "Desenvolvimento full-stack (frontend, backend e mobile) para projetos internos e de clientes nas áreas de assistência médica e telecomunicações. Criação de micro-serviços, micro-frontends, styling reutilizável, gestão de estado com Redux. Aprendizagem certificada de francês.",
     "present": "Presente"
   },
   "projects": {
     "title": "Projetos",
     "pon": {
       "title": "Portfólio Web Profissional para cliente",
-      "subTitle": "O objetivo principal foi divulgar a carreira profissional de um médico ortopedista numa aplicação web."
+      "subTitle": "Idealizou-se e desenvolveu-se um portfólio web profissional, para um médico ortopedista de forma a apresentar a sua experiência e fornecer uma maneira para os clientes o contactarem e marcarem consultas. Obtiveram-se ótimas pontuações nos relatórios do Lighthouse. Traduzido com react-i18next. Design com Figma."
     },
     "cmasroc": {
-      "title": "Aplicação Web Interna para cliente",
-      "subTitle": "O cliente precisava de uma aplicação interna segura e fácil de usar para gerir clientes, funcionários e gestão de tempo."
+      "title": "Aplicação de gestão para cliente",
+      "subTitle": "Desenvolveu-se código back-end e front-end para uma aplicação web interna de um cliente para gestão de clientes, funcionários e controle de tempo. Implementou-se uma solução monorepo com micro-frontends, micro-serviços, autenticação com NextAuth, conteúdo renderizado no servidor, Redux para gestão de estado."
     },
     "portfolioOld": {
-      "title": "Portfólio Web Pessoal (Versão antiga)",
-      "subTitle": "Nesta versão mais recente, decidi usar o conhecimento adquirido em desenvolvimento 3D para criar uma experiência mais interativa e envolvente."
+      "title": "Portfólio Web Profissional (Versão antiga)",
+      "subTitle": "Idealizou-se e desenvolveu-se uma aplicação web responsiva simples, que deu uma visão sobre a minha carreira profissional enquanto desenvolvedor de software, apresentando as empresas e projetos em que trabalhei, as minhas principais habilidades, formação e pequenos detalhes sobre mim. Traduzido com Angular i18n."
     },
     "portfolioNew": {
-      "title": "Portfólio Web Pessoal (Versão atual)",
-      "subTitle": "Idealizei e desenvolvi uma aplicação web simples de forma a dar uma visão sobre a minha carreira profissional, como desenvolvedor de software, as minhas principais habilidades e a minha formação até ao momento."
+      "title": "Portfólio Web Profissional (Versão atual)",
+      "subTitle": "Criou-se uma versão melhorada e mais interactiva do meu portfólio anterior, utilizando os meus conhecimentos mais recentes em desenvolvimento web, principalmente HTML semântico / acessibilidade, modelagem 3D, melhorias de performance, SEO, PWA e melhor responsividade, obtendo-se excelentes resultados nos relatórios do Lighthouse. Traduzido com react-i18next. Design com Figma."
     }
   },
   "expertise": {

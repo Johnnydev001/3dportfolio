@@ -168,7 +168,7 @@ export default function ProjectsComponent() {
                   <img
                     aria-label={"Astro JS"}
                     title={"Astro JS"}
-                    className={"w-8"}
+                    className={"w-6"}
                     src={"/icons/astro.svg"}
                     loading={"lazy"}
                     alt={"Astro JS"}
