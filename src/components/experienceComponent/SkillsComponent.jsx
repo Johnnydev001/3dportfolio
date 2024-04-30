@@ -88,9 +88,9 @@ export const SkillsComponent = () => {
       href: "https://www.docker.com/",
     },
     {
-      name: "Blender",
-      url: "/icons/blender.svg",
-      href: "https://www.blender.org/",
+      name: "SQL",
+      url: "/icons/sql.svg",
+      href: "https://www.w3schools.com/sql/default.asp",
     },
     {
       name: "ML / NLP",
