@@ -32,26 +32,26 @@
   "experience": {
     "title": "Experience",
     "diconium": "Worked as a frontend developer for internal and client projects in the fields of medical care and e-commerce. Developed micro-frontends, micro-services, web-components, content authoring, state management following the Duck Redux pattern, atomic design, serverless code with AdobeIO, debugging and testing with Storybook and Jest, semantic and accessible HTML, reusable styling, CI/CD. Led an internal 3D frontend research project from the beginning. Learned German. Wrote technical documentation and technology articles.",
-    "capgemini": "Worked as a full-stack developer (frontend, backend and mobile) for internal and client projects in the fields of medical care and telecommunications. Developed micro-services, micro-frontends, reusable styling and state management with Redux. Certified French learning.",
+    "capgemini": "Worked as a full-stack developer (frontend, backend and mobile) for internal and client projects in the fields of medical care and telecommunications. Developed micro-services, micro-frontends, reusable styling and state management with Redux, unit and regression testing with Jest. Certified French learning.",
     "present": "Present"
   },
   "projects": {
     "title": "Projects",
     "pon": {
       "title": "CLIENT PROFESSIONAL WEB PORTFOLIO",
-      "subTitle": "The main goal was to showcase the professional career of an orthopedic doctor in a single page web application"
+      "subTitle": "Designed and developed a progressive web app portfolio, for an orthopedic doctor to present his expertise and provide a way for clients to contact him and arrange appointments. Obtained great Lighthouse scores. Translated with react-i18next. Design with Figma."
     },
     "cmasroc": {
-      "title": "CLIENT INTERNAL WEB APPLICATION",
-      "subTitle": "The client needed a secure and easy-to-use internal application to manage customers, employees and time-tracking."
+      "title": "Client management app",
+      "subTitle": "Developed both backend and frontend code for a client internal web application that manages customers, employees and time-tracking. Implemented a monorepo solution using micro-frontends, micro-services, role base authentication with NextAuth, server side rendered content, Redux for state management."
     },
     "portfolioOld": {
       "title": "PERSONAL WEB PORTFOLIO (OLD VERSION)",
-      "subTitle": "In this newer version, I decided to use my acquired knowledge in 3D development to make a more interactive and engaging experience."
+      "subTitle": "Idealized and developed a simple single page responsive web application, that gave insight about my professional career as a software developer, showcasing the companies and projects i've worked for, my main skills, education and small details about me. Translated with Angular i18n. Design with Figma."
     },
     "portfolioNew": {
       "title": "PERSONAL WEB PORTFOLIO (CURRENT VERSION)",
-      "subTitle": "Idealized and developed a simple web application that gave insight about my professional career, as a software developer, my main skills and my education thus far."
+      "subTitle": "Created an enhanced version of my previous portfolio, using my most recent knowledge in web development, mainly semantic and accessible HTML, 3D modeling and interactivity, performance improvements, SEO, PWA and better responsiveness, having reached excelent Lighthouse results. Translated with react-i18next. Design with Figma."
     }
   },
   "expertise": {
