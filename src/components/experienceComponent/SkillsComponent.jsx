@@ -50,15 +50,22 @@ export const SkillsComponent = () => {
   const [t] = useTranslation();
   const technicalSkills = [
     { name: "React", url: "/icons/react.svg", href: "https://reactjs.org/" },
+    { name: "NextJS", url: "/icons/next.svg", href: "https://nextjs.org/" },
+
     { name: "Angular", url: "/icons/angular.svg", href: "https://angular.io/" },
     { name: "Vue", url: "/icons/vue.svg", href: "https://vuejs.org/" },
+    {
+      name: "NuxtJS",
+      url: "/icons/nuxtjs.svg",
+      href: "https://nuxt.com/",
+    },
     { name: "AstroJS", url: "/icons/astro.svg", href: "https://astro.build/" },
-    { name: "NextJS", url: "/icons/next.svg", href: "https://nextjs.org/" },
     {
       name: "Typescript",
       url: "/icons/typescript.svg",
       href: "https://www.typescriptlang.org/",
     },
+
     { name: "Redux", url: "/icons/redux.svg", href: "https://redux.js.org/" },
     {
       name: "AEM",
