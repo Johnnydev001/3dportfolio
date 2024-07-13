@@ -55,29 +55,27 @@ export const SkillsComponent = () => {
     { name: "Angular", url: "/icons/angular.svg", href: "https://angular.io/" },
     { name: "Vue", url: "/icons/vue.svg", href: "https://vuejs.org/" },
     {
-      name: "NuxtJS",
-      url: "/icons/nuxtjs.svg",
-      href: "https://nuxt.com/",
+      name: "NodeJS",
+      url: "/icons/node.svg",
+      href: "https://nodejs.org/en",
     },
-    { name: "AstroJS", url: "/icons/astro.svg", href: "https://astro.build/" },
     {
       name: "Typescript",
       url: "/icons/typescript.svg",
       href: "https://www.typescriptlang.org/",
     },
-
     { name: "Redux", url: "/icons/redux.svg", href: "https://redux.js.org/" },
-    {
-      name: "AEM",
-      url: "/icons/adobe.svg",
-      href: "https://www.adobe.com/experience-manager/",
-    },
     {
       name: "ThreeJS",
       url: "/icons/threejs.svg",
       href: "https://threejs.org/",
     },
     { name: "SCSS", url: "/icons/scss.svg", href: "https://sass-lang.com/" },
+    {
+      name: "AEM",
+      url: "/icons/adobe.svg",
+      href: "https://www.adobe.com/experience-manager/",
+    },
     {
       name: "Kotlin",
       url: "/icons/kotlin.svg",
@@ -90,9 +88,19 @@ export const SkillsComponent = () => {
       href: "https://www.python.org/",
     },
     {
+      name: "Azure DevOps",
+      url: "/icons/azure.svg",
+      href: "https://azure.microsoft.com/en-us/products/devops",
+    },
+    {
       name: "Docker",
       url: "/icons/docker.svg",
       href: "https://www.docker.com/",
+    },
+    {
+      name: "Kubernetes",
+      url: "/icons/kubernetes.svg",
+      href: "https://www.kubernetes.io/",
     },
     {
       name: "SQL",
