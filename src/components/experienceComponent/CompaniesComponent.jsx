@@ -82,6 +82,30 @@ export const CompaniesComponent = () => {
             </a>
           </li>
           <li className="p-1 hover:scale-125 duration-300">
+            <a href={"https://dotnet.microsoft.com/en-us/"}>
+              <img
+                aria-label={"Dotnet C#"}
+                title={"Dotnet C#"}
+                className={"w-6"}
+                src={"/icons/dotnet.svg"}
+                loading={"lazy"}
+                alt={"Dotnet C#"}
+              />
+            </a>
+          </li>
+          <li className="p-1 hover:scale-125 duration-300">
+            <a href={"https://www.w3schools.com/sql/default.asp"}>
+              <img
+                aria-label={"SQL"}
+                title={"Dotnet C#"}
+                className={"w-6"}
+                src={"/icons/sql.svg"}
+                loading={"lazy"}
+                alt={"SQL"}
+              />
+            </a>
+          </li>
+          <li className="p-1 hover:scale-125 duration-300">
             <a href={"https://redux.js.org/"}>
               <img
                 aria-label={"Redux"}
