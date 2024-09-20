@@ -49,11 +49,13 @@ const SoftSkill = memo(({ skill }) => (
 export const SkillsComponent = () => {
   const [t] = useTranslation();
   const technicalSkills = [
-    { name: "React", url: "/icons/react.svg", href: "https://reactjs.org/" },
-    { name: "NextJS", url: "/icons/next.svg", href: "https://nextjs.org/" },
-
+    {
+      name: "React / NextJS",
+      url: "/icons/react.svg",
+      href: "https://reactjs.org/",
+    },
     { name: "Angular", url: "/icons/angular.svg", href: "https://angular.io/" },
-    { name: "Vue", url: "/icons/vue.svg", href: "https://vuejs.org/" },
+    { name: "Vue / NuxtJS", url: "/icons/vue.svg", href: "https://vuejs.org/" },
     {
       name: "NodeJS",
       url: "/icons/node.svg",
@@ -98,9 +100,9 @@ export const SkillsComponent = () => {
       href: "https://www.docker.com/",
     },
     {
-      name: "Kubernetes",
-      url: "/icons/kubernetes.svg",
-      href: "https://www.kubernetes.io/",
+      name: "Dotnet C#",
+      url: "/icons/dotnet.svg",
+      href: "https://dotnet.microsoft.com/en-us/",
     },
     {
       name: "SQL",

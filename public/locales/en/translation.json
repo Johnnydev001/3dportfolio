@@ -31,7 +31,7 @@
   },
   "experience": {
     "title": "Experience",
-    "diconium": "Worked as a frontend developer for internal and client projects in the fields of medical care and e-commerce. Developed micro-frontends, micro-services, web-components, content authoring, state management following the Duck Redux pattern, atomic design, serverless code with AdobeIO, debugging and testing with Storybook and Jest, semantic and accessible HTML, reusable styling, CI/CD. Led an internal 3D frontend research project from the beginning. Learned German. Wrote technical documentation and technology articles.",
+    "diconium": "Worked as a full-stack developer for internal and client projects in the fields of medical care, e-commerce and auto. Web components creation and authoring, backend APIs, DevOps, state management, unit & integration testing, semantic and accessible HTML, 3D modeling. Developed an internal 3D frontend research project from the beginning. Learned German. Wrote technical documentation and articles.",
     "capgemini": "Worked as a full-stack developer (frontend, backend and mobile) for internal and client projects in the fields of medical care and telecommunications. Developed micro-services, micro-frontends, reusable styling and state management with Redux, unit and regression testing with Jest. Certified French learning.",
     "present": "Present"
   },
