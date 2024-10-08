@@ -1,9 +1,10 @@
-import React, { useCallback, useReducer, useState } from "react";
+import React, { useCallback, useEffect, useReducer, useState } from "react";
 import { CanvasComponent } from "@components/CanvasComponent.jsx";
 import { initialState, reducer } from "../state/reducer.js";
 import { useTranslation } from "react-i18next";
 import { WebsiteComponent } from "@components/WebsiteComponent.jsx";
 import { QuestionIcon } from "@components/icons/QuestionIcon.jsx";
+import ReactGA from "react-ga4";
 
 export const WrapperComponent = () => {
   const [startWorldExperience, setStartWorldExperience] = useState(false);
@@ -13,6 +14,11 @@ export const WrapperComponent = () => {
   const [state, dispatch] = useReducer(reducer, initialState);
 
   const [t] = useTranslation();
+
+  useEffect(() => {
+    ReactGA.initialize("G-HZDR4BJYQ6");
+    ReactGA.send("pageview");
+  }, []);
 
   const handleClick = useCallback((event, actionName) => {
     event.preventDefault();
