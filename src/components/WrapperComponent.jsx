@@ -28,6 +28,12 @@ export const WrapperComponent = () => {
       case "worldExperienceStart": {
         setStartWebsiteExperience(false);
         setStartWorldExperience(true);
+
+        ReactGA.event({
+          category: "chosen-experience",
+          action: "world-experience",
+          label: "World experience started",
+        });
         break;
       }
 
@@ -39,6 +45,11 @@ export const WrapperComponent = () => {
         ) {
           setStartWorldExperience(false);
           setStartWebsiteExperience(true);
+          ReactGA.event({
+            category: "chosen-experience",
+            action: "website-experience",
+            label: "Website experience started",
+          });
         }
         break;
       }
