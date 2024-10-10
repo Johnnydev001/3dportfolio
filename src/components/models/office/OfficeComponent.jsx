@@ -17,6 +17,7 @@ import { linkedInUrl, githubUrl, twitterUrl, email } from "src/constants";
 import { MemoizedEmailIcon } from "@components/icons/EmailIcon.jsx";
 import { useTranslation } from "react-i18next";
 import { FooterComponent } from "@components/FooterComponent.jsx";
+import ReactGA from "react-ga4";
 
 const HeroComponent = lazy(() => import("@components/HeroComponent.jsx"));
 const AboutComponent = lazy(() => import("@components/AboutComponent.jsx"));
@@ -112,6 +113,12 @@ export function OfficeComponent({
         });
         setIsCameraControlsEnabled(true);
 
+        ReactGA.event({
+          category: "laptop-click",
+          action: "laptop-click",
+          label: "Clicked the Laptop model",
+        });
+
         break;
       }
 
@@ -129,6 +136,11 @@ export function OfficeComponent({
           1.25,
           true,
         );
+        ReactGA.event({
+          category: "phone-click",
+          action: "phone-click",
+          label: "Clicked the Phone model",
+        });
         break;
       }
 
@@ -139,6 +151,12 @@ export function OfficeComponent({
         setIsCameraControlsEnabled(true);
 
         cameraControlsRef?.current?.setLookAt(-7, 1.4, 2, -7, -4, 0, true);
+
+        ReactGA.event({
+          category: "postit-click",
+          action: "postit-click",
+          label: "Clicked the Postit model",
+        });
         break;
       }
 

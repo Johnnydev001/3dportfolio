@@ -9,6 +9,7 @@ import { Link } from "react-scroll";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { MemoizedCrossIcon } from "@components/icons/CrossIcon.jsx";
+import ReactGA from "react-ga4";
 
 export const NavbarComponent = ({
   isNightModeToggled = false,
@@ -48,20 +49,40 @@ export const NavbarComponent = ({
     switch (action) {
       case "toggleAboutClick": {
         document.dispatchEvent(new CustomEvent("toggleAboutClick"));
+        ReactGA.event({
+          category: "about-click",
+          action: "about-button-click",
+          label: "Clicked the About button",
+        });
         break;
       }
       case "toggleExperienceClick": {
         document.dispatchEvent(new CustomEvent("toggleExperienceClick"));
+        ReactGA.event({
+          category: "experience-click",
+          action: "experience-button-click",
+          label: "Clicked the Experience button",
+        });
         break;
       }
 
       case "toggleNightMode": {
         document.dispatchEvent(new CustomEvent("toggleNightMode"));
+        ReactGA.event({
+          category: "night-mode-click",
+          action: "night-mode-button-click",
+          label: "Clicked the Night mode button",
+        });
         break;
       }
 
       case "toggleDayMode": {
         document.dispatchEvent(new CustomEvent("toggleDayMode"));
+        ReactGA.event({
+          category: "day-mode-click",
+          action: "day-mode-button-click",
+          label: "Clicked the Day mode button",
+        });
         break;
       }
     }
@@ -74,6 +95,12 @@ export const NavbarComponent = ({
     window.localStorage.setItem("i18n", event.target.value);
 
     await i18n.changeLanguage(event.target.value);
+
+    ReactGA.event({
+      category: "language-click",
+      action: "language-button-click",
+      label: "Clicked the Language button",
+    });
   };
 
   useEffect(() => {
@@ -180,6 +207,13 @@ export const NavbarComponent = ({
             title="Download CV PDF"
             href={cvFile}
             download={"Joao-Saraiva-CV.pdf"}
+            onClick={() => {
+              ReactGA.event({
+                category: "download-cv",
+                action: "download-cv",
+                label: "Download CV started",
+              });
+            }}
           >
             <MemoiredDownloadIcon color={"white"} />
           </a>

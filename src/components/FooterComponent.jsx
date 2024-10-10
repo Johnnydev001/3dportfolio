@@ -6,6 +6,7 @@ import { MemoizedLinkedInIcon } from "@components/icons/LinkedInIcon.jsx";
 import { MemoizedTwitterIcon } from "@components/icons/TwitterIcon.jsx";
 import { MemoizedGitHubIcon } from "@components/icons/GitHubIcon.jsx";
 import { MemoizedEmailIcon } from "@components/icons/EmailIcon.jsx";
+import ReactGA from "react-ga4";
 
 export const FooterComponent = ({ isWebsite = false }) => {
   const [displayInformationDialog, setDisplayInformationDialog] =
@@ -67,6 +68,11 @@ export const FooterComponent = ({ isWebsite = false }) => {
           onClick={() => {
             setDisplayInformationDialog(!displayInformationDialog);
             setEnableBlur(false);
+            ReactGA.event({
+              category: "world-display-information",
+              action: "display-information-click",
+              label: "Clicked to display information in the world experience",
+            });
           }}
         >
           {displayInformationDialog && (
@@ -96,8 +102,8 @@ export const FooterComponent = ({ isWebsite = false }) => {
               >
                 {t("world.informationDialog.description")
                   .split(".")
-                  .map((element) => (
-                    <p>{element}</p>
+                  .map((element, key) => (
+                    <p key={key}>{element}</p>
                   ))}
               </h5>
             </aside>
