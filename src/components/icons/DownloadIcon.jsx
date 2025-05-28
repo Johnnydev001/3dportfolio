@@ -20,4 +20,4 @@ const DownloadIcon = ({ color = "black" }) => {
   );
 };
 
-export const MemoiredDownloadIcon = memo(DownloadIcon);
+export const MemoizedDownloadIcon = memo(DownloadIcon);

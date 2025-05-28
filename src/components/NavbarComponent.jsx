@@ -1,8 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { MemoizedHamburgerIcon } from "@components/icons/HamburgerIcon.jsx";
-import { MemoiredDownloadIcon } from "@components/icons/DownloadIcon.jsx";
-import cvFile from "/files/cv.pdf";
 import { MemoizedSunIcon } from "@components/icons/SunIcon.jsx";
 import { MemoizedMoonIcon } from "@components/icons/MoonIcon.jsx";
 import { Link } from "react-scroll";
@@ -10,6 +8,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { MemoizedCrossIcon } from "@components/icons/CrossIcon.jsx";
 import ReactGA from "react-ga4";
+import { email } from "../constants.js";
 
 export const NavbarComponent = ({
   isNightModeToggled = false,
@@ -111,19 +110,19 @@ export const NavbarComponent = ({
 
   return (
     <nav
-      className="xs:max-w-[1240px] mx-auto text-white lg:text-lg xl:text-xl md:text-md sm:text-sm xs:text-xs font-normal top-0 w-full h-12 flex justify-between gap-4 items-center z-50 absolute backdrop-filter pt-14 px-20"
+      className="xs:max-w-[1240px] mx-0 px-10 text-white lg:text-lg xl:text-xl md:text-md sm:text-sm xs:text-xs font-normal flex items-center justify-between z-50 w-full "
       id="navbar"
     >
       <a
         ref={(el) => (logoRef = el)}
-        className="p-1"
+        className=""
         href="/"
         title="Logo"
         aria-label={"Logo"}
       >
         <img
           loading={"lazy"}
-          className={"w-44 rounded-full"}
+          className={"w-28 rounded-full"}
           src={"/imgs/logoWhite.svg"}
           alt={"João Saraiva"}
         />
@@ -131,7 +130,7 @@ export const NavbarComponent = ({
 
       <ul
         ref={(el) => (itemsRef = el)}
-        className="hidden md:flex items-center sm:text-sm md:text-md lg:text-lg gap-10  align-middle  rounded-full p-1 "
+        className="hidden md:flex items-center text-sm sm:text-md gap-10  align-middle  rounded-full p-1 "
       >
         {isWebsite && (
           <>
@@ -159,6 +158,19 @@ export const NavbarComponent = ({
             </li>
           </>
         )}
+
+        <li
+          className={`uppercase font-normal text-center ${!isWebsite ? "text-lg" : ""}`}
+        >
+          <a
+            title="Send E-mail"
+            aria-label={"Send E-mail"}
+            href={`mailto:${email}`}
+          >
+            {t("navbar.contact")}
+          </a>
+        </li>
+
         <li
           className={`uppercase font-normal text-center ${!isWebsite ? "text-lg" : ""}`}
         >
@@ -178,10 +190,12 @@ export const NavbarComponent = ({
           </select>
         </li>
 
-        <li
-          className={"flex space-x-4 items-center justify-center leading-[1px]"}
-        >
-          {!isWebsite && (
+        {!isWebsite && (
+          <li
+            className={
+              "flex space-x-4 items-center justify-center leading-[1px]"
+            }
+          >
             <div>
               {isNightModeToggled ? (
                 <button
@@ -201,23 +215,8 @@ export const NavbarComponent = ({
                 </button>
               )}
             </div>
-          )}
-          <a
-            aria-label={"Download CV PDF"}
-            title="Download CV PDF"
-            href={cvFile}
-            download={"Joao-Saraiva-CV.pdf"}
-            onClick={() => {
-              ReactGA.event({
-                category: "download-cv",
-                action: "download-cv",
-                label: "Download CV started",
-              });
-            }}
-          >
-            <MemoiredDownloadIcon color={"white"} />
-          </a>
-        </li>
+          </li>
+        )}
       </ul>
 
       <div onClick={handleNav} className="block md:hidden ">
@@ -227,8 +226,8 @@ export const NavbarComponent = ({
       <ul
         className={
           isSidebar
-            ? `text-white backdrop-blur-3xl bg-white/10 items-center fixed left-0 top-0 w-full h-full border-r border-r-gray-900 bg-white ease-in-out duration-500 z-10 grid grid-rows-[0.25fr_0.25fr_0.25fr_0.25fr_0.25fr]  text-center justify-center justify-items-center`
-            : "z-10 grid  text-center justify-center justify-items-center top-0 w-full h-full items-center ease-in-out duration-500 fixed left-[-100%] "
+            ? `h-screen text-white backdrop-blur-3xl bg-slate-950 items-center fixed left-0 top-0 w-full border-r border-r-gray-900 ease-in-out duration-500 z-10 grid grid-rows-[0.25fr_0.25fr_0.25fr_0.25fr_0.25fr]  text-center justify-center justify-items-center`
+            : "h-screen z-10  backdrop-blur-3xl bg-slate-950 grid  text-center justify-center justify-items-center top-0 w-full  items-center ease-in-out duration-500 fixed left-[-100%] "
         }
       >
         <li className="flex justify-items-center justify-center">
@@ -270,8 +269,17 @@ export const NavbarComponent = ({
         )}
 
         <li
-          className={` uppercase font-normal text-center ${isSidebar ? "text-lg" : ""}`}
+          className={`uppercase font-normal text-center ${!isWebsite ? "text-lg" : ""}`}
         >
+          <a
+            title="Send E-mail"
+            aria-label={"Send E-mail"}
+            href={`mailto:${email}`}
+          >
+            {t("navbar.contact")}
+          </a>
+        </li>
+        <li className={` uppercase font-normal text-center`}>
           <select
             title={"language"}
             onChange={handleLanguageChange}
@@ -311,15 +319,14 @@ export const NavbarComponent = ({
               )}
             </div>
           )}
+        </li>
 
+        <li className=" uppercase hover:border-b-2 hover:border-[#ffbd59] font-normal text-center sm:text-md md:text-lg lg:text-xl">
           <a
-            aria-label={"Download CV PDF"}
-            title="Download CV PDF"
-            href={cvFile}
-            download={"Joao-Saraiva-CV.pdf"}
-          >
-            <MemoiredDownloadIcon color={"white"} />
-          </a>
+            title="Send E-mail"
+            aria-label={"Send E-mail"}
+            href={`mailto:${email}`}
+          ></a>
         </li>
       </ul>
     </nav>

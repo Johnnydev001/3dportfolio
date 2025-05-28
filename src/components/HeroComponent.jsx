@@ -2,8 +2,11 @@ import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import { email } from "../constants.js";
 import { ReactTyped } from "react-typed";
+import ReactGA from "react-ga4";
+import { MemoizedDownloadIcon } from "@components/icons/DownloadIcon.jsx";
+import cvFile from "../../public/files/cv.pdf";
+
 export default function HeroComponent() {
   let heroRef = useRef(null);
 
@@ -30,7 +33,7 @@ export default function HeroComponent() {
   return (
     <section
       id="hero"
-      className={`mt-4 overflow-y-hidden py-10 w-full grid gap-y-5 justify-center text-center bg-[url('/imgs/heroBackground.svg')] bg-cover bg-no-repeat bg-center
+      className={`overflow-y-hidden py-28 w-full grid gap-y-5 justify-center text-center bg-[url('/imgs/heroBackground.svg')] bg-cover bg-no-repeat bg-center
           } `}
       ref={(el) => (heroRef = el)}
     >
@@ -61,12 +64,21 @@ export default function HeroComponent() {
 
           <article className="xs:grid sm:grid md:flex lg:flex md:space-x-4 lg:space-x-2 lg:justify-start items-baseline justify-center mx-0 px-0 justify-items-center xs:self-center sm:self-center md:self-start lg:self-start">
             <a
-              title="Send E-mail"
-              aria-label={"Send E-mail"}
-              href={`mailto:${email}`}
-              className="hover:animate-pulse text-lg text-center text-white hover:bg-[#ffbd59] bg-[#a67c3c] transition duration-700 ease-in-out hover:scale-[1.05] shadow-2xl w-[200px] rounded-md font-medium my-6 sm:py-1 md:py-2 py-3 "
+              aria-label={"Download CV PDF"}
+              title="Download CV PDF"
+              href={cvFile}
+              className="flex space-x-3 text-center justify-center hover:animate-pulse text-lg text-white hover:bg-[#ffbd59] bg-[#a67c3c] transition duration-700 ease-in-out hover:scale-[1.05] shadow-2xl w-[200px] rounded-md font-medium my-6 sm:py-1 md:py-2 py-3 "
+              download={"Joao-Saraiva-CV.pdf"}
+              onClick={() => {
+                ReactGA.event({
+                  category: "download-cv",
+                  action: "download-cv",
+                  label: t("hero.download"),
+                });
+              }}
             >
-              {t("hero.button")}
+              <span> {t("hero.download")}</span>
+              <MemoizedDownloadIcon color={"white"} />
             </a>
           </article>
         </aside>

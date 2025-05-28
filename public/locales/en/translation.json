@@ -20,7 +20,7 @@
     "design": "UI Design apprentice",
     "modeler": "3D modeler",
     "machine": "Machine learning enthusiast",
-    "button": "Contact me"
+    "download": "Download CV"
   },
   "about": {
     "title": "About me",
@@ -102,7 +102,8 @@
     "about": "About",
     "experience": "Experience",
     "english": "EN",
-    "portuguese": "PT"
+    "portuguese": "PT",
+    "contact": "Contact"
   },
   "footer": {
     "rights": "João Saraiva © 2024",

@@ -21,7 +21,7 @@
     "design": "Aprendiz de UI design",
     "modeler": "Modelador 3D",
     "machine": "Entusiasta por machine learning",
-    "button": "Contacte-me"
+    "download": "Transferir CV"
   },
   "about": {
     "title": "Sobre mim",
@@ -103,7 +103,8 @@
     "about": "Sobre",
     "experience": "Experiência",
     "english": "EN",
-    "portuguese": "PT"
+    "portuguese": "PT",
+    "contact": "Contactar"
   },
   "footer": {
     "rights": "João Saraiva © 2024",
