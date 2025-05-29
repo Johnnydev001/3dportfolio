@@ -31,19 +31,31 @@
   },
   "experience": {
     "title": "Experience",
-    "diconium": "Worked as a full-stack developer for internal and client projects in the fields of medical care, e-commerce and auto. Web components creation and authoring, backend APIs, DevOps, state management, unit & integration testing, semantic and accessible HTML, 3D modeling. Developed an internal 3D frontend research project from the beginning. Learned German. Wrote technical documentation and articles.",
-    "capgemini": "Worked as a full-stack developer (frontend, backend and mobile) for internal and client projects in the fields of medical care and telecommunications. Developed micro-services, micro-frontends, reusable styling and state management with Redux, unit and regression testing with Jest. Certified French learning.",
+    "diconium": "Worked as a full-stack developer in the fields of medical care, e-commerce, automotive and internal management. Developed performant micro-frontends using web components, content authoring, internationalization and state management. Provided improvements with regards to semantics, accessability, unit, integration and E2E testing. Worked on backend APIs using state of the art technologies. Created CI/CD pipelines to deploy services, data and infrastructure on the cloud. Handled cloud resources optimization, cost reductions and migration to new environments. Provided on-call support during and outside working hours. Led a 3D frontend research project. Developed an entire healthcare storefront. Learned German. Wrote technical documentation and articles.",
+    "capgemini": "Worked as a full-stack developer in the fields of medical care and telecommunications. Developed performant micro-services, created reusable styling, handled state management, built mobile features and improvements. Improved code quality and assurance. Learned French.",
     "present": "Present"
   },
   "projects": {
     "title": "Projects",
+    "romeu": {
+      "title": "Romeu Januário - Professional Massage Therapist and Manual Therapist",
+      "subTitle": "Step into the world of Romeu Januário and his massage therapy techniques, showcasing a commitment to alleviating discomfort, restoring function, and enhancing quality of life. Built with React, Typescript, Tailwind CSS. Hosted on Netlify and managed with Google Analytics."
+    },
+    "marina": {
+      "title": "Marina Araújo - Physiotherapy and Osteopathy.",
+      "subTitle": "The goal of this project was to present Marina Araújo to the world, as the great physiotherapist and ostheopathy expert she is. Designed with Wix Editor. Built with React, Typescript, Tailwind CSS. Hosted on Netlify and managed with Google Analytics."
+    },
+    "yee": {
+      "title": "Dr. André Yee - Specialist in Physical Medicine and Rehabilitation",
+      "subTitle": "A modern single page web application that provides insight about Dr. André Yee's as a professional in the areas of Physical Medicine & Rehabilitation | Sports Medicine | Aesthetic Medicine.\nThe website offers a responsive interface that showcases Dr André Yee's mission, expertise, achievements, testimonials and an intuitive contact form.\nSome points taken into consideration were: clean design, responsiveness, performance, SEO and accessability. It was accomplished with React, Tailwind CSS, Netlify, Figma, Google Analytics / Business / Search Console."
+    },
     "pon": {
-      "title": "CLIENT PROFESSIONAL WEB PORTFOLIO",
+      "title": "Dr. Jorge Ponte - Professional web portfolio",
       "subTitle": "Designed and developed a progressive web app portfolio, for an orthopedic doctor to present his expertise and provide a way for clients to contact him and arrange appointments. Obtained great Lighthouse scores. Translated with react-i18next. Design with Figma."
     },
     "cmasroc": {
-      "title": "Client management app",
-      "subTitle": "Developed both backend and frontend code for a client internal web application that manages customers, employees and time-tracking. Implemented a monorepo solution using micro-frontends, micro-services, role base authentication with NextAuth, server side rendered content, Redux for state management."
+      "title": "CMASROC - Internal management web application",
+      "subTitle": "Developed both backend and frontend code for a client internal web application that manages customers, employees and time-tracking. Implemented a monorepo solution using micro-frontends, micro-services, role base authentication with NextAuth, server side rendered content and state management."
     },
     "portfolioOld": {
       "title": "PERSONAL WEB PORTFOLIO (OLD VERSION)",
@@ -59,11 +71,10 @@
     "mainSkills": "Main technical skills:",
     "softSkills": {
       "title": "Main soft skills:",
-      "teamMember": "Team member",
+      "teamMember": "Friendly team member",
       "client": "Client focused",
       "challenged": "Self-challenged",
-      "friendly": "Friendly",
-      "curious": "Curious"
+      "curious": "Extremely curious"
     },
     "languages": {
       "title": "Languages",
@@ -101,6 +112,7 @@
   "navbar": {
     "about": "About",
     "experience": "Experience",
+    "projects": "Projects",
     "english": "EN",
     "portuguese": "PT",
     "contact": "Contact"

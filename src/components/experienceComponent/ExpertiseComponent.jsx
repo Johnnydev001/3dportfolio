@@ -19,7 +19,7 @@ export default function ExpertiseComponent() {
     <section
       ref={(el) => (expertiseRef = el)}
       className={
-        "max-w-[1240px] mx-auto px-4 md:grid  sm:grid  xs:gap-y-2 sm:gap-y-5 md:gap-y-10 lg:gap-y-10 sm:py-[5rem] md:py-[10rem]"
+        "max-w-[1240px] mx-auto px-4 md:grid  sm:grid  xs:gap-y-2 sm:gap-y-5 md:gap-y-10 lg:gap-y-10 pb-[5rem]"
       }
     >
       <SkillsComponent />

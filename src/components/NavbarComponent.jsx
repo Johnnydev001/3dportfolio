@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { MemoizedHamburgerIcon } from "@components/icons/HamburgerIcon.jsx";
 import { MemoizedSunIcon } from "@components/icons/SunIcon.jsx";
@@ -37,9 +37,9 @@ export const NavbarComponent = ({
     });
   }, []);
 
-  const handleNav = () => {
+  const handleNav = useCallback(() => {
     setIsSidebar(!isSidebar);
-  };
+  }, [isSidebar]);
 
   const handleClick = (event, action) => {
     event.stopPropagation();
@@ -61,6 +61,16 @@ export const NavbarComponent = ({
           category: "experience-click",
           action: "experience-button-click",
           label: "Clicked the Experience button",
+        });
+        break;
+      }
+
+      case "toggleProjectsClick": {
+        document.dispatchEvent(new CustomEvent("toggleProjectsClick"));
+        ReactGA.event({
+          category: "projects-click",
+          action: "projects-button-click",
+          label: "Clicked the Projects button",
         });
         break;
       }
@@ -110,6 +120,7 @@ export const NavbarComponent = ({
 
   return (
     <nav
+      role={"navigation"}
       className="xs:max-w-[1240px] mx-0 px-10 text-white lg:text-lg xl:text-xl md:text-md sm:text-sm xs:text-xs font-normal flex items-center justify-between z-50 w-full "
       id="navbar"
     >
@@ -129,16 +140,20 @@ export const NavbarComponent = ({
       </a>
 
       <ul
+        role={"navigation"}
         ref={(el) => (itemsRef = el)}
         className="hidden md:flex items-center text-sm sm:text-md gap-10  align-middle  rounded-full p-1 "
       >
         {isWebsite && (
           <>
-            <li className=" uppercase hover:border-b-2 hover:border-[#ffbd59] font-normal ">
+            <li
+              key={"about"}
+              className=" uppercase hover:border-b-2 hover:border-[#ffbd59] font-normal "
+            >
               <Link
                 className="p-1"
                 to={"about"}
-                title="About"
+                title={t("navbar.about")}
                 activeClass="active"
                 onClick={(event) => handleClick(event, "toggleAboutClick")}
               >
@@ -149,19 +164,28 @@ export const NavbarComponent = ({
               <Link
                 className="p-1"
                 to={"experience"}
-                title="Experience"
+                title={t("navbar.experience")}
                 activeClass="active"
                 onClick={(event) => handleClick(event, "toggleExperienceClick")}
               >
                 {t("navbar.experience")}
               </Link>
             </li>
+            <li className="  uppercase hover:border-b-2 hover:border-[#ffbd59]  font-normal ">
+              <Link
+                className="p-1"
+                to={"projects"}
+                title={t("navbar.projects")}
+                activeClass="active"
+                onClick={(event) => handleClick(event, "toggleProjectsClick")}
+              >
+                {t("navbar.projects")}
+              </Link>
+            </li>
           </>
         )}
 
-        <li
-          className={`uppercase font-normal text-center ${!isWebsite ? "text-lg" : ""}`}
-        >
+        <li key={"contact"} className={`uppercase font-normal text-center`}>
           <a
             title="Send E-mail"
             aria-label={"Send E-mail"}
@@ -172,7 +196,8 @@ export const NavbarComponent = ({
         </li>
 
         <li
-          className={`uppercase font-normal text-center ${!isWebsite ? "text-lg" : ""}`}
+          key={"languageSelectorListItem"}
+          className={`uppercase font-normal text-center`}
         >
           <select
             value={selectedLanguage}
@@ -192,6 +217,7 @@ export const NavbarComponent = ({
 
         {!isWebsite && (
           <li
+            key={"nightModeToggle"}
             className={
               "flex space-x-4 items-center justify-center leading-[1px]"
             }
@@ -224,13 +250,14 @@ export const NavbarComponent = ({
       </div>
 
       <ul
+        role={"navigation"}
         className={
           isSidebar
-            ? `h-screen text-white backdrop-blur-3xl bg-slate-950 items-center fixed left-0 top-0 w-full border-r border-r-gray-900 ease-in-out duration-500 z-10 grid grid-rows-[0.25fr_0.25fr_0.25fr_0.25fr_0.25fr]  text-center justify-center justify-items-center`
-            : "h-screen z-10  backdrop-blur-3xl bg-slate-950 grid  text-center justify-center justify-items-center top-0 w-full  items-center ease-in-out duration-500 fixed left-[-100%] "
+            ? `h-screen text-white backdrop-blur-3xl bg-slate-700 items-center fixed left-0 top-0 w-full border-r border-r-gray-900 ease-in-out duration-500 z-10 flex flex-col space-y-20  text-center justify-center justify-items-center`
+            : "h-screen z-10  backdrop-blur-3xl bg-slate-700 grid  text-center justify-center justify-items-center top-0 w-full  items-center ease-in-out duration-500 fixed left-[-100%] "
         }
       >
-        <li className="flex justify-items-center justify-center">
+        <li key={"menu"} className="flex justify-items-center justify-center">
           {isSidebar && (
             <button
               className={"stroke-white"}
@@ -245,32 +272,49 @@ export const NavbarComponent = ({
 
         {isWebsite && (
           <>
-            <li className=" uppercase hover:border-b-2 hover:border-[#ffbd59] font-normal text-center sm:text-md md:text-lg lg:text-xl">
+            <li
+              key={"about-website"}
+              className=" uppercase hover:border-b-2 hover:border-[#ffbd59] font-normal text-center sm:text-md md:text-lg lg:text-xl"
+            >
               <Link
                 to={"about"}
-                title="About"
+                title={t("navbar.about")}
                 activeClass="active"
                 onClick={(event) => handleClick(event, "toggleAboutClick")}
               >
                 {t("navbar.about")}
               </Link>
             </li>
-            <li className=" uppercase hover:border-b-2 hover:border-[#ffbd59]  font-normal text-center sm:text-md md:text-lg lg:text-xl">
+            <li
+              key={"experience-website"}
+              className=" uppercase hover:border-b-2 hover:border-[#ffbd59]  font-normal text-center sm:text-md md:text-lg lg:text-xl"
+            >
               <Link
                 to={"experience"}
-                title="Experience"
+                title={t("navbar.experience")}
                 activeClass="active"
                 onClick={(event) => handleClick(event, "toggleExperienceClick")}
               >
                 {t("navbar.experience")}
               </Link>
             </li>
+            <li
+              key={"projects-website"}
+              className=" uppercase hover:border-b-2 hover:border-[#ffbd59]  font-normal text-center sm:text-md md:text-lg lg:text-xl"
+            >
+              <Link
+                to={"projects"}
+                title={t("navbar.projects")}
+                activeClass="active"
+                onClick={(event) => handleClick(event, "toggleProjectsClick")}
+              >
+                {t("navbar.projects")}
+              </Link>
+            </li>
           </>
         )}
 
-        <li
-          className={`uppercase font-normal text-center ${!isWebsite ? "text-lg" : ""}`}
-        >
+        <li key={"contact"} className={`uppercase font-normal text-center `}>
           <a
             title="Send E-mail"
             aria-label={"Send E-mail"}
@@ -279,7 +323,10 @@ export const NavbarComponent = ({
             {t("navbar.contact")}
           </a>
         </li>
-        <li className={` uppercase font-normal text-center`}>
+        <li
+          key={"languageSelectorListItem"}
+          className={` uppercase font-normal text-center`}
+        >
           <select
             title={"language"}
             onChange={handleLanguageChange}
@@ -296,6 +343,7 @@ export const NavbarComponent = ({
         </li>
 
         <li
+          key={"nightModeToggle"}
           className={"flex space-x-4 items-center justify-center leading-[1px]"}
         >
           {!isWebsite && (
@@ -321,7 +369,10 @@ export const NavbarComponent = ({
           )}
         </li>
 
-        <li className=" uppercase hover:border-b-2 hover:border-[#ffbd59] font-normal text-center sm:text-md md:text-lg lg:text-xl">
+        <li
+          key={"contact"}
+          className=" uppercase hover:border-b-2 hover:border-[#ffbd59] font-normal text-center sm:text-md md:text-lg lg:text-xl"
+        >
           <a
             title="Send E-mail"
             aria-label={"Send E-mail"}

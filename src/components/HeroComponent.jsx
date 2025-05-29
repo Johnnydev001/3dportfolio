@@ -40,8 +40,8 @@ export default function HeroComponent() {
       <article className="mx-auto px-4 sm:flex md:grid md:grid-cols-2 lg:grid lg:grid-cols-2  justify-items-center items-center">
         <img
           loading="lazy"
-          src={"/imgs/profile.png"}
-          className="md:max-w-md lg:max-w-lg justify-self-start self-start xs:invisible sm:invisible md:visible lg:visible xs:hidden sm:hidden md:block lg:block   p-4 border-2 border-transparent aspect-square mx-auto "
+          src={"/imgs/test.png"}
+          className="rounded-full md:max-w-md lg:max-w-lg justify-self-start self-start xs:invisible sm:invisible md:visible lg:visible xs:hidden sm:hidden md:block lg:block   p-4 border-2 border-transparent aspect-square mx-auto "
           alt="Profile picture"
         />
         <aside className="md:w-[250px] lg:w-[450px] flex flex-col md:justify-start lg:justify-start md:text-left lg:text-left text-center mx-auto  ">

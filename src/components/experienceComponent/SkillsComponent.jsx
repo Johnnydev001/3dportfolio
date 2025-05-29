@@ -41,7 +41,10 @@ const LanguageBar = memo(({ level }) => {
 });
 
 const SoftSkill = memo(({ skill }) => (
-  <li className="lg:text-lg md:text-lg sm:text-md rounded-lg p-2 border-[1px] text-lg items-center align-center text-center justify-center flex">
+  <li
+    key={skill?.name}
+    className="lg:text-lg md:text-lg sm:text-md p-2 border-[1px] text-lg items-center align-center text-center justify-center flex bg-white text-neutral-900 rounded-lg"
+  >
     {skill}
   </li>
 ));
@@ -54,17 +57,17 @@ export const SkillsComponent = () => {
       url: "/icons/react.svg",
       href: "https://reactjs.org/",
     },
-    { name: "Angular", url: "/icons/angular.svg", href: "https://angular.io/" },
     { name: "Vue / NuxtJS", url: "/icons/vue.svg", href: "https://vuejs.org/" },
-    {
-      name: "NodeJS",
-      url: "/icons/node.svg",
-      href: "https://nodejs.org/en",
-    },
+    { name: "Angular", url: "/icons/angular.svg", href: "https://angular.io/" },
     {
       name: "Typescript",
       url: "/icons/typescript.svg",
       href: "https://www.typescriptlang.org/",
+    },
+    {
+      name: "NodeJS",
+      url: "/icons/node.svg",
+      href: "https://nodejs.org/en",
     },
     { name: "Redux", url: "/icons/redux.svg", href: "https://redux.js.org/" },
     {
@@ -79,18 +82,7 @@ export const SkillsComponent = () => {
       href: "https://www.adobe.com/experience-manager/",
     },
     {
-      name: "Kotlin",
-      url: "/icons/kotlin.svg",
-      href: "https://kotlinlang.org/",
-    },
-    { name: "Java", url: "/icons/java.svg", href: "https://www.java.com/" },
-    {
-      name: "Python",
-      url: "/icons/python.svg",
-      href: "https://www.python.org/",
-    },
-    {
-      name: "Azure DevOps",
+      name: "Azure",
       url: "/icons/azure.svg",
       href: "https://azure.microsoft.com/en-us/products/devops",
     },
@@ -104,13 +96,19 @@ export const SkillsComponent = () => {
       url: "/icons/dotnet.svg",
       href: "https://dotnet.microsoft.com/en-us/",
     },
+    { name: "Java", url: "/icons/java.svg", href: "https://www.java.com/" },
+    {
+      name: "Python",
+      url: "/icons/python.svg",
+      href: "https://www.python.org/",
+    },
     {
       name: "SQL",
       url: "/icons/sql.svg",
       href: "https://www.w3schools.com/sql/default.asp",
     },
     {
-      name: "ML / NLP",
+      name: "Machine Learning",
       url: "/icons/ai.svg",
       href: "https://en.wikipedia.org/wiki/Natural_language_processing",
     },
@@ -140,9 +138,8 @@ export const SkillsComponent = () => {
 
   const additionalSkills = [
     t("expertise.softSkills.teamMember"),
-    t("expertise.softSkills.client"),
     t("expertise.softSkills.challenged"),
-    t("expertise.softSkills.friendly"),
+    t("expertise.softSkills.client"),
     t("expertise.softSkills.curious"),
   ];
 
@@ -167,14 +164,14 @@ export const SkillsComponent = () => {
         <p className="w-full  max-md:max-w-full lg:text-xl md:text-lg sm:text-md text-xl text-white py-2 text-left mb-4">
           {t("expertise.mainSkills")}
         </p>
-        <div
+        <ul
           className={
             "p-4 grid xs:grid-cols-4 xs:grid-rows-2 sm:grid-cols-4 sm:grid-rows-2 md:grid-cols-8 md:grid-rows-1 gap-4"
           }
         >
           {technicalSkills.map((skill) => (
-            <div
-              key={generateUniqueIndex()}
+            <li
+              key={`${skill?.name}-${generateUniqueIndex()}`}
               className={
                 "grid space-y-2 justify-center text-center items-center justify-items-center"
               }
@@ -196,9 +193,9 @@ export const SkillsComponent = () => {
               <p className="text-white text-center sm:text-xs md:text-sm lg:text-md flex items-center">
                 {skill.name}
               </p>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       <section className="grid space-y-5 justify-between  self-center mt-12 w-full text-4xl text-white max-md:flex-wrap max-w-full">
@@ -206,10 +203,7 @@ export const SkillsComponent = () => {
           {t("expertise.softSkills.title")}
         </p>
 
-        <ul
-          key={generateUniqueIndex()}
-          className="grid lg:grid-cols-5 lg:grid-rows-1 md:grid-cols-5 md:grid-rows-1 sm:grid-cols-3 sm:grid-rows-2 justify-center gap-2"
-        >
+        <ul className="grid lg:grid-cols-5 lg:grid-rows-1 md:grid-cols-5 md:grid-rows-1 sm:grid-cols-3 sm:grid-rows-2 justify-center gap-2">
           {additionalSkills.map((skill, skillIndex) => (
             <SoftSkill key={skillIndex} skill={skill} />
           ))}
@@ -246,7 +240,7 @@ export const SkillsComponent = () => {
               aria-label={"Open website"}
               href="https://www.ubi.pt/"
               title={"Open website"}
-              className="rounded-lg p-2 border-[1px] lg:text-lg md:text-sm sm:text-xs text-md  py-2 pl-1 text-center text-gray-300 flex-auto  max-md:max-w-full"
+              className="rounded-lg p-2 border-[1px] lg:text-lg md:text-sm sm:text-xs text-md  py-2 pl-1 text-center text-neutral-800 bg-white flex-auto  max-md:max-w-full"
             >
               Universidade da Beira Interior
             </a>

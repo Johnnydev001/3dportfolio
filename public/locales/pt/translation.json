@@ -32,18 +32,30 @@
   },
   "experience": {
     "title": "Experiência",
-    "diconium": "Desenvolvimento full-stack de aplicações web para clientes nas áreas de assistência médica, e-commerce e automóveis. Criação e authoring de componentes web, APIs de backend, DevOps, state management, unit e integration testing, HTML semântico, modelagem 3D. Desenvolvi um projeto 3D interno do zero. Aprendi alemão. Escrevi documentação técnica e artigos.",
-    "capgemini": "Desenvolvimento full-stack (frontend, backend e mobile) para projetos internos e de clientes nas áreas de assistência médica e telecomunicações. Criação de micro-serviços, micro-frontends, styling reutilizável, gestão de estado com Redux. Aprendizagem certificada de francês.",
+    "diconium": "Trabalhei como programador full-stack nas áreas da saúde, comércio eletrónico, automotive e gestão interna. Desenvolvi micro-frontends de alto desempenho utilizando web components, gestão de conteúdo, internacionalização e gestão de estado. Proporcionei melhorias em termos de semântica, acessibilidade e testes unitários, de integração e E2E. Trabalhei em APIs de backend utilizando tecnologias de ponta. Criei pipelines de CI/CD para implementar serviços, dados e infraestrutura na cloud. Geri a otimização de recursos na cloud, redução de custos e migração para novos ambientes. Prestei suporte de on-call durante e fora do horário de trabalho. Liderei um projeto de investigação frontend em 3D. Desenvolvi uma plataforma de e-commerce completa para o setor da saúde. Aprendi Alemão. Escrevi documentação técnica e artigos.",
+    "capgemini": "Trabalhei como programador full-stack nas áreas da saúde e telecomunicações. Desenvolvi micro-serviços de alto desempenho, criei estilos reutilizáveis, geri o estado da aplicação e construí funcionalidades e melhorias para plataformas móveis. Melhorei a qualidade do código. Aprendi Francês.",
     "present": "Presente"
   },
   "projects": {
     "title": "Projetos",
+    "romeu": {
+      "title": "Romeu Januário - Massagista Profissional e Terapeuta Manual",
+      "subTitle": "Step into the world of Romeu Januário and his massage therapy techniques, showcasing a commitment to alleviating discomfort, restoring function, and enhancing quality of life. Built with React, Typescript, Tailwind CSS. Hosted on Netlify and managed with Google Analytics."
+    },
+    "marina": {
+      "title": "Marina Araújo - Fisioterapia e Osteopatia",
+      "subTitle": "The goal of this project was to present Marina Araújo to the world, as the great physiotherapist and ostheopathy expert she is. Designed with Wix Editor. Built with React, Typescript, Tailwind CSS. Hosted on Netlify and managed with Google Analytics."
+    },
+    "yee": {
+      "title": "Dr. André Yee - Especialista em Medicina Física e de Reabilitação",
+      "subTitle": "A modern single page web application that provides insight about Dr. André Yee's as a professional in the areas of Physical Medicine & Rehabilitation | Sports Medicine | Aesthetic Medicine.\nThe website offers a responsive interface that showcases Dr André Yee's mission, expertise, achievements, testimonials and an intuitive contact form.\nSome points taken into consideration were: clean design, responsiveness, performance, SEO and accessability. It was accomplished with React, Tailwind CSS, Netlify, Figma, Google Analytics / Business / Search Console."
+    },
     "pon": {
-      "title": "Portfólio Web Profissional para cliente",
+      "title": "Dr. Jorge Pon - Portfólio Web Profissional",
       "subTitle": "Idealizou-se e desenvolveu-se um portfólio web profissional, para um médico ortopedista de forma a apresentar a sua experiência e fornecer uma maneira para os clientes o contactarem e marcarem consultas. Obtiveram-se ótimas pontuações nos relatórios do Lighthouse. Traduzido com react-i18next. Design com Figma."
     },
     "cmasroc": {
-      "title": "Aplicação de gestão para cliente",
+      "title": "CMASROC - Aplicação de gestão interna",
       "subTitle": "Desenvolveu-se código back-end e front-end para uma aplicação web interna de um cliente para gestão de clientes, funcionários e controle de tempo. Implementou-se uma solução monorepo com micro-frontends, micro-serviços, autenticação com NextAuth, conteúdo renderizado no servidor, Redux para gestão de estado."
     },
     "portfolioOld": {
@@ -60,11 +72,10 @@
     "mainSkills": "Principais capacidades técnicas:",
     "softSkills": {
       "title": "Principais capacidades interpessoais:",
-      "teamMember": "Membro de equipa",
-      "client": "Foco no cliente",
-      "challenged": "Auto-desafiado",
-      "friendly": "Amigável",
-      "curious": "Curioso"
+      "teamMember": "Membro de equipa amigável",
+      "client": "Focado no cliente",
+      "challenged": "Autodidata",
+      "curious": "Extremamente curioso"
     },
     "languages": {
       "title": "Linguagens",
@@ -102,6 +113,7 @@
   "navbar": {
     "about": "Sobre",
     "experience": "Experiência",
+    "projects": "Projetos",
     "english": "EN",
     "portuguese": "PT",
     "contact": "Contactar"

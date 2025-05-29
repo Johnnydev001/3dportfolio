@@ -391,7 +391,7 @@ export function OfficeComponent({
                 renderTooltip(
                   t("world.socialMedia"),
                   " text-xs",
-                  "raycast",
+                  false,
                   [0, -0.7, 1],
                   [1, 1.5, 0.5],
                   [-Math.PI / 2, 0.001, Math.PI],
@@ -496,7 +496,7 @@ export function OfficeComponent({
                   ? t("world.closeLaptop")
                   : t("world.openLaptop"),
                 "text-md",
-                "raycast",
+                false,
                 [0.05, 2.1, -2.3],
                 [0.04, 0.03, 0.03],
                 [0, 0, 0],
@@ -797,7 +797,7 @@ export function OfficeComponent({
             renderTooltip(
               t("world.personalDetails.title"),
               " text-xs",
-              "raycast",
+              false,
               [0, 0.23, -1.1],
               [1, 0.15, 0.5],
               [0, 0, 0],

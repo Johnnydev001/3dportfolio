@@ -11,11 +11,11 @@ function generateRandomUniqueId(length = 8) {
       Math.floor(Math.random() * characters.length),
     );
   }
-  return randomId + "_" + Date.now(); // Adding a timestamp to ensure uniqueness
+  return randomId + "_" + Date.now();
 }
 const TextSection = memo(({ title, description, skills, date }) => {
   return (
-    <div className="mt-12 max-md:mt-10 max-md:max-w-full">
+    <li key={title} className="mt-12 max-md:mt-10 max-md:max-w-full">
       <h2 className="lg:text-2xl md:text-xl sm:text-lg text-lg text-[#ffbd59] py-2 uppercase text-left">
         {title}
       </h2>
@@ -23,10 +23,10 @@ const TextSection = memo(({ title, description, skills, date }) => {
         {description}
       </h3>
       {skills}
-      <h3 className="lg:text-lg md:text-lg sm:text-md text-lg text-gray-400 py-2 text-left font-medium max-md:max-w-full">
+      <p className="lg:text-lg md:text-lg sm:text-md text-lg text-gray-400 py-2 text-left font-medium max-md:max-w-full">
         {date}
-      </h3>
-    </div>
+      </p>
+    </li>
   );
 });
 
@@ -44,8 +44,14 @@ export const CompaniesComponent = () => {
           </p>
         )),
       skills: (
-        <ul className="sm:grid sm:grid-rows-3 sm:grid-cols-[50px_50px_50px_50px_50px] md:flex lg:flex gap-2 items-center text-xs justify-left align-center py-4 ">
-          <li className="p-1 hover:scale-125 duration-300">
+        <ul
+          role={"list"}
+          className="sm:grid sm:grid-rows-3 sm:grid-cols-[50px_50px_50px_50px_50px] md:flex lg:flex gap-2 items-center text-xs justify-left align-center py-4 "
+        >
+          <li
+            key={"react-diconium"}
+            className="p-1 hover:scale-125 duration-300"
+          >
             <a href={"https://reactjs.org/"}>
               <img
                 aria-label={"React"}
@@ -57,7 +63,55 @@ export const CompaniesComponent = () => {
               />
             </a>
           </li>
-          <li className="p-1 hover:scale-125 duration-300">
+          <li
+            key={"nextjs-diconium"}
+            className="p-1 hover:scale-125 duration-300"
+          >
+            <a href={"https://nextjs.org/"}>
+              <img
+                aria-label={"NextJS"}
+                title={"NextJS"}
+                className={"w-6"}
+                src={"/icons/next.svg"}
+                loading={"lazy"}
+                alt={"NextJS"}
+              />
+            </a>
+          </li>
+          <li
+            key={"typescript-diconium"}
+            className="p-1 hover:scale-125 duration-300"
+          >
+            <a href={"https://reactjs.org/"}>
+              <img
+                aria-label={"Typescript"}
+                title={"Typescript"}
+                className={"w-6"}
+                src={"/icons/typescript.svg"}
+                loading={"lazy"}
+                alt={"Typescript"}
+              />
+            </a>
+          </li>
+          <li
+            key={"nodejs-diconium"}
+            className="p-1 hover:scale-125 duration-300"
+          >
+            <a href={"https://nodejs.org/en"}>
+              <img
+                aria-label={"Node JS"}
+                title={"Node JS"}
+                className={"w-6"}
+                src={"/icons/nodejs.svg"}
+                loading={"lazy"}
+                alt={"Node JS"}
+              />
+            </a>
+          </li>
+          <li
+            key={"angular-diconium"}
+            className="p-1 hover:scale-125 duration-300"
+          >
             <a href={"https://angular.io/"}>
               <img
                 aria-label={"Angular"}
@@ -69,7 +123,7 @@ export const CompaniesComponent = () => {
               />
             </a>
           </li>
-          <li className="p-1 hover:scale-125 duration-300">
+          <li key={"aem-diconium"} className="p-1 hover:scale-125 duration-300">
             <a href={"https://www.adobe.com/experience-manager/"}>
               <img
                 aria-label={"AEM"}
@@ -81,7 +135,40 @@ export const CompaniesComponent = () => {
               />
             </a>
           </li>
-          <li className="p-1 hover:scale-125 duration-300">
+          <li
+            key={"azure-diconium"}
+            className="p-1 hover:scale-125 duration-300"
+          >
+            <a href={"https://azure.microsoft.com/en-us/"}>
+              <img
+                aria-label={"Azure"}
+                title={"Azure"}
+                className={"w-6"}
+                src={"/icons/azure.svg"}
+                loading={"lazy"}
+                alt={"Azure"}
+              />
+            </a>
+          </li>
+          <li
+            key={"docker-diconium"}
+            className="p-1 hover:scale-125 duration-300"
+          >
+            <a href={"https://docker.com/"}>
+              <img
+                aria-label={"Docker"}
+                title={"Docker"}
+                className={"w-6"}
+                src={"/icons/docker.svg"}
+                loading={"lazy"}
+                alt={"Docker"}
+              />
+            </a>
+          </li>
+          <li
+            key={"dotnet-diconium"}
+            className="p-1 hover:scale-125 duration-300"
+          >
             <a href={"https://dotnet.microsoft.com/en-us/"}>
               <img
                 aria-label={"Dotnet C#"}
@@ -93,11 +180,11 @@ export const CompaniesComponent = () => {
               />
             </a>
           </li>
-          <li className="p-1 hover:scale-125 duration-300">
+          <li key={"sql-diconium"} className="p-1 hover:scale-125 duration-300">
             <a href={"https://www.w3schools.com/sql/default.asp"}>
               <img
                 aria-label={"SQL"}
-                title={"Dotnet C#"}
+                title={"SQL"}
                 className={"w-6"}
                 src={"/icons/sql.svg"}
                 loading={"lazy"}
@@ -105,7 +192,10 @@ export const CompaniesComponent = () => {
               />
             </a>
           </li>
-          <li className="p-1 hover:scale-125 duration-300">
+          <li
+            key={"redux-diconium"}
+            className="p-1 hover:scale-125 duration-300"
+          >
             <a href={"https://redux.js.org/"}>
               <img
                 aria-label={"Redux"}
@@ -118,7 +208,10 @@ export const CompaniesComponent = () => {
             </a>
           </li>
 
-          <li className="p-1 hover:scale-125 duration-300">
+          <li
+            key={"java-diconium"}
+            className="p-1 hover:scale-125 duration-300"
+          >
             <a href={"https://www.java.com/"}>
               <img
                 aria-label={"Java"}
@@ -130,7 +223,10 @@ export const CompaniesComponent = () => {
               />
             </a>
           </li>
-          <li className="p-1 hover:scale-125 duration-300">
+          <li
+            key={"threejs-diconium"}
+            className="p-1 hover:scale-125 duration-300"
+          >
             <a href={"https://threejs.org/"}>
               <img
                 aria-label={"Three JS"}
@@ -142,7 +238,10 @@ export const CompaniesComponent = () => {
               />
             </a>
           </li>
-          <li className="p-1 hover:scale-125 duration-300">
+          <li
+            key={"blender-diconium"}
+            className="p-1 hover:scale-125 duration-300"
+          >
             <a href={"https://www.blender.org/"}>
               <img
                 aria-label={"Blender"}
@@ -154,43 +253,10 @@ export const CompaniesComponent = () => {
               />
             </a>
           </li>
-          <li className="p-1 hover:scale-125 duration-300">
-            <a href={"https://kotlinlang.org/"}>
-              <img
-                aria-label={"Kotlin"}
-                title={"Kotlin"}
-                className={"w-6"}
-                src={"/icons/kotlin.svg"}
-                loading={"lazy"}
-                alt={"Kotlin"}
-              />
-            </a>
-          </li>
-          <li className="p-1 hover:scale-125 duration-300">
-            <a href={"https://azure.microsoft.com/en-us/"}>
-              <img
-                aria-label={"Azure"}
-                title={"Azure"}
-                className={"w-6"}
-                src={"/icons/azure.svg"}
-                loading={"lazy"}
-                alt={"Azure"}
-              />
-            </a>
-          </li>
-          <li className="p-1 hover:scale-125 duration-300">
-            <a href={"https://docker.com/"}>
-              <img
-                aria-label={"Docker"}
-                title={"Docker"}
-                className={"w-6"}
-                src={"/icons/docker.svg"}
-                loading={"lazy"}
-                alt={"Docker"}
-              />
-            </a>
-          </li>
-          <li className="p-1 hover:scale-125 duration-300">
+          <li
+            key={"scss-diconium"}
+            className="p-1 hover:scale-125 duration-300"
+          >
             <a href={"https://sass-lang.com/"}>
               <img
                 aria-label={"SCSS"}
@@ -199,18 +265,6 @@ export const CompaniesComponent = () => {
                 src={"/icons/scss.svg"}
                 loading={"lazy"}
                 alt={"SCSS"}
-              />
-            </a>
-          </li>
-          <li className="p-1 hover:scale-125 duration-300">
-            <a href={"https://www.atlassian.com/software/jira"}>
-              <img
-                aria-label={"Jira"}
-                title={"Jira"}
-                className={"w-6"}
-                src={"/icons/jira.svg"}
-                loading={"lazy"}
-                alt={"Jira"}
               />
             </a>
           </li>
@@ -228,8 +282,14 @@ export const CompaniesComponent = () => {
           </p>
         )),
       skills: (
-        <ul className="sm:grid sm:grid-rows-1 sm:grid-cols-[50px_50px_50px_50px_50px] md:flex lg:flex gap-2 items-center text-xs justify-left align-center py-4 ">
-          <li className="p-1 hover:scale-125 duration-300">
+        <ul
+          role={"list"}
+          className="sm:grid sm:grid-rows-1 sm:grid-cols-[50px_50px_50px_50px_50px] md:flex lg:flex gap-2 items-center text-xs justify-left align-center py-4 "
+        >
+          <li
+            key={"angular-capgemini"}
+            className="p-1 hover:scale-125 duration-300"
+          >
             <a href={"https://angular.io/"}>
               <img
                 aria-label={"Angular"}
@@ -241,7 +301,40 @@ export const CompaniesComponent = () => {
               />
             </a>
           </li>
-          <li className="p-1 hover:scale-125 duration-300">
+          <li
+            key={"typescript-capgemini"}
+            className="p-1 hover:scale-125 duration-300"
+          >
+            <a href={"https://reactjs.org/"}>
+              <img
+                aria-label={"Typescript"}
+                title={"Typescript"}
+                className={"w-6"}
+                src={"/icons/typescript.svg"}
+                loading={"lazy"}
+                alt={"Typescript"}
+              />
+            </a>
+          </li>
+          <li
+            key={"redux-capgemini"}
+            className="p-1 hover:scale-125 duration-300"
+          >
+            <a href={"https://redux.js.org/"}>
+              <img
+                aria-label={"Redux"}
+                title={"Redux"}
+                className={"w-6"}
+                src={"/icons/redux.svg"}
+                loading={"lazy"}
+                alt={"Redux"}
+              />
+            </a>
+          </li>
+          <li
+            key={"swift-capgemini"}
+            className="p-1 hover:scale-125 duration-300"
+          >
             <a href={"https://www.swift.org/"}>
               <img
                 aria-label={"Swift"}
@@ -253,20 +346,25 @@ export const CompaniesComponent = () => {
               />
             </a>
           </li>
-
-          <li className="p-1 hover:scale-125 duration-300">
-            <a href={"https://www.adonisjs.com/"}>
+          <li
+            key={"nodejs-capgemini"}
+            className="p-1 hover:scale-125 duration-300"
+          >
+            <a href={"https://nodejs.org/en"}>
               <img
-                aria-label={"Adonis JS"}
-                title={"Adonis JS"}
+                aria-label={"Node JS"}
+                title={"Node JS"}
                 className={"w-6"}
-                src={"/icons/adonis.svg"}
+                src={"/icons/nodejs.svg"}
                 loading={"lazy"}
-                alt={"Adonis JS"}
+                alt={"Node JS"}
               />
             </a>
           </li>
-          <li className="p-1 hover:scale-125 duration-300">
+          <li
+            key={"sql-capgemini"}
+            className="p-1 hover:scale-125 duration-300"
+          >
             <a href={"https://www.w3schools.com/sql/default.asp"}>
               <img
                 aria-label={"SQL"}
@@ -278,7 +376,10 @@ export const CompaniesComponent = () => {
               />
             </a>
           </li>
-          <li className="p-1 hover:scale-125 duration-300">
+          <li
+            key={"java-capgemini"}
+            className="p-1 hover:scale-125 duration-300"
+          >
             <a href={"https://www.java.com/"}>
               <img
                 aria-label={"Java"}
@@ -290,7 +391,10 @@ export const CompaniesComponent = () => {
               />
             </a>
           </li>
-          <li className="p-1 hover:scale-125 duration-300">
+          <li
+            key={"scss-capgemini"}
+            className="p-1 hover:scale-125 duration-300"
+          >
             <a href={"https://sass-lang.com/"}>
               <img
                 aria-label={"SCSS"}
@@ -299,18 +403,6 @@ export const CompaniesComponent = () => {
                 src={"/icons/scss.svg"}
                 loading={"lazy"}
                 alt={"SCSS"}
-              />
-            </a>
-          </li>
-          <li className="p-1 hover:scale-125 duration-300">
-            <a href={"https://www.atlassian.com/software/jira"}>
-              <img
-                aria-label={"Jira"}
-                title={"Jira"}
-                className={"w-6"}
-                src={"/icons/jira.svg"}
-                loading={"lazy"}
-                alt={"Jira"}
               />
             </a>
           </li>
@@ -328,7 +420,10 @@ export const CompaniesComponent = () => {
         alt="Dots"
         className=" align-top aspect-auto w-[35px] sm:hidden md:block"
       />
-      <div className="flex flex-col flex-1 px-5 pb-2 max-md:max-w-full">
+      <ul
+        className="flex flex-col flex-1 px-5 pb-2 max-md:max-w-full"
+        aria-label={"Company experience"}
+      >
         {sections.map((section, index) => (
           <TextSection
             key={index}
@@ -338,7 +433,7 @@ export const CompaniesComponent = () => {
             date={section.date}
           />
         ))}
-      </div>
+      </ul>
     </article>
   );
 };

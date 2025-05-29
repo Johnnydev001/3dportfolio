@@ -22,11 +22,10 @@ export const WebsiteComponent = ({ state }) => {
         <ExperienceComponent />
 
         <ProjectsComponent />
-        <hr className={" h-[0.5px] mx-auto  bg-gray-100 border-0 rounded "} />
 
         <ExpertiseComponent />
       </main>
-      <footer className={"bg-slate-900 border-t-[0.25px] pt-8"}>
+      <footer className={"bg-blue-950/80 brightness-110 pt-8"}>
         <FooterComponent isWebsite={true} />
       </footer>
     </>
