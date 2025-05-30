@@ -40,9 +40,9 @@ const LanguageBar = memo(({ level }) => {
   );
 });
 
-const SoftSkill = memo(({ skill }) => (
+const SoftSkill = memo(({ key, skill }) => (
   <li
-    key={skill?.name}
+    key={key}
     className="lg:text-lg md:text-lg sm:text-md p-2 border-[1px] text-lg items-center align-center text-center justify-center flex bg-white text-neutral-900 rounded-lg"
   >
     {skill}
@@ -135,6 +135,11 @@ export const SkillsComponent = () => {
       level: t("expertise.languages.german.level"),
     },
   ];
+  const certifications = [
+    "Azure Fundamentals",
+    "Contentstack Implementation certification",
+    "ThreeJS journey",
+  ];
 
   const additionalSkills = [
     t("expertise.softSkills.teamMember"),
@@ -200,12 +205,29 @@ export const SkillsComponent = () => {
 
       <section className="grid space-y-5 justify-between  self-center mt-12 w-full text-4xl text-white max-md:flex-wrap max-w-full">
         <p className="w-full  max-md:max-w-full lg:text-xl md:text-lg sm:text-md text-xl text-white py-2 text-left mb-4">
+          {t("expertise.certifications")}
+        </p>
+
+        <ul className="grid lg:grid-cols-5 lg:grid-rows-1 md:grid-cols-5 md:grid-rows-1 sm:grid-cols-3 sm:grid-rows-2 justify-center gap-2">
+          {certifications.map((skill, skillIndex) => (
+            <li
+              key={skill + "-" + skillIndex}
+              className="lg:text-lg md:text-lg sm:text-md p-2 border-[1px] text-lg items-center align-center text-center justify-center flex bg-white text-neutral-900 rounded-lg"
+            >
+              {skill}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="grid space-y-5 justify-between  self-center mt-12 w-full text-4xl text-white max-md:flex-wrap max-w-full">
+        <p className="w-full  max-md:max-w-full lg:text-xl md:text-lg sm:text-md text-xl text-white py-2 text-left mb-4">
           {t("expertise.softSkills.title")}
         </p>
 
         <ul className="grid lg:grid-cols-5 lg:grid-rows-1 md:grid-cols-5 md:grid-rows-1 sm:grid-cols-3 sm:grid-rows-2 justify-center gap-2">
           {additionalSkills.map((skill, skillIndex) => (
-            <SoftSkill key={skillIndex} skill={skill} />
+            <SoftSkill key={skill + "-" + skillIndex} skill={skill} />
           ))}
         </ul>
       </section>

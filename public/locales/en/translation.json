@@ -66,6 +66,7 @@
   "expertise": {
     "title": "Expertise",
     "mainSkills": "Main technical skills:",
+    "certifications": "Certifications",
     "softSkills": {
       "title": "Main soft skills:",
       "teamMember": "Friendly team member",

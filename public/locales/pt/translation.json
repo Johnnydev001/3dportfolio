@@ -67,6 +67,7 @@
   "expertise": {
     "title": "Especialidade",
     "mainSkills": "Principais capacidades técnicas:",
+    "certifications": "Certificações",
     "softSkills": {
       "title": "Principais capacidades interpessoais:",
       "teamMember": "Membro de equipa amigável",

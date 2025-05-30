@@ -63,7 +63,7 @@ export const WrapperComponent = () => {
       >
         <div
           className={
-            "grid items-center justify-center justify-items-center px-5"
+            "grid items-center justify-center justify-items-center px-5 pb-16"
           }
         >
           <a
@@ -72,7 +72,11 @@ export const WrapperComponent = () => {
             title={"Logo"}
             aria-label={"Logo"}
           >
-            <img src={"/imgs/logoWhite.svg"} alt={"João Saraiva's logo"} />
+            <img
+              src={"/imgs/logoWhite.svg"}
+              alt={"João Saraiva's logo"}
+              className={"aspect-square object-cover"}
+            />
           </a>
           <div className={"grid xs:space-y-1 space-y-1 text-center"}>
             <h3 className={"xs:text-md sm:text-lg md:text-2xl lg:text-3xl"}>
@@ -80,7 +84,7 @@ export const WrapperComponent = () => {
             </h3>
             <div
               className={
-                "items-center grid grid-rows-[0.5fr_0.75fr] space-y-1 self-center justify-center text-center"
+                "items-center flex space-y-1 self-center justify-center text-center"
               }
             >
               <section>
@@ -136,7 +140,7 @@ export const WrapperComponent = () => {
       ) : (
         <section
           className={
-            "absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 portrait:pt-0  sm:landscape:pt-24 md:landscape:pt-0 lg:landscape:pt-0"
+            "bg-blue-950/50 border-[0.25px] border-solid border-gray-500 shadow-2xl rounded-2xl backdrop-blur-2xl absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 portrait:pt-0  sm:landscape:pt-24 md:landscape:pt-0 lg:landscape:pt-0"
           }
         >
           {renderIntroSection()}
