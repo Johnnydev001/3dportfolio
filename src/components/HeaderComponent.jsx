@@ -6,7 +6,7 @@ export const HeaderComponent = ({
 }) => {
   return (
     <header
-      className={`xs:text-xs sm:text-sm md:text-md lg:text-lg top-0 max-w-full z-[100000001] fixed w-full max-h-full items-center justify-center flex  ${isWebsite ? "shadow-md bg-blue-950 brightness-105 backdrop-blur-lg" : "bg-transparent"} `}
+      className={`xs:text-xs sm:text-sm md:text-md lg:text-lg top-0 max-w-full z-[100000001] fixed w-full max-h-full items-center justify-center flex  ${isWebsite ? "shadow-md bg-[#3233dd] brightness-105 backdrop-blur-lg" : "bg-transparent"} `}
     >
       <NavbarComponent
         isNightModeToggled={isNightModeToggled}

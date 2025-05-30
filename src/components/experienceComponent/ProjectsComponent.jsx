@@ -201,9 +201,14 @@ export default function ProjectsComponent() {
                 <h5 className="text-white lg:text-2xl md:text-xl sm:text-lg text-lg font-normal">
                   {elem?.heading}
                 </h5>
-                <p className="text-neutral-300 lg:text-lg md:text-lg sm:text-lg xs:text-md text-md font-thin">
-                  {elem?.paragraph?.join(". ")}
-                </p>
+                <ul className={"grid space-y-2 last:bg-red-600"}>
+                  {elem?.paragraph.map((paragraph) => (
+                    <li key={paragraph} className="text-neutral-300">
+                      {paragraph}
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-neutral-300 lg:text-lg md:text-lg sm:text-lg xs:text-md text-md font-thin"></p>
 
                 <ul className="flex gap-2 items-center text-xs justify-center content-center mt-2 space-x-2">
                   {elem?.skills?.map((skill) => (

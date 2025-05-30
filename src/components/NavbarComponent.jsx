@@ -182,6 +182,20 @@ export const NavbarComponent = ({
                 {t("navbar.projects")}
               </Link>
             </li>
+
+            <li
+              key={"expertise-website"}
+              className=" uppercase hover:border-b-2 hover:border-[#ffbd59]  font-normal "
+            >
+              <Link
+                to={"expertise"}
+                title={t("navbar.expertise")}
+                activeClass="active"
+                onClick={(event) => handleClick(event, "toggleExpertiseClick")}
+              >
+                {t("navbar.expertise")}
+              </Link>
+            </li>
           </>
         )}
 
@@ -309,6 +323,19 @@ export const NavbarComponent = ({
                 onClick={(event) => handleClick(event, "toggleProjectsClick")}
               >
                 {t("navbar.projects")}
+              </Link>
+            </li>
+            <li
+              key={"expertise-website"}
+              className=" uppercase hover:border-b-2 hover:border-[#ffbd59]  font-normal text-center sm:text-md md:text-lg lg:text-xl"
+            >
+              <Link
+                to={"expertise"}
+                title={t("navbar.expertise")}
+                activeClass="active"
+                onClick={(event) => handleClick(event, "toggleExpertiseClick")}
+              >
+                {t("navbar.expertise")}
               </Link>
             </li>
           </>

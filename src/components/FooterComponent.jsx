@@ -77,7 +77,7 @@ export const FooterComponent = ({ isWebsite = false }) => {
         >
           {displayInformationDialog && (
             <aside
-              className={`${enableBlur ? "opacity-0 blur-[15px] animate-blur" : ""} text-center backdrop-blur-xl bg-/80 fixed bottom-14 right-4 sm:right-10 md:right-6 lg:right-2 grid gap-y-2 items-center justify-center border-[1px] xs:p-2 sm:p-2 md:p-3 lg:p-4 rounded-md text-black sm:max-w-[15rem] md:max-w-[15rem] lg:max-w-[22rem] sm:text-sm md:text-md`}
+              className={`${enableBlur ? "opacity-0 blur-[15px] animate-blur" : ""} bg-white text-center backdrop-blur-xl bg-/80 fixed bottom-14 right-4 sm:right-10 md:right-6 lg:right-2 grid gap-y-2 items-center justify-center border-[1px] xs:p-2 sm:p-2 md:p-3 lg:p-4 rounded-md text-black sm:max-w-[15rem] md:max-w-[15rem] lg:max-w-[22rem] sm:text-sm md:text-md`}
             >
               <h3
                 className={
