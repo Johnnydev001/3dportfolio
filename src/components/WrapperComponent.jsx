@@ -67,18 +67,14 @@ export const WrapperComponent = () => {
           }
         >
           <a
-            className={"max-w-[20rem]"}
+            className={"max-w-[15rem]"}
             href={"/"}
             title={"Logo"}
             aria-label={"Logo"}
           >
             <img src={"/imgs/logoWhite.svg"} alt={"João Saraiva's logo"} />
           </a>
-          <div
-            className={
-              "grid xs:space-y-1 sm:space-y-1 md:space-y-2 lg:space-y-3 text-center"
-            }
-          >
+          <div className={"grid xs:space-y-1 space-y-1 text-center"}>
             <h3 className={"xs:text-md sm:text-lg md:text-2xl lg:text-3xl"}>
               {t("intro.title")}
             </h3>
@@ -87,7 +83,7 @@ export const WrapperComponent = () => {
                 "items-center grid grid-rows-[0.5fr_0.75fr] space-y-1 self-center justify-center text-center"
               }
             >
-              <div>
+              <section>
                 <h3
                   className={
                     "xs:text-sm sm:text-md md:text-lg lg:text-xl mt-2 text-center font-thin text-neutral-300"
@@ -123,7 +119,7 @@ export const WrapperComponent = () => {
                     {t("intro.webpage")}
                   </button>
                 </div>
-              </div>
+              </section>
             </div>
           </div>
         </div>
