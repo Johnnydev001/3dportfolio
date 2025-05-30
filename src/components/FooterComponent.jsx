@@ -81,31 +81,32 @@ export const FooterComponent = ({ isWebsite = false }) => {
             >
               <h3
                 className={
-                  "xs:text-xs sm:text-sm md:text-md lg:text-lg font-bold"
+                  "xs:text-sm sm:text-md md:text-lg lg:text-xl font-bold"
                 }
               >
                 {t("world.informationDialog.title")}
               </h3>
 
-              <h4
+              <p
                 className={
-                  "xs:text-xs sm:text-sm md:text-md lg:text-md font-thin"
+                  "xs:text-sm sm:text-sm md:text-md lg:text-md font-normal"
                 }
               >
                 {t("world.informationDialog.subTitle")}
-              </h4>
+              </p>
 
-              <h5
+              <ul
+                role={"list"}
                 className={
-                  "font-thin xs:text-xs sm:text-xs md:text-xs lg:text-sm  text-[#004aad] max-w-full justify-self-center text-center grid space-y-1"
+                  "font-thin xs:text-xs sm:text-xs md:text-xs lg:text-sm  text-neutral-600 max-w-full justify-self-center text-center grid space-y-1"
                 }
               >
                 {t("world.informationDialog.description")
                   .split(".")
                   .map((element, key) => (
-                    <p key={key}>{element}</p>
+                    <p key={element + key}>{element}</p>
                   ))}
-              </h5>
+              </ul>
             </aside>
           )}
           <QuestionIcon />

@@ -5,13 +5,10 @@
     "close": "Close"
   },
   "intro": {
-    "title": "Welcome to my web portfolio.",
-    "subTitle": "Please, choose an option:",
+    "title": "Welcome!",
+    "subTitle": "Pick an option:",
     "world": "3D World",
-    "webpage": "Web page",
-    "information": "Information",
-    "buttons_1": "The first button displays an environment where the user can navigate and interact with several objects. It requires more GPU usage and it is better viewed in larger screens.",
-    "buttons_2": "The second button displays a regular responsive web page."
+    "webpage": "Web page"
   },
   "hero": {
     "title": "Hello, I am",
@@ -26,7 +23,7 @@
     "title": "About me",
     "description_1": "I'm a software developer, living in the beautiful country side of Portugal.",
     "description_2": "I've started my career as a backend developer, but I've been specializing in full-stack development.",
-    "description_3": "I'm passionated about what I do, always looking for new challenges and learning opportunities. I love to work in a collaborative environment.",
+    "description_3": "I'm passionate about what I do, always looking for new challenges and learning opportunities. I love to work in a collaborative environment.",
     "description_4": "Beyond work, I'm a music enthusiast and advocate for a balanced, healthy lifestyle. I love to travel and meet new cultures. I do my best to enjoy life as much as possible."
   },
   "experience": {
@@ -47,15 +44,15 @@
     },
     "yee": {
       "title": "Dr. André Yee - Specialist in Physical Medicine and Rehabilitation",
-      "subTitle": "A modern single page web application that provides insight about Dr. André Yee's as a professional in the areas of Physical Medicine & Rehabilitation | Sports Medicine | Aesthetic Medicine.\nThe website offers a responsive interface that showcases Dr André Yee's mission, expertise, achievements, testimonials and an intuitive contact form.\nSome points taken into consideration were: clean design, responsiveness, performance, SEO and accessability. It was accomplished with React, Tailwind CSS, Netlify, Figma, Google Analytics / Business / Search Console."
+      "subTitle": "A modern single page web application that provides insight about Dr. André Yee's as a professional in the areas of physical medicine & rehabilitation, sports medicine, aesthetic medicine. The website offers a responsive interface that showcases Dr André Yee's mission, expertise, achievements, testimonials and an intuitive contact form. Some points taken into consideration were: clean design, responsiveness, performance, SEO and accessability. It was accomplished with React, Tailwind CSS, Netlify, Figma, Google Analytics / Business / Search Console."
     },
     "pon": {
-      "title": "Dr. Jorge Ponte - Professional web portfolio",
-      "subTitle": "Designed and developed a progressive web app portfolio, for an orthopedic doctor to present his expertise and provide a way for clients to contact him and arrange appointments. Obtained great Lighthouse scores. Translated with react-i18next. Design with Figma."
+      "title": "Dr. Jorge Pon - Professional web portfolio",
+      "subTitle": "Designed and developed a progressive web app portfolio, for an orthopedic doctor to present his expertise and provide a way for clients to contact him and arrange appointments. Managed with React, Tailwind and Netlify."
     },
     "cmasroc": {
-      "title": "CMASROC - Internal management web application",
-      "subTitle": "Developed both backend and frontend code for a client internal web application that manages customers, employees and time-tracking. Implemented a monorepo solution using micro-frontends, micro-services, role base authentication with NextAuth, server side rendered content and state management."
+      "title": "Local Company - Internal management application",
+      "subTitle": "Developed a client's internal web application for managing customers, employees and time-tracking. Implemented a monorepo using a micro-service architecture, role base authentication, server side rendered content and state management. Accomplished with NextJS, Redux, Tailwind CSS, AWS."
     },
     "portfolioOld": {
       "title": "PERSONAL WEB PORTFOLIO (OLD VERSION)",

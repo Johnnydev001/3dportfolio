@@ -199,7 +199,10 @@ export const NavbarComponent = ({
           </>
         )}
 
-        <li key={"contact"} className={`uppercase font-normal text-center`}>
+        <li
+          key={"contact"}
+          className={`uppercase hover:border-b-2 hover:border-[#ffbd59]  font-normal `}
+        >
           <a
             title="Send E-mail"
             aria-label={"Send E-mail"}
@@ -267,8 +270,8 @@ export const NavbarComponent = ({
         role={"navigation"}
         className={
           isSidebar
-            ? `h-screen text-white backdrop-blur-3xl bg-slate-700 items-center fixed left-0 top-0 w-full border-r border-r-gray-900 ease-in-out duration-500 z-10 flex flex-col space-y-20  text-center justify-center justify-items-center`
-            : "h-screen z-10  backdrop-blur-3xl bg-slate-700 grid  text-center justify-center justify-items-center top-0 w-full  items-center ease-in-out duration-500 fixed left-[-100%] "
+            ? `h-screen text-white backdrop-blur-3xl bg-slate-900 items-center fixed left-0 top-0 w-full border-r border-r-gray-900 ease-in-out duration-500 z-10 flex flex-col space-y-20  text-center justify-center justify-items-center`
+            : "h-screen z-10  backdrop-blur-3xl bg-slate-900 grid  text-center justify-center justify-items-center top-0 w-full  items-center ease-in-out duration-500 fixed left-[-100%] "
         }
       >
         <li key={"menu"} className="flex justify-items-center justify-center">
@@ -341,7 +344,10 @@ export const NavbarComponent = ({
           </>
         )}
 
-        <li key={"contact"} className={`uppercase font-normal text-center `}>
+        <li
+          key={"contact-website"}
+          className={`uppercase hover:border-b-2 hover:border-[#ffbd59]  font-normal text-center sm:text-md md:text-lg lg:text-xl`}
+        >
           <a
             title="Send E-mail"
             aria-label={"Send E-mail"}

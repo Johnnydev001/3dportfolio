@@ -1,8 +1,8 @@
 {
   "name": "João Saraiva",
   "short_name": "João Saraiva",
-  "theme_color": "#004aad",
-  "background_color": "#004aad",
+  "theme_color": "#0242c2",
+  "background_color": "#0242c2",
   "display": "fullscreen",
   "orientation": "landscape",
   "scope": "/",

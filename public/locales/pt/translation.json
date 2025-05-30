@@ -5,13 +5,10 @@
     "close": "Fechar"
   },
   "intro": {
-    "title": "Bem vindo ao meu portfólio web",
-    "subTitle": "Por favor, escolha uma opção:",
+    "title": "Bem vindo!",
+    "subTitle": "Escolha uma opção:",
     "world": "Mundo 3D",
-    "webpage": "Página web",
-    "information": "Informação",
-    "buttons_1": "O primeiro botão abre um ambiente onde o utilizador pode explorar e interagir com diversos objectos. Requere mais performance da GPU e é melhor visualizado em ecrâs maiores.",
-    "buttons_2": "O segundo botão abre uma pagína web normal."
+    "webpage": "Página web"
 
   },
   "hero": {
@@ -40,23 +37,23 @@
     "title": "Projetos",
     "romeu": {
       "title": "Romeu Januário - Massagista Profissional e Terapeuta Manual",
-      "subTitle": "Step into the world of Romeu Januário and his massage therapy techniques, showcasing a commitment to alleviating discomfort, restoring function, and enhancing quality of life. Built with React, Typescript, Tailwind CSS. Hosted on Netlify and managed with Google Analytics."
+      "subTitle": "Explore o mundo de Romeu Januário e as suas técnicas de massagem terapêutica, que visam aliviar o desconforto, restaurar a função e melhorar a qualidade de vida. Desenvolvido com React, TypeScript, Tailwind CSS. Alojado no Netlify e gerido com Google Analytics."
     },
     "marina": {
       "title": "Marina Araújo - Fisioterapia e Osteopatia",
-      "subTitle": "The goal of this project was to present Marina Araújo to the world, as the great physiotherapist and ostheopathy expert she is. Designed with Wix Editor. Built with React, Typescript, Tailwind CSS. Hosted on Netlify and managed with Google Analytics."
+      "subTitle": "O propósito deste projeto foi dar a conhecer a Marina Araújo a nível global, destacando a sua excelência como fisioterapeuta e especialista em osteopatia. O design foi realizado com Wix Editor, enquanto a construção foi feita com React, TypeScript e Tailwind CSS. O alojamento ficou a cargo do Netlify, e a gestão é feita através do Google Analytics."
     },
     "yee": {
       "title": "Dr. André Yee - Especialista em Medicina Física e de Reabilitação",
-      "subTitle": "A modern single page web application that provides insight about Dr. André Yee's as a professional in the areas of Physical Medicine & Rehabilitation | Sports Medicine | Aesthetic Medicine.\nThe website offers a responsive interface that showcases Dr André Yee's mission, expertise, achievements, testimonials and an intuitive contact form.\nSome points taken into consideration were: clean design, responsiveness, performance, SEO and accessability. It was accomplished with React, Tailwind CSS, Netlify, Figma, Google Analytics / Business / Search Console."
+      "subTitle": "Foi desenvolvida uma aplicação web moderna que providencia um panorama detalhado do Dr. André Yee enquanto profissional nas áreas de medicina física e reabilitação, medicina desportiva e medicina estética. O website oferece uma interface responsiva que exibe a missão, a perícia, as realizações, os testemunhos e um formulário de contacto intuitivo do Dr. André Yee. Pontos como o design limpo, a responsividade, o desempenho, o SEO e a acessibilidade foram criteriosamente considerados. A sua concretização foi feita com React, Tailwind CSS, Netlify, Figma, Google Analytics / Business / Search Console."
     },
     "pon": {
       "title": "Dr. Jorge Pon - Portfólio Web Profissional",
-      "subTitle": "Idealizou-se e desenvolveu-se um portfólio web profissional, para um médico ortopedista de forma a apresentar a sua experiência e fornecer uma maneira para os clientes o contactarem e marcarem consultas. Obtiveram-se ótimas pontuações nos relatórios do Lighthouse. Traduzido com react-i18next. Design com Figma."
+      "subTitle": "Foi concebido e desenvolvido um portefólio como Progressive Web App para um médico ortopedista, de modo a que pudesse apresentar a sua experiência e disponibilizar um meio de contacto para os clientes agendarem consultas. A gestão foi feita com React, Tailwind e Netlify."
     },
     "cmasroc": {
-      "title": "CMASROC - Aplicação de gestão interna",
-      "subTitle": "Desenvolveu-se código back-end e front-end para uma aplicação web interna de um cliente para gestão de clientes, funcionários e controle de tempo. Implementou-se uma solução monorepo com micro-frontends, micro-serviços, autenticação com NextAuth, conteúdo renderizado no servidor, Redux para gestão de estado."
+      "title": "Empresa local - Aplicação de gestão interna",
+      "subTitle": "Criei uma aplicação web interna para um cliente, com o propósito de gerir clientes, colaboradores e registo de horas. Foi implementado um monorepo com arquitetura de micro-serviços, autenticação baseada em perfis, renderização de conteúdo do lado do servidor e gestão de estado. Este projeto foi concretizado com NextJS, Redux, Tailwind CSS e AWS."
     },
     "portfolioOld": {
       "title": "Portfólio Web Profissional (Versão antiga)",
