@@ -43,7 +43,7 @@ const LanguageBar = memo(({ level }) => {
 const SoftSkill = memo(({ key, skill }) => (
   <li
     key={key}
-    className="lg:text-lg md:text-lg sm:text-md p-2 border-[1px] text-lg items-center align-center text-center justify-center flex bg-white text-neutral-900 rounded-lg"
+    className="lg:text-lg md:text-sm sm:text-xs p-2 border-[1px] text-lg items-center align-center text-center justify-center flex bg-white text-neutral-900 rounded-lg"
   >
     {skill}
   </li>
@@ -210,12 +210,7 @@ export const SkillsComponent = () => {
 
         <ul className="grid lg:grid-cols-3 lg:grid-rows-1 md:grid-cols-3 md:grid-rows-1 sm:grid-cols-3 sm:grid-rows-1 justify-center gap-2">
           {certifications.map((skill, skillIndex) => (
-            <li
-              key={skill + "-" + skillIndex}
-              className="w-full lg:text-lg md:text-lg sm:text-md p-2 border-[1px] text-lg items-center align-center text-center justify-center flex bg-white text-neutral-900 rounded-lg"
-            >
-              {skill}
-            </li>
+            <SoftSkill key={skill + "-" + skillIndex} skill={skill} />
           ))}
         </ul>
       </section>
