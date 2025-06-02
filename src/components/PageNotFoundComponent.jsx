@@ -17,11 +17,11 @@ export const PageNotFoundComponent = () => {
             loading="lazy"
             src="/imgs/404.svg"
             alt="404 Page not found"
-            className="absolute h-full object-center self-center min-w-screen"
+            className="absolute h-full object-contain sm:object-center self-center min-w-screen"
           />
           <div className="flex relative justify-center items-center px-16 max-md:px-5 max-md:max-w-full">
             <div className="flex flex-col max-w-full ">
-              <div className={"grid space-y-6 mb-2"}>
+              <section className={"grid space-y-6 mb-2"}>
                 <h1 className="xs:text-sm sm:text-2xl md:text-4xl lg:text-5xl text-lg tracking-wide text-white text-opacity-90 max-md:text-4xl text-center justify-center self-center ">
                   {t("pageNotFound.title")}
                 </h1>
@@ -29,7 +29,7 @@ export const PageNotFoundComponent = () => {
                 <p className="xs:text-sm sm:text-md md:text-md lg:text-xl text-lg mt-2 leading-6 text-gray-200 text-opacity-80 text-center justify-center self-center font-thin">
                   {t("pageNotFound.description")}
                 </p>
-              </div>
+              </section>
               <a
                 href={"./"}
                 aria-label={"Click to return to the home page"}

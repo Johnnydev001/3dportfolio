@@ -1,4 +1,4 @@
-import { memo } from "react";
+import { memo, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 const progressWidth = {
@@ -141,12 +141,14 @@ export const SkillsComponent = () => {
     "ThreeJS journey",
   ];
 
-  const additionalSkills = [
-    t("expertise.softSkills.teamMember"),
-    t("expertise.softSkills.challenged"),
-    t("expertise.softSkills.client"),
-    t("expertise.softSkills.curious"),
-  ];
+  const additionalSkills = useMemo(() => {
+    return [
+      t("expertise.softSkills.teamMember"),
+      t("expertise.softSkills.challenged"),
+      t("expertise.softSkills.client"),
+      t("expertise.softSkills.curious"),
+    ];
+  }, [t]);
 
   function generateUniqueIndex() {
     return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(
@@ -160,15 +162,15 @@ export const SkillsComponent = () => {
   }
 
   return (
-    <div className=" mx-auto px-4 md:grid  sm:grid  xs:gap-y-2 sm:gap-y-5 md:gap-y-10 lg:gap-y-10 justify-center">
+    <section className=" mx-auto px-4 md:grid  sm:grid  xs:gap-y-2 sm:gap-y-5 md:gap-y-10 lg:gap-y-10 justify-center">
       <h4 className="flex flex-col justify-center text-center mx-auto  lg:text-4xl md:text-3xl sm:text-2xl text-xl uppercase text-white py-2 border-b-2 border-b-[#ffbd59] mb-2">
         {t("expertise.title")}
       </h4>
 
       <section className="flex flex-col self-center max-md:mt-10 w-full ">
-        <p className="w-full  max-md:max-w-full lg:text-xl md:text-lg sm:text-md text-xl text-white py-2 text-left mb-4">
+        <h5 className="w-full  max-md:max-w-full lg:text-xl md:text-lg sm:text-md text-xl text-white py-2 text-left mb-4">
           {t("expertise.mainSkills")}
-        </p>
+        </h5>
         <ul
           className={
             "p-4 grid xs:grid-cols-4 xs:grid-rows-2 sm:grid-cols-4 sm:grid-rows-2 md:grid-cols-8 md:grid-rows-1 gap-4"
@@ -204,9 +206,9 @@ export const SkillsComponent = () => {
       </section>
 
       <section className="grid space-y-5 justify-between  self-center mt-12 w-full text-4xl text-white max-md:flex-wrap max-w-full">
-        <p className="w-full  max-md:max-w-full lg:text-xl md:text-lg sm:text-md text-xl text-white py-2 text-left mb-4">
+        <h5 className="w-full  max-md:max-w-full lg:text-xl md:text-lg sm:text-md text-xl text-white py-2 text-left mb-4">
           {t("expertise.certifications")}
-        </p>
+        </h5>
 
         <ul className="grid lg:grid-cols-3 lg:grid-rows-1 md:grid-cols-3 md:grid-rows-1 sm:grid-cols-3 sm:grid-rows-1 justify-center gap-2">
           {certifications.map((skill, skillIndex) => (
@@ -216,9 +218,9 @@ export const SkillsComponent = () => {
       </section>
 
       <section className="grid space-y-5 justify-between  self-center mt-12 w-full text-4xl text-white max-md:flex-wrap max-w-full">
-        <p className="w-full  max-md:max-w-full lg:text-xl md:text-lg sm:text-md text-xl text-white py-2 text-left mb-4">
+        <h5 className="w-full  max-md:max-w-full lg:text-xl md:text-lg sm:text-md text-xl text-white py-2 text-left mb-4">
           {t("expertise.softSkills.title")}
-        </p>
+        </h5>
 
         <ul className="grid lg:grid-cols-5 lg:grid-rows-1 md:grid-cols-5 md:grid-rows-1 sm:grid-cols-3 sm:grid-rows-2 justify-center gap-2">
           {additionalSkills.map((skill, skillIndex) => (
@@ -228,9 +230,9 @@ export const SkillsComponent = () => {
       </section>
 
       <section className="flex flex-col self-center max-md:mt-10 w-full ">
-        <p className="w-full max-md:max-w-full lg:text-xl md:text-lg sm:text-md text-xl text-white py-2 text-left mb-4">
+        <h5 className="w-full max-md:max-w-full lg:text-xl md:text-lg sm:text-md text-xl text-white py-2 text-left mb-4">
           {t("expertise.languages.title")}
-        </p>
+        </h5>
         <div className={"p-4"}>
           {languages.map((skill) => (
             <div key={generateUniqueIndex()}>
@@ -242,9 +244,9 @@ export const SkillsComponent = () => {
       </section>
 
       <section className="flex flex-col self-center max-md:mt-10 w-full ">
-        <p className="w-full max-md:max-w-full lg:text-xl md:text-lg sm:text-md text-xl text-white py-2 text-left mb-4">
+        <h5 className="w-full max-md:max-w-full lg:text-xl md:text-lg sm:text-md text-xl text-white py-2 text-left mb-4">
           {t("expertise.education.title")}
-        </p>
+        </h5>
         <div className={"p-4"}>
           <div
             className={`flex gap-5 text-white  max-w-full items-center align-middle`}
@@ -264,6 +266,6 @@ export const SkillsComponent = () => {
           </div>
         </div>
       </section>
-    </div>
+    </section>
   );
 };

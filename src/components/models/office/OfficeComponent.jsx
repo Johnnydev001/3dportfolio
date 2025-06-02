@@ -6,7 +6,14 @@ import {
   OrbitControls,
 } from "@react-three/drei";
 import { a } from "@react-spring/three";
-import React, { useState, useEffect, useRef, useMemo, lazy } from "react";
+import React, {
+  useState,
+  useEffect,
+  useRef,
+  useMemo,
+  lazy,
+  useCallback,
+} from "react";
 import { renderTooltip } from "@components/utils/scene-utils";
 import { applyProps, useThree } from "@react-three/fiber";
 
@@ -99,7 +106,7 @@ export function OfficeComponent({
 
   useEffect(() => {}, []);
 
-  const handleClick = (event, action) => {
+  const handleClick = useCallback((event, action) => {
     event.nativeEvent.preventDefault();
     event.nativeEvent.stopPropagation();
     switch (action) {
@@ -163,9 +170,9 @@ export function OfficeComponent({
       default:
         break;
     }
-  };
+  }, []);
 
-  const renderPostitContent = () => {
+  const renderPostitContent = useMemo(() => {
     return (
       <aside className={"text-xs max-w-28"}>
         <ul className={"grid space-y-2 list-disc"}>
@@ -177,7 +184,7 @@ export function OfficeComponent({
         </ul>
       </aside>
     );
-  };
+  }, [t]);
 
   const renderLaptopContent = () => {
     return (
@@ -230,7 +237,7 @@ export function OfficeComponent({
     );
   };
 
-  const renderPhoneContent = () => {
+  const renderPhoneContent = useMemo(() => {
     return (
       <aside
         className={` ${
@@ -266,7 +273,7 @@ export function OfficeComponent({
         </article>
       </aside>
     );
-  };
+  }, [state?.phone?.on]);
 
   return (
     <>
@@ -374,7 +381,7 @@ export function OfficeComponent({
                       dispatch({ type: "phoneNotHoverAction" })
                     }
                   >
-                    {renderPhoneContent()}
+                    {renderPhoneContent}
                   </Html>
                 </group>
               ) : (
@@ -813,7 +820,7 @@ export function OfficeComponent({
               position={[0, 0.005, 0]}
               rotation={[-Math.PI / 2, 0, 0]}
             >
-              {renderPostitContent()}
+              {renderPostitContent}
             </Html>
           )}
         </mesh>

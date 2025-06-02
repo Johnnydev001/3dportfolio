@@ -23,9 +23,9 @@ const TextSection = memo(({ title, description, skills, date }) => {
         {description}
       </h3>
       {skills}
-      <p className="lg:text-lg md:text-lg sm:text-md text-lg text-gray-400 py-2 text-left font-medium max-md:max-w-full">
+      <time className="lg:text-lg md:text-lg sm:text-md text-lg text-gray-200 py-2 text-left font-medium max-md:max-w-full">
         {date}
-      </p>
+      </time>
     </li>
   );
 });
