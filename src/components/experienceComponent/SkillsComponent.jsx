@@ -233,14 +233,14 @@ export const SkillsComponent = () => {
         <h5 className="w-full max-md:max-w-full lg:text-xl md:text-lg sm:text-md text-xl text-white py-2 text-left mb-4">
           {t("expertise.languages.title")}
         </h5>
-        <div className={"p-4"}>
+        <ul className={"p-4"}>
           {languages.map((skill) => (
-            <div key={generateUniqueIndex()}>
+            <li key={generateUniqueIndex()}>
               <LanguageText language={skill.language} level={skill.level} />
               <LanguageBar level={skill.level} />
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       <section className="flex flex-col self-center max-md:mt-10 w-full ">
