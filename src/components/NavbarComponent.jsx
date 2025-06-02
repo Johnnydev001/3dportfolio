@@ -95,6 +95,7 @@ export const NavbarComponent = ({
         break;
       }
     }
+    handleNav();
   };
 
   const handleLanguageChange = async (event) => {
@@ -270,7 +271,7 @@ export const NavbarComponent = ({
         role={"navigation"}
         className={
           isSidebar
-            ? `h-screen text-white backdrop-blur-3xl bg-slate-900 items-center fixed left-0 top-0 w-full border-r border-r-gray-900 ease-in-out duration-500 z-10 flex flex-col space-y-20  text-center justify-center justify-items-center`
+            ? `pt-20 h-screen text-white backdrop-blur-3xl bg-slate-900 items-center fixed left-0 top-0 w-full border-r border-r-gray-900 ease-in-out duration-500 z-10 flex flex-col space-y-20  text-center justify-center justify-items-center`
             : "h-screen z-10  backdrop-blur-3xl bg-slate-900 grid  text-center justify-center justify-items-center top-0 w-full  items-center ease-in-out duration-500 fixed left-[-100%] "
         }
       >
