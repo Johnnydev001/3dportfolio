@@ -208,11 +208,11 @@ export const SkillsComponent = () => {
           {t("expertise.certifications")}
         </p>
 
-        <ul className="flex justify-center gap-2 w-full">
+        <ul className="grid lg:grid-cols-3 lg:grid-rows-1 md:grid-cols-3 md:grid-rows-1 sm:grid-cols-3 sm:grid-rows-1 justify-center gap-2">
           {certifications.map((skill, skillIndex) => (
             <li
               key={skill + "-" + skillIndex}
-              className="lg:text-lg md:text-lg sm:text-md p-2 border-[1px] text-lg items-center align-center text-center justify-center flex bg-white text-neutral-900 rounded-lg"
+              className="w-full lg:text-lg md:text-lg sm:text-md p-2 border-[1px] text-lg items-center align-center text-center justify-center flex bg-white text-neutral-900 rounded-lg"
             >
               {skill}
             </li>
@@ -225,7 +225,7 @@ export const SkillsComponent = () => {
           {t("expertise.softSkills.title")}
         </p>
 
-        <ul className="flex justify-center gap-2 w-full">
+        <ul className="grid lg:grid-cols-5 lg:grid-rows-1 md:grid-cols-5 md:grid-rows-1 sm:grid-cols-3 sm:grid-rows-2 justify-center gap-2">
           {additionalSkills.map((skill, skillIndex) => (
             <SoftSkill key={skill + "-" + skillIndex} skill={skill} />
           ))}
