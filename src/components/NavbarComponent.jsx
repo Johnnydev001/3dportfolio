@@ -136,7 +136,7 @@ export const NavbarComponent = ({
       >
         <img
           loading={"lazy"}
-          className={"w-28 rounded-full"}
+          className={"w-[6rem] rounded-full"}
           src={"/imgs/logoWhite.svg"}
           alt={"João Saraiva"}
         />
