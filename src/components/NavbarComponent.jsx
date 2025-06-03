@@ -95,7 +95,9 @@ export const NavbarComponent = ({
         break;
       }
     }
-    handleNav();
+    if (isSidebar) {
+      handleNav();
+    }
   };
 
   const handleLanguageChange = async (event) => {
