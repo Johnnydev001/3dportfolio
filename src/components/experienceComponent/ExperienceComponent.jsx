@@ -21,7 +21,7 @@ export default function ExperienceComponent() {
   return (
     <section
       id="experience"
-      className={`w-full sm:pt-[5rem] md:py-[10rem] grid gap-y-5 justify-center text-left  bg-[url('/imgs/introSectionBackground.jpg')] bg-cover bg-center bg-no-repeat
+      className={`w-full pt-[5rem] md:py-[10rem] grid gap-y-5 justify-center text-left  bg-[url('/imgs/introSectionBackground.jpg')] bg-cover bg-center bg-no-repeat
           } `}
       ref={(el) => (experienceRef = el)}
     >

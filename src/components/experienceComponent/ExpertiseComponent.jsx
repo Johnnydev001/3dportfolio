@@ -20,7 +20,7 @@ export default function ExpertiseComponent() {
       id={"expertise"}
       ref={(el) => (expertiseRef = el)}
       className={
-        "max-w-[1240px] mx-auto px-4 md:grid  sm:grid  xs:gap-y-2 sm:gap-y-5 md:gap-y-10 lg:gap-y-10 pt-[5rem] pb-[10rem]"
+        "max-w-[1240px]  md:pt-[8rem] mx-auto px-4 md:grid  sm:grid  xs:gap-y-2 sm:gap-y-5 md:gap-y-10 lg:gap-y-10 pt-[5rem] pb-[10rem]"
       }
     >
       <SkillsComponent />
