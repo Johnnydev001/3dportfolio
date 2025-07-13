@@ -29,27 +29,27 @@
   },
   "experience": {
     "title": "Experiência",
-    "diconium": "Trabalhei como programador full-stack nas áreas da saúde, comércio eletrónico, automotive e gestão interna. Desenvolvi micro-frontends de alto desempenho utilizando web components, gestão de conteúdo, internacionalização e gestão de estado. Proporcionei melhorias em termos de semântica, acessibilidade e testes unitários, de integração e E2E. Trabalhei em APIs de backend utilizando tecnologias de ponta. Criei pipelines de CI/CD para implementar serviços, dados e infraestrutura na cloud. Geri a otimização de recursos na cloud, redução de custos e migração para novos ambientes. Forneci suporte de on-call durante e fora do horário de trabalho. Liderei um projeto de investigação frontend em 3D. Desenvolvi uma plataforma de e-commerce completa para o setor da saúde. Trabalhei com Scrum, Kanban e SAFe. Aprendi Alemão. Escrevi documentação técnica e artigos.",
-    "capgemini": "Trabalhei como programador full-stack nas áreas da saúde e telecomunicações. Desenvolvi micro-serviços de alto desempenho, criei estilos reutilizáveis, geri o estado da aplicação e construí funcionalidades e melhorias para plataformas móveis. Melhorei a qualidade do código. Aprendi Francês.",
+    "diconium": "Contribuí para vários projetos nas áreas de automóvel, análise de dados, comércio eletrónico B2B/B2C, cuidados médicos, investigação 3D e gestão interna. Desenvolvi páginas renderizadas do lado do servidor. Implementei as melhores práticas semânticas e de acessibilidade (WCAG AA). Geria pipelines CI/CD no Azure e Github. Otimizei com sucesso os custos na cloud Azure em 30%. Prestei suporte fiável de on-call e resolvi problemas em ambientes de pré-produção/produção. Geria a segurança e o acesso à cloud, utilizando RBAC, service principals, redes virtuais e gestão de APIs. Lancei mercados internacionais e produzi conteúdos para stakeholders. Utilizei aplicações containerizadas para desenvolvimento. Liderei a criação de componentes web 3D. Trabalhei com SAFe e Kanban. Assegurei a qualidade do código com testes unitários, de integração e E2E, usando Jest, React Testing Library e Postman. Monitorizei o desempenho de APIs com App Insights e Postman/Insomnia. Redigi documentação técnica e artigos.",
+    "capgemini": "Trabalhei em projetos nas áreas de telecomunicações, saúde e gestão interna: Desenvolvi funcionalidades móveis para iOS com Swift. Construí backends de alto desempenho utilizando NodeJS/AdonisJS. Estruturei arquiteturas monolíticas através da implementação de micro-frontends. Assegurei a qualidade do código com testes unitários, utilizando Jest e XCTest. Redigi documentação técnica detalhada.",
     "present": "Presente"
   },
   "projects": {
     "title": "Projetos",
     "romeu": {
       "title": "Romeu Januário - Massagista Profissional e Terapeuta Manual",
-      "subTitle": "Explore o mundo de Romeu Januário e as suas técnicas de massagem terapêutica, que visam aliviar o desconforto, restaurar a função e melhorar a qualidade de vida. Desenvolvido com React, TypeScript, Tailwind CSS. Alojado no Netlify e gerido com Google Analytics."
+      "subTitle": "Explore o mundo de Romeu Januário e as suas técnicas de massagem terapêutica, que visam aliviar o desconforto, restaurar a função e melhorar a qualidade de vida. Desenvolvido com React (AstroJS), TypeScript, Tailwind CSS. Alojado no Netlify e gerido com Google Analytics."
     },
     "marina": {
       "title": "Marina Araújo - Fisioterapia e Osteopatia",
-      "subTitle": "O propósito deste projeto foi dar a conhecer a Marina Araújo a nível global, destacando a sua excelência como fisioterapeuta e especialista em osteopatia. O design foi realizado com Wix Editor, enquanto a construção foi feita com React, TypeScript e Tailwind CSS. O alojamento ficou a cargo do Netlify, e a gestão é feita através do Google Analytics."
+      "subTitle": "O propósito deste projeto foi dar a conhecer a Marina Araújo a nível global, destacando a sua excelência como fisioterapeuta e especialista em osteopatia. O design foi realizado com Wix Editor, enquanto a construção foi feita com React (AstroJS), TypeScript e Tailwind CSS. O alojamento ficou a cargo do Netlify, e a gestão é feita através do Google Analytics."
     },
     "yee": {
       "title": "Dr. André Yee - Especialista em Medicina Física e de Reabilitação",
-      "subTitle": "Foi desenvolvida uma aplicação web moderna que providencia um panorama detalhado do Dr. André Yee enquanto profissional nas áreas de medicina física e reabilitação, medicina desportiva e medicina estética. O website oferece uma interface responsiva que exibe a missão, a perícia, as realizações, os testemunhos e um formulário de contacto intuitivo do Dr. André Yee. Pontos como o design limpo, a responsividade, o desempenho, o SEO e a acessibilidade foram criteriosamente considerados. A sua concretização foi feita com React, Tailwind CSS, Netlify, Figma, Google Analytics / Business / Search Console."
+      "subTitle": "Foi desenvolvida uma aplicação web que providencia um panorama detalhado do Dr André Yee enquanto profissional nas áreas de medicina física e reabilitação, medicina desportiva e medicina estética. O website oferece uma interface responsiva que exibe a missão, a perícia, as realizações, os testemunhos e um formulário de contacto intuitivo do Dr André Yee. Pontos como o design limpo, a responsividade, o desempenho, o SEO e a acessibilidade foram criteriosamente considerados. Concretizado com React (ViteJS), Tailwind CSS, Netlify, Figma, Google Analytics / Business / Search Console."
     },
     "pon": {
       "title": "Dr. Jorge Pon - Portfólio Web Profissional",
-      "subTitle": "Foi concebido e desenvolvido um portefólio como Progressive Web App para um médico ortopedista, de modo a que pudesse apresentar a sua experiência e disponibilizar um meio de contacto para os clientes agendarem consultas. A gestão foi feita com React, Tailwind e Netlify."
+      "subTitle": "Foi concebido e desenvolvido um portefólio como Progressive Web App para um médico ortopedista, de modo a que pudesse apresentar a sua experiência e disponibilizar um meio de contacto para os clientes agendarem consultas. Criado com React (ViteJS), Tailwind e Netlify."
     },
     "cmasroc": {
       "title": "Empresa local - Aplicação de gestão interna",

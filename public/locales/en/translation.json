@@ -28,27 +28,27 @@
   },
   "experience": {
     "title": "Experience",
-    "diconium": "Worked as a full-stack developer in the fields of medical care, e-commerce, automotive and internal management. Developed performant micro-frontends using web components, content authoring, internationalization and state management. Provided improvements with regards to semantics, accessability, unit, integration and E2E testing. Worked on backend APIs using state of the art technologies. Created CI/CD pipelines to deploy services, data and infrastructure on the cloud. Handled cloud resources optimization, cost reductions and migration to new environments. Provided on-call support during and outside working hours. Led a 3D frontend research project. Developed an healthcare storefront. Worked with Scrum, Kanban and SAFe. Learned German. Wrote technical documentation and articles.",
-    "capgemini": "Worked as a full-stack developer in the fields of medical care and telecommunications. Developed performant micro-services, created reusable styling, handled state management, built mobile features and improvements. Improved code quality and assurance. Learned French.",
+    "diconium": "Contributed to several projects in the fields of automotive,data analytics, B2B/B2C e-commerce, medical care, 3D research and internal management. Developed server-side rendered pages. Implemented best semantic and a11y practices (WCAG AA). Managed Azure and Github CI/CD pipelines. Successfully optimized Azure cloud costs by 30%. Provided reliable on-call support and fixed issues in pre-prod/prod environments. Managed cloud security and access, using RBAC, service principals, virtual networks and API management. Rolled-out international markets and provided content authoring for stakeholders. Utilized Containerized applications for development. Led the creation of 3D web components. Worked with SAFe and Kanban. Assured code quality with unit, integration and E2E tests, using Jest, React Testing Library and Postman. Monitored API performance with App Insights and Postman/Insomnia. Wrote technical documentation and articles",
+    "capgemini": "Worked on projects within telecommunications, healthcare and internal management: Developed iOS mobile features with Swift. Built performant backends using NodeJS/AdonisJS. Restructured monolitic architectures using micro-frontends. Assured code quality with unit testing, using Jest and XCTest. Wrote detailed technical documentation",
     "present": "Present"
   },
   "projects": {
     "title": "Projects",
     "romeu": {
       "title": "Romeu Januário - Professional Massage Therapist and Manual Therapist",
-      "subTitle": "Step into the world of Romeu Januário and his massage therapy techniques, showcasing a commitment to alleviating discomfort, restoring function, and enhancing quality of life. Built with React, Typescript, Tailwind CSS. Hosted on Netlify and managed with Google Analytics."
+      "subTitle": "Step into the world of Romeu Januário and his massage therapy techniques, showcasing a commitment to alleviating discomfort, restoring function, and enhancing quality of life. Built with Astro JS, React, Typescript, Tailwind CSS. Hosted on Netlify and managed with Google Analytics."
     },
     "marina": {
       "title": "Marina Araújo - Physiotherapy and Osteopathy.",
-      "subTitle": "The goal of this project was to present Marina Araújo to the world, as the great physiotherapist and ostheopathy expert she is. Designed with Wix Editor. Built with React, Typescript, Tailwind CSS. Hosted on Netlify and managed with Google Analytics."
+      "subTitle": "The goal of this project was to present Marina Araújo to the world, as the great physiotherapist and ostheopathy expert she is. Designed with Wix Editor. Built with Astro JS, React, Typescript, Tailwind CSS. Hosted on Netlify and managed with Google Analytics."
     },
     "yee": {
       "title": "Dr. André Yee - Specialist in Physical Medicine and Rehabilitation",
-      "subTitle": "A modern single page web application that provides insight about Dr. André Yee's as a professional in the areas of physical medicine & rehabilitation, sports medicine, aesthetic medicine. The website offers a responsive interface that showcases Dr André Yee's mission, expertise, achievements, testimonials and an intuitive contact form. Some points taken into consideration were: clean design, responsiveness, performance, SEO and accessability. It was accomplished with React, Tailwind CSS, Netlify, Figma, Google Analytics / Business / Search Console."
+      "subTitle": "A modern single page web application that provides insight about Dr André Yee's as a professional in the areas of physical medicine & rehabilitation, sports medicine, aesthetic medicine. The website offers a responsive interface that showcases Dr André Yee's mission, expertise, achievements, testimonials and an intuitive contact form. Some points taken into consideration were: clean design, responsiveness, performance, SEO and accessability. It was accomplished with React (ViteJS), Tailwind CSS, Netlify, Figma, Google Analytics / Business / Search Console."
     },
     "pon": {
       "title": "Dr. Jorge Pon - Professional web portfolio",
-      "subTitle": "Designed and developed a progressive web app portfolio, for an orthopedic doctor to present his expertise and provide a way for clients to contact him and arrange appointments. Managed with React, Tailwind and Netlify."
+      "subTitle": "Designed and developed a progressive web app portfolio, for an orthopedic doctor to present his expertise and provide a way for clients to contact him and arrange appointments. Managed with React (ViteJS), Tailwind and Netlify."
     },
     "cmasroc": {
       "title": "Local Company - Internal management application",
