@@ -136,7 +136,8 @@ export const SkillsComponent = () => {
     },
   ];
   const certifications = [
-    "Azure Fundamentals",
+    "Azure Developer Associate (AZ 204)",
+    "Azure Fundamentals (AZ 900)",
     "Contentstack Implementation certification",
     "ThreeJS journey",
   ];
