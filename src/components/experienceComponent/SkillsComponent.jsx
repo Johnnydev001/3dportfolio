@@ -136,6 +136,7 @@ export const SkillsComponent = () => {
     },
   ];
   const certifications = [
+    "AWS Developer Associate (DVA-C02)",
     "Azure Developer Associate (AZ 204)",
     "Azure Fundamentals (AZ 900)",
     "Contentstack Implementation certification",
